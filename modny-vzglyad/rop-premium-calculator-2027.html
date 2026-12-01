@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Калькулятор премии РОПа — Модный взгляд, 2027</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #172539;
+    background: #f2f5f9;
+    --plan: #4878c6;
+    --check: #2f8f79;
+    --conv: #7a5fbe;
+    --line: #d5deeb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(1080px, 100%); margin: 0 auto; padding: 32px 16px 56px; }
+  h1 { margin: 6px 0 10px; font-size: clamp(26px, 4.6vw, 36px); line-height: 1.15; }
+  h2 { margin: 0 0 14px; font-size: 17px; }
+  p { margin: 0; line-height: 1.5; }
+  .eyebrow { font-size: 13px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #31568f; }
+  .lead { max-width: 62ch; color: #3b4d66; font-size: 15px; }
+  .grid { display: grid; gap: 16px; margin-top: 20px; }
+  @media (min-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } }
+  .card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field > label { display: block; font-size: 14px; font-weight: 650; margin-bottom: 7px; }
+  .field output { font-weight: 750; color: #174e8a; }
+  input[type="number"] { width: 100%; min-height: 42px; padding: 8px 10px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: #fff; border: 1px solid #879bb7; border-radius: 8px; }
+  input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: #31568f; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 10px; align-items: center; }
+  .row input[type="number"] { text-align: right; }
+  .hint { margin-top: 6px; font-size: 13px; color: #45566d; }
+  input:focus-visible { outline: 3px solid #4878c6; outline-offset: 2px; }
+  input:invalid { border-color: #b74931; }
+
+  .result { position: sticky; top: 12px; }
+  .result-total { font-size: clamp(34px, 7vw, 46px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: #174e8a; font-variant-numeric: tabular-nums; }
+  .result-formula { margin-top: 8px; font-size: 14px; color: #45566d; }
+
+  .strip { display: grid; grid-template-columns: 9fr 12fr 9fr; gap: 10px; margin: 18px 0 6px; }
+  .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3px; }
+  .band-name { margin-top: 6px; font-size: 12px; color: #45566d; text-align: center; }
+  .cell { height: 26px; border-radius: 4px; background: #e7edf6; }
+  .cell.on { background: var(--plan); }
+  .band.check .cell.on { background: var(--check); }
+  .band.conv .cell.on { background: var(--conv); }
+
+  dl.breakdown { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; margin: 14px 0 0; font-size: 14px; }
+  dl.breakdown dt { color: #3b4d66; }
+  dl.breakdown dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dl.breakdown .sum { padding-top: 8px; border-top: 1px solid #e6ecf4; font-weight: 750; color: #172539; }
+  dl.breakdown .sum dd { color: #174e8a; }
+
+  .gap { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: #f3f7ff; font-size: 14px; }
+  .gap.full { background: #eaf6f1; }
+
+  .rev-delta { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid transparent; background: #eef1f6; color: #3b4d66; font-size: 14px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+  .rev-delta.up { background: #d9f0e4; border-left-color: #2f8f79; color: #175f49; font-weight: 650; }
+  .rev-delta.down { background: #fbe4de; border-left-color: #c05a3d; color: #8f3320; font-weight: 650; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  button { font: inherit; font-size: 14px; min-height: 40px; padding: 8px 12px; color: #1c487d; background: #f3f7ff; border: 1px solid #c2d2e8; border-radius: 9px; cursor: pointer; }
+  button:hover { background: #e1ecff; }
+  button:focus-visible { outline: 3px solid #4878c6; outline-offset: 2px; }
+
+  details { margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  summary { cursor: pointer; font-weight: 650; font-size: 15px; }
+  details > p, details > ul { margin-top: 10px; font-size: 14px; color: #3b4d66; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 4px; line-height: 1.5; }
+  .table-scroll { overflow: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid #e6ecf4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  thead { background: #f3f7ff; }
+  .note { margin-top: 14px; font-size: 13px; color: #45566d; }
+
+  .growth { margin-top: 16px; }
+  .growth-lead { max-width: 78ch; font-size: 14px; color: #3b4d66; }
+  .growth-inputs { display: grid; grid-template-columns: 170px 190px minmax(0, 1fr); gap: 12px; align-items: end; margin: 16px 0 4px; }
+  .growth-inputs label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 650; }
+  .growth-inputs .same { font-size: 12px; font-weight: 500; color: #45566d; }
+  .growth-now { font-size: 14px; color: #172539; }
+  .growth-now strong { color: #174e8a; }
+  @media (max-width: 680px) {
+    .growth-inputs { grid-template-columns: 1fr; }
+    .growth thead { display: none; }
+    #growth-rows tr { display: block; padding: 10px 0; border-bottom: 1px solid #e6ecf4; }
+    #growth-rows th { display: block; padding: 0 0 4px; border: none; white-space: normal; text-align: left; font-weight: 700; }
+    #growth-rows td { display: block; padding: 1px 0; border: none; white-space: normal; text-align: left; }
+    #growth-rows td::before { content: attr(data-label) ": "; color: #45566d; font-weight: 500; }
+  }
+  .grown { color: #2f8f79; font-weight: 650; }
+  .fallen { color: #c05a3d; font-weight: 650; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Модный взгляд · 2027</p>
+    <h1>Калькулятор премии РОПа</h1>
+    <p class="lead">Оклад платится всегда. Сверху — премия до размера оклада: 30 равных шагов — 9 за филиалы по плану, 12 за средний чек, 9 за конверсию. Чек и конверсия — две лестницы: каждые 750 ₽ чека и каждый пункт конверсии добавляют по шагу. Двиньте ползунки — сумма в карточке пересчитается сразу.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">Что сделали за месяц</h2>
+
+      <div class="field">
+        <label for="base">Оклад, ₽</label>
+        <input id="base" type="number" inputmode="numeric" min="0" max="10000000" step="5000" value="120000">
+        <p class="hint">Гарантированная часть. Размер премии равен окладу — итого максимум два оклада.</p>
+      </div>
+
+      <div class="field">
+        <label for="sales">Филиалов выполнили план продаж: <output id="sales-out" for="sales">5</output> из 9</label>
+        <input id="sales" type="range" min="0" max="9" step="1" value="5">
+        <p class="hint" id="sales-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="check">Средний чек своего заказа, ₽</label>
+        <div class="row">
+          <input id="check" type="range" min="11000" max="20000" step="1" value="18348">
+          <input id="check-num" type="number" inputmode="numeric" min="11000" max="20000" step="1" value="18348" aria-label="Средний чек числом, рублей">
+        </div>
+        <p class="hint" id="check-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="conv">Конверсия рецепт → заказ: <output id="conv-out" for="conv">92</output>%</label>
+        <div class="row">
+          <input id="conv" type="range" min="80" max="100" step="0.5" value="92">
+          <input id="conv-num" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="92" aria-label="Конверсия рецепт → заказ, процентов">
+        </div>
+        <p class="hint" id="conv-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="retained">Филиалов удержали базу конверсии: <output id="retained-out" for="retained">9</output> из 9</label>
+        <input id="retained" type="range" min="0" max="9" step="1" value="9">
+        <p class="hint" id="retained-hint"></p>
+      </div>
+
+      <div class="presets" role="group" aria-label="Готовые состояния">
+        <button type="button" data-preset="oct">Октябрь 2026</button>
+        <button type="button" data-preset="dec">Декабрь по плану</button>
+        <button type="button" data-preset="flat">Без роста</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-labelledby="result-title">
+      <h2 id="result-title">Доход за месяц</h2>
+      <p class="result-total" id="total" aria-live="polite">—</p>
+      <p class="result-formula" id="formula"></p>
+
+      <div class="strip" aria-hidden="true">
+        <div>
+          <div class="band plan" id="band-plan"></div>
+          <p class="band-name">План · 9</p>
+        </div>
+        <div>
+          <div class="band check" id="band-check"></div>
+          <p class="band-name">Чек · 12</p>
+        </div>
+        <div>
+          <div class="band conv" id="band-conv"></div>
+          <p class="band-name">Конверсия · 9</p>
+        </div>
+      </div>
+
+      <dl class="breakdown">
+        <dt>Оклад</dt><dd id="sum-base">—</dd>
+        <dt id="dt-plan">План продаж</dt><dd id="sum-plan">—</dd>
+        <dt id="dt-check">Средний чек</dt><dd id="sum-check">—</dd>
+        <dt id="dt-conv">Конверсия</dt><dd id="sum-conv">—</dd>
+        <dt class="sum">Премия</dt><dd id="sum-premium">—</dd>
+      </dl>
+
+      <p class="gap" id="gap"></p>
+      <p class="rev-delta" id="rev-delta" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="card growth" aria-labelledby="growth-title">
+    <h2 id="growth-title">Что это даёт выручке</h2>
+    <p class="growth-lead">Премия платится после факта, а выручку двигают две вещи: средний чек и конверсия. Ниже — сколько выручки и премии приносят один, два и три шага по каждому рычагу при текущих цифрах месяца.</p>
+    <div class="growth-inputs">
+      <label for="pods">Подборов в месяц<input id="pods" type="number" inputmode="numeric" min="0" max="100000" step="1" value="290"></label>
+      <label for="conv-pct">Конверсия рецепт → заказ, % <span class="same">— та же, что в карточке</span><input id="conv-pct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="92"></label>
+      <p class="growth-now" id="growth-now"></p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Изменение</th><th scope="col">Выручка в месяц</th><th scope="col">Выручка в год</th><th scope="col">Премия</th></tr></thead>
+        <tbody id="growth-rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="growth-note"></p>
+  </section>
+
+  <details>
+    <summary>Как считается премия</summary>
+    <ul>
+      <li><strong>План продаж.</strong> По 4 000 ₽ за каждый филиал, выполнивший свой план: 9 филиалов — 36 000 ₽. Половина плана не даёт половину денег: шаг стоит столько же, сколько последний.</li>
+      <li><strong>Средний чек.</strong> 12 шагов на пути от 11 000 ₽ до 20 000 ₽: каждые 750 ₽ выше 11 000 ₽ добавляют шаг — 4 000 ₽. При чеке 15 000 ₽ это 5 шагов (20 000 ₽), при 20 000 ₽ — все 12 (48 000 ₽).</li>
+      <li><strong>Конверсия.</strong> 9 шагов на пути от 88% до 97%: каждый пункт конверсии добавляет шаг — 4 000 ₽. При 92% это 4 шага (16 000 ₽), при 97% — все 9 (36 000 ₽). Ниже 88% шагов за конверсию нет.</li>
+      <li><strong>Удержание базы.</strong> Шаги за конверсию платятся, только если филиал удержал свою базу подбор → заказ. Уровень конверсии задаёт, сколько шагов заработано, а число удержавших филиалов — сколько из них дойдёт до выплаты: 97% при 5 удержавших дают 5 шагов, а не 9.</li>
+      <li><strong>Всего.</strong> 9 + 12 + 9 = 30 шагов по 4 000 ₽ = 120 000 ₽ при окладе 120 000 ₽. Полный максимум берётся на 9 филиалах по плану, чеке 20 000 ₽ и конверсии 97% при всех удержавших. При другом окладе шаг пересчитывается: оклад ÷ 30.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Эта же ситуация в трёх других схемах</summary>
+    <p>Пороги и веса те же, что в обсуждении: 50% премии за план, 30% за чек, 20% за конверсию. Схема А платит ступенями, Б — плавно, В — платит за чек только в доле филиалов, удержавших конверсию.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Схема</th><th scope="col">Премия</th><th scope="col">Доход с окладом</th><th scope="col">Разница с ровной шкалой</th></tr></thead>
+        <tbody id="schemes"></tbody>
+      </table>
+    </div>
+    <p class="note">Разница считается относительно ровной шкалы из карточки выше. Ступени в схеме А дают скачки: пятый филиал по плану приносит сразу половину надбавки, а четвёртый — ничего.</p>
+  </details>
+</main>
+<script>
+'use strict';
+// --- calc core start
+const BRANCHES = 9;
+const STEPS = 30;
+const CHECK_FROM = 11000;
+const CHECK_TO = 20000;
+const CHECK_STEPS = 12;
+const CHECK_STEP = (CHECK_TO - CHECK_FROM) / CHECK_STEPS; // 750 ₽
+const CONV_FROM = 88;   // ниже 88% шагов за конверсию нет
+const CONV_TO = 97;     // 97% — все 9 шагов
+const CONV_STEPS = 9;   // один пункт конверсии = один шаг
+const CONV_STEP = (CONV_TO - CONV_FROM) / CONV_STEPS; // 1 п.п.
+
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+// Сколько шагов даёт уровень конверсии: каждый пункт выше 88% — один шаг.
+function convStepsFor(convPct) {
+  if (!Number.isFinite(convPct)) return 0;
+  return clamp(Math.floor((convPct - CONV_FROM) / CONV_STEP + 1e-9), 0, CONV_STEPS);
+}
+
+// Ровная шкала: 30 одинаковых шагов, премия не больше оклада.
+function evenScale(base, sales, check, convPct, retained) {
+  const limit = Math.max(0, Math.round(base));
+  const step = Math.round(limit / STEPS);
+  const planSteps = clamp(Math.round(sales), 0, BRANCHES);
+  const checkSteps = clamp(Math.floor((check - CHECK_FROM) / CHECK_STEP + 1e-9), 0, CHECK_STEPS);
+  const convEarned = convStepsFor(convPct);
+  const convHeld = clamp(Math.round(retained), 0, BRANCHES);
+  const convSteps = Math.min(convEarned, convHeld);
+  const planBonus = step * planSteps;
+  const checkBonus = step * checkSteps;
+  const convBonus = step * convSteps;
+  return {
+    limit, step, planSteps, checkSteps, convEarned, convHeld, convSteps,
+    planBonus, checkBonus, convBonus,
+    premium: planBonus + checkBonus + convBonus,
+    total: limit + planBonus + checkBonus + convBonus
+  };
+}
+
+// Схемы А (ступени), Б (плавно), В (чек с защитой конверсии): 50 / 30 / 20% от оклада.
+function stepSchemes(base, sales, check, retained) {
+  const limit = Math.max(0, Math.round(base));
+  const planBudget = Math.round(limit * 0.5);
+  const checkBudget = Math.round(limit * 0.3);
+  const convBudget = limit - planBudget - checkBudget;
+  const convBonus = Math.round(convBudget * clamp(retained, 0, BRANCHES) / BRANCHES);
+  const planFloor = sales >= 9 ? 1 : sales >= 7 ? 0.75 : sales >= 5 ? 0.5 : 0;
+  const checkFloor = Math.max(0, Math.min(5, Math.floor((check - 10000) / 2000))) / 5;
+  const checkSmooth = clamp((check - 10000) / 10000, 0, 1);
+  const shapes = [
+    [planFloor, checkFloor],
+    [clamp(sales, 0, BRANCHES) / BRANCHES, checkSmooth],
+    [planFloor, checkFloor * clamp(retained, 0, BRANCHES) / BRANCHES]
+  ];
+  return shapes.map(([planShare, checkShare]) => {
+    const planBonus = Math.round(planBudget * planShare);
+    const checkBonus = Math.round(checkBudget * checkShare);
+    return { planBonus, checkBonus, convBonus, premium: planBonus + checkBonus + convBonus,
+      total: limit + planBonus + checkBonus + convBonus };
+  });
+}
+// --- calc core end
+
+const fmt = new Intl.NumberFormat('ru-RU');
+const money = x => `${fmt.format(Math.round(x))} ₽`;
+const PERCENT = 100;
+const plural = (n, one, few, many) => {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  return b === 1 ? one : many;
+};
+const branchesWord = n => `${n} ${plural(n, 'филиал', 'филиала', 'филиалов')}`;
+const stepsWord = n => `${n} ${plural(n, 'шаг', 'шага', 'шагов')}`;
+
+const el = id => document.getElementById(id);
+const baseInput = el('base');
+const salesInput = el('sales');
+const checkInput = el('check');
+const checkNum = el('check-num');
+const convInput = el('conv');
+const convNum = el('conv-num');
+const retainedInput = el('retained');
+const podsInput = el('pods');
+const convPctInput = el('conv-pct');
+const RX_SHARE = 0.957; // подбор → рецепт, финмодель «План 2027»
+// Чек хранится отдельно: ползунок и числовое поле пишут в одно и то же значение.
+let checkValue = 18348;
+// Конверсия тоже: ползунок, поле в карточке и поле в блоке выручки пишут в одно число.
+let convValue = 92;
+const PRESETS = {
+  oct: { base: 120000, sales: 5, check: 18348, conv: 92, retained: 9 },
+  dec: { base: 120000, sales: 9, check: 20000, conv: 93, retained: 9 },
+  flat: { base: 120000, sales: 3, check: 15000, conv: 88, retained: 5 }
+};
+
+function setCheck(value) {
+  checkValue = clamp(value, CHECK_FROM, CHECK_TO);
+  checkInput.value = String(Math.round(checkValue));
+  checkNum.value = String(Math.round(checkValue));
+}
+
+// Поле, из которого сейчас печатают, не переписываем: иначе курсор прыгает и точка не набирается.
+function setConv(value, from) {
+  convValue = Number.isFinite(value) ? clamp(value, 0, 100) : 0;
+  const shown = String(Math.round(convValue * 10) / 10);
+  if (from !== convInput) convInput.value = shown;
+  if (from !== convNum) convNum.value = shown;
+  if (from !== convPctInput) convPctInput.value = shown;
+}
+
+function readInputs() {
+  const base = baseInput.validity.valid ? baseInput.valueAsNumber : NaN;
+  return {
+    base,
+    sales: salesInput.valueAsNumber,
+    check: checkValue,
+    conv: convValue,
+    retained: retainedInput.valueAsNumber
+  };
+}
+
+// Выручка по своим заказам за месяц: подборы × подбор → рецепт × рецепт → заказ × чек.
+function monthRevenue(pods, convPct, check) {
+  return pods * RX_SHARE * convPct / 100 * check;
+}
+
+// Исходные цифры: с ними сравнивается выручка, пока двигаются ползунки.
+let startRevenue = null;
+function captureStart() {
+  const pods = podsInput.valueAsNumber;
+  startRevenue = Number.isFinite(pods) && Number.isFinite(convValue) ? monthRevenue(pods, convValue, checkValue) : null;
+}
+
+function fillBand(node, total, on) {
+  let html = '';
+  for (let i = 0; i < total; i += 1) html += `<span class="cell${i < on ? ' on' : ''}"></span>`;
+  node.innerHTML = html;
+}
+
+const pct = x => x.toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+
+// Связь премии с выручкой: сколько выручки и сколько шагов премии даёт каждый рычаг.
+function renderGrowth(g) {
+  const pods = podsInput.valueAsNumber;
+  const convPct = convValue;
+  const check = checkValue;
+  const rowsNode = el('growth-rows');
+  const nowNode = el('growth-now');
+  const noteNode = el('growth-note');
+  const badge = el('rev-delta');
+
+  if (!Number.isFinite(pods) || pods < 0) {
+    rowsNode.innerHTML = '';
+    nowNode.textContent = 'Впишите число подборов в месяц, чтобы увидеть выручку.';
+    noteNode.textContent = '';
+    badge.className = 'rev-delta';
+    badge.textContent = 'Впишите подборы, чтобы увидеть дополнительную выручку.';
+    return;
+  }
+
+  const ownOrders = pods * RX_SHARE * convPct / 100;
+  const revenue = ownOrders * check;
+  const revenueDelta = startRevenue === null ? 0 : Math.round(revenue - startRevenue);
+  const chip = revenueDelta === 0 ? '' : ` <span class="${revenueDelta > 0 ? 'grown' : 'fallen'}">${revenueDelta > 0 ? '+' : '−'}${money(Math.abs(revenueDelta))} к исходным</span>`;
+  nowNode.innerHTML = `≈ ${fmt.format(Math.round(ownOrders))} своих заказов в месяц, выручка по ним — <strong>${money(revenue)}</strong>${chip}.`;
+
+  if (revenueDelta === 0) {
+    badge.className = 'rev-delta';
+    badge.textContent = 'Цифры на исходных значениях — дополнительной выручки пока нет.';
+  } else if (revenueDelta > 0) {
+    badge.className = 'rev-delta up';
+    badge.textContent = `Дополнительная выручка: +${money(revenueDelta)} в месяц, +${money(revenueDelta * 12)} за год к исходным цифрам.`;
+  } else {
+    badge.className = 'rev-delta down';
+    badge.textContent = `Выручка ниже исходных цифр на ${money(-revenueDelta)} в месяц: чек или конверсия просели.`;
+  }
+
+  const stepMoney = g && g.step > 0 ? g.step : null;
+  const planRoom = g ? Math.max(0, BRANCHES - g.planSteps) : 0;
+  const checkRoom = g ? Math.max(0, CHECK_STEPS - g.checkSteps) : 0;
+  // Сколько ещё пунктов конверсии реально дадут шаг: мешает и потолок 97%, и число удержавших филиалов.
+  const convRoom = g ? clamp(Math.min(g.convHeld, CONV_STEPS) - g.convEarned, 0, CONV_STEPS) : 0;
+  const heldRoom = g ? clamp(Math.min(g.convEarned, BRANCHES) - g.convHeld, 0, BRANCHES) : 0;
+
+  const premiumCell = (want, room) => {
+    if (stepMoney === null) return '—';
+    const got = Math.min(want, room);
+    return got > 0 ? `+${money(stepMoney * got)}` : 'шаги взяты';
+  };
+
+  const deltaCheck = ownOrders * CHECK_STEP;
+  const convRoomLeft = Math.max(0, 100 - convPct);
+  const deltaConv = n => pods * RX_SHARE * (Math.min(100, convPct + n) - convPct) / 100 * check;
+  const convLabel = n => `Конверсия +${n} п.п. (${pct(convPct)}% → ${pct(Math.min(100, convPct + n))}%) — ${stepsWord(n)}`;
+  const jointSteps = Math.min(1, checkRoom) + Math.min(1, convRoom);
+
+  const rows = [
+    [`Чек +${money(CHECK_STEP)} — один шаг`, deltaCheck, premiumCell(1, checkRoom)],
+    [`Чек +${money(CHECK_STEP * 2)} — два шага`, deltaCheck * 2, premiumCell(2, checkRoom)],
+    [`Чек +${money(CHECK_STEP * 3)} — три шага`, deltaCheck * 3, premiumCell(3, checkRoom)],
+    [convLabel(1), convRoomLeft >= 1 ? deltaConv(1) : null, premiumCell(1, convRoom)],
+    [convLabel(2), convRoomLeft >= 2 ? deltaConv(2) : null, premiumCell(2, convRoom)],
+    [convLabel(3), convRoomLeft >= 3 ? deltaConv(3) : null, premiumCell(3, convRoom)],
+    [`Вместе: чек +${money(CHECK_STEP)} и конверсия +1 п.п.`,
+      deltaCheck + (convRoomLeft >= 1 ? deltaConv(1) : 0),
+      stepMoney === null ? '—' : (jointSteps > 0 ? `+${money(stepMoney * jointSteps)}` : 'шаги взяты')],
+    ['Ещё один филиал выполнил план продаж', null, premiumCell(1, planRoom)],
+    ['Ещё один филиал удержал базу конверсии', null, premiumCell(1, heldRoom)]
+  ];
+  rowsNode.innerHTML = rows.map(([name, delta, premium]) => `<tr><th scope="row">${name}</th>`
+    + (delta === null
+      ? '<td data-label="Выручка в месяц">—</td><td data-label="Выручка в год">—</td>'
+      : `<td class="grown" data-label="Выручка в месяц">+${money(delta)}</td><td class="grown" data-label="Выручка в год">+${money(delta * 12)}</td>`)
+    + `<td data-label="Премия">${premium}</td></tr>`).join('');
+
+  const ratio = stepMoney ? Math.round(deltaCheck / stepMoney) : 0;
+  noteNode.textContent = stepMoney
+    ? `Шаг премии — ${money(stepMoney)}. По чеку он приходит за каждые ${money(CHECK_STEP)}, по конверсии — за каждый пункт. Один шаг по чеку — ${money(deltaCheck)} выручки в месяц (${ratio} ₽ выручки на 1 ₽ премии), один пункт конверсии — ${money(deltaConv(1))}. Рычаги складываются: шаг по чеку и пункт конверсии вместе дают два шага премии. «Шаги взяты» значит, что рычаг уже на потолке — дальше шагов нет. Колонка «в год» — если держать шаг все 12 месяцев.`
+    : 'Укажите оклад, чтобы увидеть, сколько премии даёт каждый шаг. Колонка «в год» — если держать шаг все 12 месяцев.';
+}
+
+function render() {
+  const { base, sales, check, conv, retained } = readInputs();
+  el('sales-out').textContent = String(sales);
+  el('conv-out').textContent = pct(conv);
+  el('retained-out').textContent = String(retained);
+
+  if (!Number.isFinite(base) || base < 0) {
+    el('total').textContent = 'Укажите оклад';
+    el('formula').textContent = '';
+    el('gap').textContent = '';
+    el('gap').className = 'gap';
+    renderGrowth(null);
+    return;
+  }
+
+  const g = evenScale(base, sales, check, conv, retained);
+  const stepMoney = g.step;
+
+  el('sales-hint').textContent = `${money(g.planBonus)} — по ${money(stepMoney)} за филиал, шагов ${g.planSteps} из ${BRANCHES}.`;
+  el('check-hint').textContent = g.step > 0
+    ? `${money(Math.round(check))} — ${stepsWord(g.checkSteps)} из ${CHECK_STEPS}, то есть ${money(g.checkBonus)}. Каждые ${money(CHECK_STEP)} выше ${money(CHECK_FROM)} добавляют один шаг.`
+    : `${money(Math.round(check))} — ${stepsWord(g.checkSteps)} из ${CHECK_STEPS}.`;
+  el('conv-hint').textContent = `${pct(conv)}% — ${stepsWord(g.convEarned)} из ${CONV_STEPS}: шаг за каждый пункт выше ${CONV_FROM}%. Удержали базу ${g.convHeld} из ${BRANCHES} — платятся ${stepsWord(g.convSteps)}: ${money(g.convBonus)}.`;
+  el('retained-hint').textContent = 'Шаг за конверсию платится, только если филиал удержал свою базу подбор → заказ. Уровень конверсии задаёт, сколько шагов заработано, а удержание — сколько из них дойдёт до выплаты.';
+
+  el('total').textContent = money(g.total);
+  el('formula').textContent = `Оклад ${money(g.limit)} + премия ${money(g.premium)}. Максимум при таком окладе — ${money(g.limit * 2)}.`;
+
+  fillBand(el('band-plan'), BRANCHES, g.planSteps);
+  fillBand(el('band-check'), CHECK_STEPS, g.checkSteps);
+  fillBand(el('band-conv'), CONV_STEPS, g.convSteps);
+
+  el('sum-base').textContent = money(g.limit);
+  el('dt-plan').textContent = `План продаж · ${g.planSteps} из ${BRANCHES}`;
+  el('sum-plan').textContent = money(g.planBonus);
+  el('dt-check').textContent = `Средний чек · ${g.checkSteps} из ${CHECK_STEPS}`;
+  el('sum-check').textContent = money(g.checkBonus);
+  el('dt-conv').textContent = `Конверсия · ${g.convSteps} из ${CONV_STEPS}`;
+  el('sum-conv').textContent = money(g.convBonus);
+  el('sum-premium').textContent = `${money(g.premium)} из ${money(g.limit)}`;
+
+  const missing = g.limit - g.premium;
+  const gapBox = el('gap');
+  if (missing <= 0) {
+    gapBox.className = 'gap full';
+    gapBox.textContent = 'Это максимум: все 30 шагов взяты, премия равна окладу.';
+  } else {
+    const parts = [];
+    if (g.planSteps < BRANCHES) parts.push(`${branchesWord(BRANCHES - g.planSteps)} по плану`);
+    if (g.checkSteps < CHECK_STEPS) {
+      const nextCheck = CHECK_FROM + (g.checkSteps + 1) * CHECK_STEP;
+      parts.push(`${stepsWord(CHECK_STEPS - g.checkSteps)} по чеку (ближайший — при ${money(nextCheck)})`);
+    }
+    if (g.convSteps < CONV_STEPS) {
+      if (Math.min(g.convEarned, CONV_STEPS) > g.convHeld) {
+        parts.push(`${branchesWord(Math.min(g.convEarned, CONV_STEPS) - g.convHeld)} вернуть в базу конверсии`);
+      } else {
+        const nextConv = CONV_FROM + (g.convEarned + 1) * CONV_STEP;
+        parts.push(`${stepsWord(CONV_STEPS - g.convSteps)} по конверсии (ближайший — при ${pct(nextConv)}%)`);
+      }
+    }
+    gapBox.className = 'gap';
+    gapBox.textContent = `До максимума не хватает ${money(missing)}: ${parts.join(', ')}.`;
+  }
+
+  const abc = stepSchemes(base, sales, check, retained);
+  const rows = [
+    ['Г. Ровная шкала', g],
+    ['А. Ступени', abc[0]],
+    ['Б. Плавный рост', abc[1]],
+    ['В. Чек с защитой конверсии', abc[2]]
+  ];
+  el('schemes').innerHTML = rows.map(([name, x]) => {
+    const diff = x.premium - g.premium;
+    const diffText = diff === 0 ? '—' : `${diff > 0 ? '+' : '−'}${money(Math.abs(diff))}`;
+    return `<tr><th scope="row">${name}</th><td>${money(x.premium)}</td><td>${money(x.total)}</td><td>${diffText}</td></tr>`;
+  }).join('');
+
+  renderGrowth(g);
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  baseInput.value = String(p.base);
+  salesInput.value = String(p.sales);
+  setCheck(p.check);
+  setConv(p.conv);
+  retainedInput.value = String(p.retained);
+  captureStart();
+  render();
+}
+
+for (const input of [baseInput, salesInput, retainedInput, podsInput]) {
+  input.addEventListener('input', render);
+  input.addEventListener('change', render);
+}
+convInput.addEventListener('input', () => { setConv(convInput.valueAsNumber, convInput); render(); });
+convNum.addEventListener('input', () => {
+  const value = convNum.valueAsNumber;
+  if (Number.isFinite(value) && value >= 0 && value <= 100) {
+    setConv(value, convNum);
+    render();
+  }
+});
+convNum.addEventListener('change', () => { setConv(convNum.valueAsNumber); render(); });
+convPctInput.addEventListener('input', () => {
+  const value = convPctInput.valueAsNumber;
+  if (Number.isFinite(value) && value >= 0 && value <= 100) {
+    setConv(value, convPctInput);
+    render();
+  }
+});
+convPctInput.addEventListener('change', () => { setConv(convPctInput.valueAsNumber); render(); });
+checkInput.addEventListener('input', () => { setCheck(checkInput.valueAsNumber); render(); });
+// В числовом поле считаем сразу, как только значение попало в диапазон, и выравниваем его при уходе из поля.
+checkNum.addEventListener('input', () => {
+  const value = checkNum.valueAsNumber;
+  if (Number.isFinite(value) && value >= CHECK_FROM && value <= CHECK_TO) {
+    checkValue = value;
+    checkInput.value = String(Math.round(value));
+    render();
+  }
+});
+checkNum.addEventListener('change', () => {
+  const value = checkNum.valueAsNumber;
+  setCheck(Number.isFinite(value) ? value : checkValue);
+  render();
+});
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => applyPreset(button.dataset.preset));
+}
+captureStart();
+render();
+</script>
+</body>
+</html>
