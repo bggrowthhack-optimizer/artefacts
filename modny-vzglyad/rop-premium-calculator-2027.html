@@ -16,65 +16,74 @@
     --conv: #7a5fbe;
     --line: #d5deeb;
   }
+  /* Размер основы привязан к высоте окна: страница сжимается целиком, а не обрезается. */
+  html { font-size: clamp(9px, 1.95vh, 15px); }
   * { box-sizing: border-box; }
   body { margin: 0; }
-  main { width: min(1060px, 100%); margin: 0 auto; padding: 18px 16px 22px; }
-  h1 { margin: 2px 0 5px; font-size: clamp(20px, 3vw, 25px); line-height: 1.15; }
-  h2 { margin: 0 0 9px; font-size: 14px; }
-  p { margin: 0; line-height: 1.45; }
-  .eyebrow { font-size: 10.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #31568f; }
-  .lead { max-width: 96ch; color: #3b4d66; font-size: 12.5px; }
-  .grid { display: grid; gap: 12px; margin-top: 12px; }
-  @media (min-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: start; } }
-  .card { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  .field { margin-bottom: 12px; }
+  main { width: min(70rem, 100%); margin: 0 auto; padding: 1rem 1rem 1.1rem; }
+  h1 { margin: 0.12rem 0 0.3rem; font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.15; }
+  h2 { margin: 0 0 0.55rem; font-size: 0.9rem; }
+  p { margin: 0; line-height: 1.4; }
+  .eyebrow { font-size: 0.68rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #31568f; }
+  .lead { max-width: 100ch; color: #3b4d66; font-size: 0.82rem; }
+  .grid { display: grid; gap: 0.75rem; margin-top: 0.7rem; }
+  @media (min-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: start; } }
+  .card { padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; }
+  .field { margin-bottom: 0.7rem; }
   .field:last-child { margin-bottom: 0; }
-  .field > label { display: block; font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+  .field > label { display: block; font-size: 0.82rem; font-weight: 650; margin-bottom: 0.22rem; }
   .field output { font-weight: 750; color: #174e8a; }
-  input[type="number"] { width: 100%; min-height: 32px; padding: 4px 8px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; color: inherit; background: #fff; border: 1px solid #879bb7; border-radius: 7px; }
-  input[type="range"] { width: 100%; height: 22px; margin: 0; accent-color: #31568f; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; align-items: center; }
+  .hint-inline { font-weight: 500; font-size: 0.72rem; color: #45566d; }
+  input[type="number"] { width: 100%; min-height: 1.9rem; padding: 0.2rem 0.45rem; font: inherit; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: inherit; background: #fff; border: 1px solid #879bb7; border-radius: 0.4rem; }
+  input[type="range"] { width: 100%; height: 1.35rem; margin: 0; accent-color: #31568f; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 5.4rem; gap: 0.45rem; align-items: center; }
   .row input[type="number"] { text-align: right; }
-  .hint { margin-top: 3px; font-size: 11.5px; line-height: 1.35; color: #45566d; }
+  .hint { margin-top: 0.18rem; font-size: 0.74rem; line-height: 1.3; color: #45566d; }
   input:focus-visible { outline: 2px solid #4878c6; outline-offset: 1px; }
   input:invalid { border-color: #b74931; }
 
-  .result-total { font-size: clamp(24px, 4.2vw, 30px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: #174e8a; font-variant-numeric: tabular-nums; }
-  .result-formula { margin-top: 5px; font-size: 12px; color: #45566d; }
+  .result-total { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: #174e8a; font-variant-numeric: tabular-nums; }
+  .result-formula { margin-top: 0.28rem; font-size: 0.76rem; color: #45566d; }
 
-  .strip { display: grid; grid-template-columns: 9fr 12fr 9fr; gap: 8px; margin: 10px 0 4px; }
+  .strip { display: grid; grid-template-columns: 9fr 12fr 9fr; gap: 0.45rem; margin: 0.6rem 0 0.2rem; }
   .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2px; }
-  .band-name { margin-top: 4px; font-size: 10.5px; color: #45566d; text-align: center; }
-  .cell { height: 14px; border-radius: 3px; background: #e7edf6; }
+  .band-name { margin-top: 0.22rem; font-size: 0.66rem; color: #45566d; text-align: center; }
+  .cell { height: 0.8rem; border-radius: 0.2rem; background: #e7edf6; }
   .cell.on { background: var(--plan); }
   .band.check .cell.on { background: var(--check); }
   .band.conv .cell.on { background: var(--conv); }
 
-  dl.breakdown { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 9px 0 0; font-size: 12.5px; }
+  dl.breakdown { display: grid; grid-template-columns: 1fr auto; gap: 0.14rem 0.6rem; margin: 0.5rem 0 0; font-size: 0.78rem; }
   dl.breakdown dt { color: #3b4d66; }
   dl.breakdown dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  dl.breakdown .sum { padding-top: 5px; border-top: 1px solid #e6ecf4; font-weight: 750; color: #172539; }
+  dl.breakdown .sum { padding-top: 0.28rem; border-top: 1px solid #e6ecf4; font-weight: 750; color: #172539; }
   dl.breakdown .sum dd { color: #174e8a; }
 
-  .forecast { margin-top: 12px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
-  .tile { padding: 8px 10px; border: 1px solid #e2e9f3; border-radius: 9px; background: #f8fafd; }
-  .tile-label { font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #45566d; }
-  .tile-value { margin-top: 3px; font-size: clamp(16px, 2.3vw, 20px); font-weight: 800; line-height: 1.15; color: #174e8a; font-variant-numeric: tabular-nums; }
+  .forecast { margin-top: 0.7rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.5rem; }
+  .tile { padding: 0.45rem 0.6rem; border: 1px solid #e2e9f3; border-radius: 0.55rem; background: #f8fafd; }
+  .tile-label { font-size: 0.65rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #45566d; }
+  .tile-value { margin-top: 0.15rem; font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 800; line-height: 1.15; color: #174e8a; font-variant-numeric: tabular-nums; }
   .tile-value.grown { color: #1f7a63; }
-  .tile-value.muted { color: #8a8f98; font-size: 14px; }
-  .tile-sub { margin-top: 3px; font-size: 11px; line-height: 1.35; color: #45566d; }
-  .rev-note { margin-top: 8px; font-size: 10.5px; color: #45566d; }
+  .tile-value.muted { color: #8a8f98; font-size: 0.95rem; }
+  .tile-sub { margin-top: 0.15rem; font-size: 0.7rem; line-height: 1.3; color: #45566d; }
+  .rev-note { margin-top: 0.4rem; font-size: 0.68rem; line-height: 1.3; color: #45566d; }
 
-  details { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  summary { cursor: pointer; font-weight: 650; font-size: 13px; }
-  details > p { margin-top: 7px; font-size: 12px; color: #3b4d66; }
+  details { margin-top: 0.65rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 0.7rem; background: #fff; }
+  summary { cursor: pointer; font-weight: 650; font-size: 0.82rem; }
+  details > p { margin-top: 0.35rem; font-size: 0.75rem; color: #3b4d66; }
 
-  @media (max-width: 680px) {
+  @media (max-width: 759px) {
+    /* Карточки встают друг под друга — компенсируем высоту более мелкой основой. */
+    html { font-size: clamp(9px, 1.6vh, 12.6px); }
     .strip { grid-template-columns: 1fr; }
-    .cell { height: 12px; }
+    .cell { height: 0.7rem; }
+  }
+  @media (max-width: 480px) {
+    html { font-size: clamp(9px, 1.45vh, 11.8px); }
   }
   @media print {
+    html { font-size: 12px; }
     main { padding: 0; }
     details { display: none; }
   }
@@ -85,7 +94,7 @@
   <header>
     <p class="eyebrow">Модный взгляд · 2027</p>
     <h1>Калькулятор премии РОПа</h1>
-    <p class="lead">Оклад 120 000 ₽ платится всегда, сверху премия до 60 000 ₽: 30 шагов по 2 000 ₽ — 9 за филиалы в плане, 12 за средний чек, 9 за филиалы с конверсией выше 90%.</p>
+    <p class="lead">Оклад 120 000 ₽ платится всегда, сверху премия до 60 000 ₽: 9 шагов по 2 000 ₽ за филиалы в плане, 20 шагов по 1 650 ₽ за средний чек (каждые 500 ₽ от 10 000 до 20 000), 9 шагов по 1 000 ₽ за филиалы с конверсией выше 90%.</p>
   </header>
 
   <div class="grid">
@@ -108,10 +117,10 @@
       </div>
 
       <div class="field">
-        <label for="check">Средний чек заказа: <output id="check-out" for="check">18 348</output> ₽</label>
+        <label for="check">Средний чек заказа: <output id="check-out" for="check">18 348</output> ₽ <span class="hint-inline">(лестница 10 000 → 20 000)</span></label>
         <div class="row">
-          <input id="check" type="range" min="14000" max="20000" step="1" value="18348">
-          <input id="check-num" type="number" inputmode="numeric" min="14000" max="20000" step="1" value="18348" aria-label="Средний чек заказа, рублей">
+          <input id="check" type="range" min="10000" max="20000" step="1" value="18348">
+          <input id="check-num" type="number" inputmode="numeric" min="10000" max="20000" step="1" value="18348" aria-label="Средний чек заказа, рублей">
         </div>
         <p class="hint" id="check-hint"></p>
       </div>
@@ -138,7 +147,7 @@
         </div>
         <div>
           <div class="band check" id="band-check"></div>
-          <div class="band-name">Чек · 12 шагов</div>
+          <div class="band-name">Чек · 20 шагов</div>
         </div>
         <div>
           <div class="band conv" id="band-conv"></div>
@@ -181,12 +190,12 @@
         <p class="tile-sub" id="fc-roi-sub"></p>
       </div>
     </div>
-    <p class="rev-note" id="fc-note">База: все филиалы на 88%, чек 14 000 ₽ — от неё считаются рост и ROI.</p>
+    <p class="rev-note" id="fc-note">База: все филиалы на 88%, чек 10 000 ₽ — от неё считаются рост и ROI.</p>
   </section>
 
   <details>
     <summary>Как считаются шаги</summary>
-    <p>План продаж: один филиал, выполнивший план, — один шаг, всего девять. Средний чек: каждые 500 ₽ выше 14 000 ₽ — шаг, потолок 20 000 ₽ (12 шагов). Конверсия: один филиал выше 90% — шаг, всего девять. Премия — сумма шагов × 2 000 ₽, максимум 60 000 ₽. Оклад и премия вместе дают 120 000–180 000 ₽.</p>
+    <p>План продаж: один филиал, выполнивший план, — шаг по 2 000 ₽, всего девять шагов (18 000 ₽). Средний чек: каждые 500 ₽ выше 10 000 ₽ — шаг по 1 650 ₽, потолок 20 000 ₽, двадцать шагов (33 000 ₽). Конверсия: один филиал выше 90% — шаг по 1 000 ₽, всего девять (9 000 ₽). Сумма трёх КПИ — 60 000 ₽, оклад с премией дают 120 000–180 000 ₽.</p>
     <p>Число филиалов с конверсией выше 90% вводится по отчёту вручную: 0 в поле значит, что порог пока не взял ни один филиал, а не то, что данных нет.</p>
     <p>Прогноз выручки: подборы × 0,957 (доля подборов, дошедших до рецепта) × средняя конверсия сети × чек. Средняя конверсия складывается из доли филиалов выше порога: филиал выше 90% держит 91%, остальные — 88%. Поэтому ползунок конверсии меняет число заказов само, вводить их не нужно. «В год» — если держать цифры все 12 месяцев.</p>
   </details>
@@ -195,15 +204,15 @@
 <script>
 'use strict';
 // --- calc core start
-const STEP_MONEY = 2000;
-const CHECK_FROM = 14000;
+const STEP_PRICE = { plan: 2000, check: 1650, conv: 1000 }; // цена шага по каждому КПИ
+const CHECK_FROM = 10000;
 const CHECK_TO = 20000;
 const CHECK_STEP = 500;
 const RX_SHARE = 0.957; // подбор → рецепт, финмодель «План 2027»
 const CONV_LOW = 88;    // филиал ниже порога 90%
 const CONV_HIGH = 91;   // филиал выше порога 90%
-const KPI_STEPS = { plan: 9, check: 12, conv: 9 };
-const PREMIUM_MAX = STEP_MONEY * (KPI_STEPS.plan + KPI_STEPS.check + KPI_STEPS.conv); // 60 000
+const KPI_STEPS = { plan: 9, check: 20, conv: 9 };
+const PREMIUM_MAX = STEP_PRICE.plan * KPI_STEPS.plan + STEP_PRICE.check * KPI_STEPS.check + STEP_PRICE.conv * KPI_STEPS.conv; // 60 000
 
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
@@ -213,14 +222,11 @@ function calc({ base, plan, check, conv }) {
   const checkSteps = clamp(Math.floor((check - CHECK_FROM) / CHECK_STEP + 1e-9), 0, KPI_STEPS.check);
   const convSteps = clamp(Math.round(conv), 0, KPI_STEPS.conv);
   const steps = planSteps + checkSteps + convSteps;
-  const premium = STEP_MONEY * steps;
-  return {
-    limit, planSteps, checkSteps, convSteps, steps,
-    planBonus: STEP_MONEY * planSteps,
-    checkBonus: STEP_MONEY * checkSteps,
-    convBonus: STEP_MONEY * convSteps,
-    premium, total: limit + premium
-  };
+  const planBonus = STEP_PRICE.plan * planSteps;
+  const checkBonus = STEP_PRICE.check * checkSteps;
+  const convBonus = STEP_PRICE.conv * convSteps;
+  const premium = planBonus + checkBonus + convBonus;
+  return { limit, planSteps, checkSteps, convSteps, steps, planBonus, checkBonus, convBonus, premium, total: limit + premium };
 }
 
 // Прогноз: подборы превращаются в заказы через конверсию сети, заказы — в выручку через чек.
@@ -359,12 +365,12 @@ function render() {
   el('check-out').textContent = fmt.format(Math.round(checkValue));
   el('conv-out').textContent = String(g.convSteps);
 
-  el('plan-hint').textContent = `${stepsWord(g.planSteps)} из ${KPI_STEPS.plan} — ${money(g.planBonus)}.`;
-  el('check-hint').textContent = `${stepsWord(g.checkSteps)} из ${KPI_STEPS.check} — ${money(g.checkBonus)}; шаг ${money(CHECK_STEP)}, потолок ${money(CHECK_TO)}. Считаются все заказы, включая чужие.`;
-  el('conv-hint').textContent = `${stepsWord(g.convSteps)} из ${KPI_STEPS.conv} — ${money(g.convBonus)}.`;
+  el('plan-hint').textContent = `${stepsWord(g.planSteps)} из ${KPI_STEPS.plan} по ${money(STEP_PRICE.plan)} — ${money(g.planBonus)}.`;
+  el('check-hint').textContent = `${stepsWord(g.checkSteps)} из ${KPI_STEPS.check} по ${money(STEP_PRICE.check)} — ${money(g.checkBonus)}; шаг ${money(CHECK_STEP)}, считаются все заказы, включая чужие.`;
+  el('conv-hint').textContent = `${stepsWord(g.convSteps)} из ${KPI_STEPS.conv} по ${money(STEP_PRICE.conv)} — ${money(g.convBonus)}.`;
 
   el('total').textContent = money(g.total);
-  el('formula').textContent = `Оклад ${money(g.limit)} + премия ${money(g.premium)} из ${money(PREMIUM_MAX)}. Всего шагов: ${g.steps} из 30.`;
+  el('formula').textContent = `Оклад ${money(g.limit)} + премия ${money(g.premium)} из ${money(PREMIUM_MAX)}. Всего шагов: ${g.steps} из 38.`;
 
   fillBand(el('band-plan'), KPI_STEPS.plan, g.planSteps);
   fillBand(el('band-check'), KPI_STEPS.check, g.checkSteps);
