@@ -18,62 +18,65 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; }
-  main { width: min(1080px, 100%); margin: 0 auto; padding: 32px 16px 56px; }
-  h1 { margin: 6px 0 10px; font-size: clamp(26px, 4.6vw, 36px); line-height: 1.15; }
-  h2 { margin: 0 0 14px; font-size: 17px; }
-  p { margin: 0; line-height: 1.5; }
-  .eyebrow { font-size: 13px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #31568f; }
-  .lead { max-width: 62ch; color: #3b4d66; font-size: 15px; }
-  .grid { display: grid; gap: 16px; margin-top: 20px; }
-  @media (min-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } }
-  .card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-  .field { margin-bottom: 20px; }
+  main { width: min(1060px, 100%); margin: 0 auto; padding: 18px 16px 22px; }
+  h1 { margin: 2px 0 5px; font-size: clamp(20px, 3vw, 25px); line-height: 1.15; }
+  h2 { margin: 0 0 9px; font-size: 14px; }
+  p { margin: 0; line-height: 1.45; }
+  .eyebrow { font-size: 10.5px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: #31568f; }
+  .lead { max-width: 96ch; color: #3b4d66; font-size: 12.5px; }
+  .grid { display: grid; gap: 12px; margin-top: 12px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: start; } }
+  .card { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .field { margin-bottom: 12px; }
   .field:last-child { margin-bottom: 0; }
-  .field > label { display: block; font-size: 14px; font-weight: 650; margin-bottom: 7px; }
+  .field > label { display: block; font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
   .field output { font-weight: 750; color: #174e8a; }
-  input[type="number"] { width: 100%; min-height: 42px; padding: 8px 10px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: #fff; border: 1px solid #879bb7; border-radius: 8px; }
-  input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: #31568f; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 10px; align-items: center; }
+  input[type="number"] { width: 100%; min-height: 32px; padding: 4px 8px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; color: inherit; background: #fff; border: 1px solid #879bb7; border-radius: 7px; }
+  input[type="range"] { width: 100%; height: 22px; margin: 0; accent-color: #31568f; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; align-items: center; }
   .row input[type="number"] { text-align: right; }
-  .hint { margin-top: 6px; font-size: 13px; color: #45566d; }
-  input:focus-visible { outline: 3px solid #4878c6; outline-offset: 2px; }
+  .hint { margin-top: 3px; font-size: 11.5px; line-height: 1.35; color: #45566d; }
+  input:focus-visible { outline: 2px solid #4878c6; outline-offset: 1px; }
   input:invalid { border-color: #b74931; }
 
-  .result-total { font-size: clamp(34px, 7vw, 46px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: #174e8a; font-variant-numeric: tabular-nums; }
-  .result-formula { margin-top: 8px; font-size: 14px; color: #45566d; }
+  .result-total { font-size: clamp(24px, 4.2vw, 30px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; color: #174e8a; font-variant-numeric: tabular-nums; }
+  .result-formula { margin-top: 5px; font-size: 12px; color: #45566d; }
 
-  .strip { display: grid; grid-template-columns: 9fr 12fr 9fr; gap: 10px; margin: 18px 0 6px; }
-  .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3px; }
-  .band-name { margin-top: 6px; font-size: 12px; color: #45566d; text-align: center; }
-  .cell { height: 26px; border-radius: 4px; background: #e7edf6; }
+  .strip { display: grid; grid-template-columns: 9fr 12fr 9fr; gap: 8px; margin: 10px 0 4px; }
+  .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2px; }
+  .band-name { margin-top: 4px; font-size: 10.5px; color: #45566d; text-align: center; }
+  .cell { height: 14px; border-radius: 3px; background: #e7edf6; }
   .cell.on { background: var(--plan); }
   .band.check .cell.on { background: var(--check); }
   .band.conv .cell.on { background: var(--conv); }
 
-  dl.breakdown { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; margin: 14px 0 0; font-size: 14px; }
+  dl.breakdown { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 9px 0 0; font-size: 12.5px; }
   dl.breakdown dt { color: #3b4d66; }
   dl.breakdown dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  dl.breakdown .sum { padding-top: 8px; border-top: 1px solid #e6ecf4; font-weight: 750; color: #172539; }
+  dl.breakdown .sum { padding-top: 5px; border-top: 1px solid #e6ecf4; font-weight: 750; color: #172539; }
   dl.breakdown .sum dd { color: #174e8a; }
 
-
-  .forecast { margin-top: 16px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .tile { padding: 12px 14px; border: 1px solid #e2e9f3; border-radius: 11px; background: #f8fafd; }
-  .tile-label { font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #45566d; }
-  .tile-value { margin-top: 6px; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.15; color: #174e8a; font-variant-numeric: tabular-nums; }
+  .forecast { margin-top: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .tile { padding: 8px 10px; border: 1px solid #e2e9f3; border-radius: 9px; background: #f8fafd; }
+  .tile-label { font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #45566d; }
+  .tile-value { margin-top: 3px; font-size: clamp(16px, 2.3vw, 20px); font-weight: 800; line-height: 1.15; color: #174e8a; font-variant-numeric: tabular-nums; }
   .tile-value.grown { color: #1f7a63; }
-  .tile-value.muted { color: #8a8f98; font-size: 18px; }
-  .tile-sub { margin-top: 6px; font-size: 13px; color: #45566d; }
-  .rev-note { margin-top: 12px; font-size: 12px; color: #45566d; }
+  .tile-value.muted { color: #8a8f98; font-size: 14px; }
+  .tile-sub { margin-top: 3px; font-size: 11px; line-height: 1.35; color: #45566d; }
+  .rev-note { margin-top: 8px; font-size: 10.5px; color: #45566d; }
 
-  details { margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-  summary { cursor: pointer; font-weight: 650; font-size: 15px; }
-  details > p { margin-top: 10px; font-size: 14px; color: #3b4d66; }
+  details { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  summary { cursor: pointer; font-weight: 650; font-size: 13px; }
+  details > p { margin-top: 7px; font-size: 12px; color: #3b4d66; }
 
   @media (max-width: 680px) {
     .strip { grid-template-columns: 1fr; }
-    .rev-field { grid-template-columns: minmax(0, 1fr) 110px; }
+    .cell { height: 12px; }
+  }
+  @media print {
+    main { padding: 0; }
+    details { display: none; }
   }
 </style>
 </head>
@@ -82,7 +85,7 @@
   <header>
     <p class="eyebrow">Модный взгляд · 2027</p>
     <h1>Калькулятор премии РОПа</h1>
-    <p class="lead">Оклад 120 000 ₽ платится всегда. Сверху премия до 60 000 ₽: 30 равных шагов по 2 000 ₽ — 9 за филиалы по плану, 12 за средний чек, 9 за филиалы с конверсией выше 90%.</p>
+    <p class="lead">Оклад 120 000 ₽ платится всегда, сверху премия до 60 000 ₽: 30 шагов по 2 000 ₽ — 9 за филиалы в плане, 12 за средний чек, 9 за филиалы с конверсией выше 90%.</p>
   </header>
 
   <div class="grid">
@@ -92,7 +95,7 @@
       <div class="field">
         <label for="pods">Подборов в сети за месяц</label>
         <input id="pods" type="number" inputmode="numeric" min="0" max="200000" step="1" value="290" aria-label="Подборов в сети за месяц, числом">
-        <p class="hint">Поток клиентов: сколько подборов было в сети. От работы РОПа не зависит, поэтому на ползунки не влияет.</p>
+        <p class="hint">Поток клиентов, от работы РОПа не зависит.</p>
       </div>
 
       <div class="field">
@@ -106,9 +109,8 @@
 
       <div class="field">
         <label for="check">Средний чек заказа: <output id="check-out" for="check">18 348</output> ₽</label>
-        <input id="check" type="range" min="14000" max="20000" step="1" value="18348">
-        <div class="row" style="margin-top:8px">
-          <p class="hint" style="margin:0">Считаются все заказы филиала — и свои, и чужие.</p>
+        <div class="row">
+          <input id="check" type="range" min="14000" max="20000" step="1" value="18348">
           <input id="check-num" type="number" inputmode="numeric" min="14000" max="20000" step="1" value="18348" aria-label="Средний чек заказа, рублей">
         </div>
         <p class="hint" id="check-hint"></p>
@@ -179,7 +181,7 @@
         <p class="tile-sub" id="fc-roi-sub"></p>
       </div>
     </div>
-    <p class="rev-note" id="fc-note">Базовый уровень — все филиалы на 88%, чек 14 000 ₽. Рост считается от него.</p>
+    <p class="rev-note" id="fc-note">База: все филиалы на 88%, чек 14 000 ₽ — от неё считаются рост и ROI.</p>
   </section>
 
   <details>
@@ -238,6 +240,7 @@ function forecast({ pods, convSteps, check }) {
 
 const fmt = new Intl.NumberFormat('ru-RU');
 const money = x => `${fmt.format(Math.round(x))} ₽`;
+const mln = x => `${(x / 1e6).toLocaleString('ru-RU', { maximumFractionDigits: 1 })} млн ₽`;
 const pct = x => x.toLocaleString('ru-RU', { maximumFractionDigits: 1 });
 const plural = (n, one, few, many) => {
   const a = Math.abs(n) % 100, b = a % 10;
@@ -315,27 +318,27 @@ function renderForecast(g, f) {
 
   revenue.className = 'tile-value';
   revenue.textContent = money(f.revenue);
-  revenueYear.textContent = `${money(f.revenue * 12)} за год, если цифры продержатся 12 месяцев.`;
+  revenueYear.textContent = `${mln(f.revenue * 12)} за год.`;
 
   orders.textContent = `${fmt.format(Math.round(f.orders))} из ${fmt.format(Math.round(f.pods))}`;
-  conv.textContent = `подборов превратились в заказы: конверсия сети ${pct(f.convAvg)}%, ${f.inside} из ${KPI_STEPS.conv} филиалов выше 90%.`;
+  conv.textContent = `подборов стали заказами, конверсия сети ${pct(f.convAvg)}%.`;
 
   if (f.gain > 0) {
     const share = f.baseRevenue > 0 ? f.gain / f.baseRevenue * 100 : 0;
     growth.className = 'tile-value grown';
     growth.textContent = `+${money(f.gain)}`;
-    growthSub.textContent = `${money(f.gain * 12)} за год, +${pct(share)}% к базовому уровню.`;
+    growthSub.textContent = `${mln(f.gain * 12)} за год, +${pct(share)}% к базе.`;
   } else {
     growth.className = 'tile-value muted';
     growth.textContent = 'нет роста';
-    growthSub.textContent = 'Цифры на базовом уровне: все филиалы ниже 90%, чек на нижней границе.';
+    growthSub.textContent = 'Все филиалы ниже 90%, чек на нижней границе.';
   }
 
   if (g.premium > 0 && f.gain > 0) {
     const k = f.gain / g.premium;
     roi.className = 'tile-value';
     roi.textContent = `${fmt.format(Math.round(k))} ₽`;
-    roiSub.textContent = `выручки на каждый рубль дохода сверх оклада: ${money(f.gain)} ÷ ${money(g.premium)}.`;
+    roiSub.textContent = `выручки на 1 ₽ дохода сверх оклада (${money(f.gain)} ÷ ${money(g.premium)}).`;
   } else {
     roi.className = 'tile-value muted';
     roi.textContent = g.premium === 0 ? 'нет премии' : 'нет роста';
@@ -357,7 +360,7 @@ function render() {
   el('conv-out').textContent = String(g.convSteps);
 
   el('plan-hint').textContent = `${stepsWord(g.planSteps)} из ${KPI_STEPS.plan} — ${money(g.planBonus)}.`;
-  el('check-hint').textContent = `${stepsWord(g.checkSteps)} из ${KPI_STEPS.check} — ${money(g.checkBonus)}; каждый шаг это ${money(CHECK_STEP)} к чеку, до потолка ${money(CHECK_TO)}.`;
+  el('check-hint').textContent = `${stepsWord(g.checkSteps)} из ${KPI_STEPS.check} — ${money(g.checkBonus)}; шаг ${money(CHECK_STEP)}, потолок ${money(CHECK_TO)}. Считаются все заказы, включая чужие.`;
   el('conv-hint').textContent = `${stepsWord(g.convSteps)} из ${KPI_STEPS.conv} — ${money(g.convBonus)}.`;
 
   el('total').textContent = money(g.total);
