@@ -22,6 +22,16 @@ p{line-height:1.4}
 .route li{display:grid;grid-template-columns:1fr 2fr;gap:1em;align-items:center;margin:.3em 0;padding:.85em 1em;background:#eff6f3}
 .route li:nth-child(even){background:#f7f9f8}
 .route p,.route h2{margin:0}
+.projects{width:100%;border-collapse:collapse;font-size:clamp(.96rem,1.22vw,1.35rem);line-height:1.34}
+.projects th,.projects td{text-align:left;padding:.63em .82em;vertical-align:middle}
+.projects thead th{font-size:.8em;color:#087568;text-transform:uppercase}
+.projects tbody tr:nth-child(odd){background:#eff6f3}
+.projects tbody tr:nth-child(even){background:#f7f9f8}
+.projects tbody tr{border-bottom:4px solid #fff}
+.projects tbody th{width:15%}
+.projects td:nth-child(2):not(:last-child){width:34%}
+@media screen and (max-width:720px){.projects,.projects tbody,.projects tr,.projects th,.projects td{display:block;width:100%}.projects thead{display:none}.projects tbody th,.projects td:nth-child(2):not(:last-child){width:100%}.projects td::before{content:attr(data-label);display:block;color:#087568;font-size:.73em;font-weight:700}}
+@media print{.projects{font-size:11pt}}
 nav{background:#173747;color:#fff;position:fixed;bottom:0;left:0;right:0;padding:8px max(3vw,14px)}
 nav div{display:flex;align-items:center;gap:10px}
 nav[hidden]{display:none}
@@ -38,33 +48,34 @@ button:focus-visible{outline:3px solid #eead39}
 <main>
 <section class="slide" id="slide-1" aria-label="Слайд 1">
 <header><b>ПОРТФЕЛЬ / КОГОРТА 1</b><span>01 / 04</span></header>
-<h1>Условия оплаты за результат согласованы</h1>
-<p class="lead">Фокус — перевести договорённость в работающий процесс.</p>
-<ul class="route">
-<li><h2>Подготовить запуск</h2><p>Проверить готовность команды, данных и ответственных. Зафиксировать исходное значение показателя.</p></li>
-<li><h2>Запустить цикл работы</h2><p>Разобрать показатели с клиентом, выбрать действия и договориться, как проверять их результат.</p></li>
-</ul>
+<h1>Оплата за рост KPI согласована</h1>
+<table class="projects"><thead><tr><th scope="col">Проект</th><th scope="col">Ограничение</th><th scope="col">План на 2 недели</th></tr></thead><tbody>
+<tr><th scope="row">Проект 01</th><td data-label="Ограничение">Переход с консалтинга на платформу согласован, но пока проект остаётся в консалтинге.</td><td data-label="План на 2 недели">Продолжать консалтинг и подготовить переход: определить дату запуска и ответственных.</td></tr>
+<tr><th scope="row">Проект 02</th><td data-label="Ограничение">Условия согласованы; оплата ещё не поступила, управленческий цикл не запущен.</td><td data-label="План на 2 недели">Получить оплату, провести первую планёрку, поставить задачи и назначить проверку.</td></tr>
+<tr><th scope="row">Проект 03</th><td data-label="Ограничение">Условия согласованы; остались договор и оплата.</td><td data-label="План на 2 недели">Подписать договор, получить оплату и запустить управленческий цикл в пилотных салонах.</td></tr>
+</tbody></table>
 </section>
 <section class="slide" id="slide-2" aria-label="Слайд 2">
 <header><b>ПОРТФЕЛЬ / КОГОРТА 2</b><span>02 / 04</span></header>
-<h1>Условия нужно согласовать</h1>
-<p class="lead">Фокус — понять, за какой результат обе стороны готовы отвечать.</p>
-<ul class="route">
-<li><h2>Подготовить предложение</h2><p>Описать исходную точку, целевой показатель и способ измерения. Уточнить, какие ресурсы нужны со стороны клиента.</p></li>
-<li><h2>Проверить готовность</h2><p>Обсудить предложение с теми, кто принимает решение, и зафиксировать, что ещё мешает договориться.</p></li>
-</ul>
+<h1>Где нужно проверить или согласовать условия</h1>
+<table class="projects"><thead><tr><th scope="col">Проект</th><th scope="col">Ограничение</th><th scope="col">План на 2 недели</th></tr></thead><tbody>
+<tr><th scope="row">Проект 04</th><td data-label="Ограничение">Принцип оплаты за KPI согласован. Условия расширения на дополнительные салоны ещё не утверждены.</td><td data-label="План на 2 недели">Обсудить предложение по расширению: при каком результате подключаем новые салоны, какие именно и на каких условиях.</td></tr>
+<tr><th scope="row">Проект 05</th><td data-label="Ограничение">Коммерческое предложение готово, но клиент отложил обсуждение и попросил пока работать на текущих условиях.</td><td data-label="План на 2 недели">Предложить годовой план с разбивкой по кварталам и показателям. На основе готового предложения показать, как привязать оплату к результатам.</td></tr>
+<tr><th scope="row">Проект 06</th><td data-label="Ограничение">Один руководитель управляет продажами в нескольких городах без команды руководителей отделов продаж.</td><td data-label="План на 2 недели">Показать собственнику, зачем нужна команда. Проверить готовность нанять руководителей, подключить ещё один город и обсудить прогрессивную шкалу оплаты за рост KPI.</td></tr>
+</tbody></table>
 </section>
 <section class="slide" id="slide-3" aria-label="Слайд 3">
 <header><b>ПОРТФЕЛЬ / КОГОРТА 3</b><span>03 / 04</span></header>
-<h1>Оплату за результат сейчас не обсуждаем</h1>
-<p class="lead">Фокус — найти полезное для клиента продолжение на текущих условиях.</p>
-<ul class="route">
-<li><h2>Проверить возможность расширения</h2><p>Понять, где действующий подход можно применить шире, а где сначала нужно решить организационную проблему.</p></li>
-<li><h2>Проверить потребность в новой услуге</h2><p>Предлагать дополнительную услугу только тогда, когда она решает подтверждённую задачу клиента.</p></li>
-</ul>
+<h1>Где оплату за KPI сейчас не обсуждаем</h1>
+<table class="projects"><thead><tr><th scope="col">Проект</th><th scope="col">Гипотеза расширения</th></tr></thead><tbody>
+<tr><th scope="row">Проект 07</th><td data-label="Гипотеза расширения">Подключить ещё один салон на фиксированной оплате, когда он и команда будут готовы.</td></tr>
+<tr><th scope="row">Проект 08</th><td data-label="Гипотеза расширения">Подключить дополнительные бейджи, если их нехватка приводит к пропускам записей.</td></tr>
+<tr><th scope="row">Проект 09</th><td data-label="Гипотеза расширения">Подключить модуль работы с клиентской базой или складом.</td></tr>
+<tr><th scope="row">Проект 10</th><td data-label="Гипотеза расширения">Предложить амбициозный план роста продаж, а затем перейти на оплату за достижение KPI.</td></tr>
+</tbody></table>
 </section>
 <section class="slide" id="slide-4" aria-label="Слайд 4">
-<header><b>ЗАПУСК И СОПРОВОЖДЕНИЕ КЛИЕНТОВ</b><span>04 / 04</span></header>
+<header><b>КР 4 / ЗАПУСК И СОПРОВОЖДЕНИЕ КЛИЕНТОВ</b><span>04 / 04</span></header>
 <h1>Что даёт результат и что может взять на себя ИИ</h1>
 <p class="lead">Задача — выстроить запуск и сопровождение клиентов так, чтобы результат не зависел от одного человека.</p>
 <ul class="route">
