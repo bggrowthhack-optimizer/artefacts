@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Референс: Отчёт за неделю (текущая форма модалки Оптимайзера)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2b62ef;
+      --background: #f5f7f9;
+      --card: #ffffff;
+      --foreground: #0d121b;
+      --muted: #f3f5f9;
+      --muted-foreground: #646972;
+      --border: #dbdee5;
+      --excellent: #00a248;
+      --good: #ed990e;
+      --poor: #df202e;
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--foreground);
+      background: rgba(13, 18, 27, 0.55);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Тонкая служебная полоска только для референса (не часть Оптимайзера) */
+    .ref-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #161b26;
+      color: #d1d5db;
+      padding: 8px 18px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ref-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ref-bar input { accent-color: var(--primary); cursor: pointer; }
+    .ref-bar-note { color: #9ca3af; }
+
+    /* Пометка изменений (скрывается чекбоксом) */
+    .chg {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background: rgba(43, 98, 239, 0.1);
+      color: var(--primary);
+      vertical-align: middle;
+    }
+    body.clean .chg { display: none; }
+
+    /* Обёртка модалки — 1-в-1 как в Оптимайзере */
+    .overlay {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* max-w-4xl = 896px, bg-card rounded-2xl shadow-2xl */
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+      max-width: 896px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Шапка: p-6 border-b border-border bg-gradient-to-r from-primary/5 to-primary/10 */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, rgba(43, 98, 239, 0.05), rgba(43, 98, 239, 0.1));
+      gap: 16px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--foreground);
+    }
+    .modal-header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted-foreground);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(43, 98, 239, 0.22);
+    }
+    .btn-print:hover { filter: brightness(0.95); }
+    .btn-x {
+      padding: 8px;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      display: inline-flex;
+    }
+    .btn-x:hover { background: var(--muted); }
+
+    /* Тело: p-6 space-y-4 (белый фон bg-card) */
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Сетка 4 плиток (компонент Q): grid-cols-2 md:grid-cols-4 gap-3 */
+    .tiles-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      background: var(--muted);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .tile-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .tile-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      line-height: 1.2;
+    }
+    .text-excellent { color: var(--excellent) !important; }
+    .text-good { color: var(--good) !important; }
+    .text-poor { color: var(--poor) !important; }
+    .text-muted { color: var(--muted-foreground) !important; }
+
+    /* Карточка секции (компонент S): bg-card rounded-xl p-5 border border-border */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .card h3 {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    /* Простая таблица Оптимайзера (без внешних рамок) */
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead tr {
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    th {
+      padding: 8px 12px;
+      font-weight: 500;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: 0; }
+    td {
+      padding: 10px 12px;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    td.name { font-weight: 500; color: var(--foreground); }
+
+    /* Блоки заметок под таблицей (как bg-good/10 в Дисциплине) */
+    .note-box {
+      margin-top: 16px;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .note-box.amber {
+      background: rgba(237, 153, 14, 0.1);
+      border: 1px solid rgba(237, 153, 14, 0.3);
+    }
+    .note-box.green {
+      background: rgba(0, 162, 72, 0.07);
+      border: 1px solid rgba(0, 162, 72, 0.22);
+    }
+    .note-box-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .note-box.amber .note-box-title { color: #b77406; }
+    .note-box.green .note-box-title { color: var(--excellent); }
+    .dot-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dot-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(13, 18, 27, 0.82);
+    }
+    .dot-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .note-box.amber .dot-list li::before { color: var(--good); }
+    .note-box.green .dot-list li::before { color: var(--excellent); }
+
+    .comment-stack {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comment-stack p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(13, 18, 27, 0.82);
+    }
+
+    /* Карточки внутри секций (как в Планёрке и новом блоке Задачи от руководителя) */
+    .group-block { margin-top: 16px; }
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .group-name { font-size: 14px; font-weight: 600; color: var(--foreground); }
+    .group-sub { font-size: 12px; color: var(--muted-foreground); }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .item-title {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+    .item-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+    }
+    .item-meta .note { color: rgba(13, 18, 27, 0.72); }
+
+    /* Стандартные бейджи Оптимайзера */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .badge.ok { background: rgba(0, 162, 72, 0.12); color: var(--excellent); }
+    .badge.warn { background: rgba(237, 153, 14, 0.14); color: #b77406; }
+    .badge.bad { background: rgba(223, 32, 46, 0.12); color: var(--poor); }
+    .badge.neutral { background: var(--muted); color: var(--muted-foreground); }
+
+    /* Качество разбора: 2 колонки без цветных фонов (компонент T) */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .col-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .plain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(13, 18, 27, 0.82);
+    }
+    .plain-list strong { color: var(--foreground); font-weight: 600; }
+
+    /* Паттерны: простые белые карточки с точкой */
+    .patterns-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pattern-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .pattern-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.good { background: var(--good); }
+    .dot.poor { background: var(--poor); }
+    .dash-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dash-list li {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.45;
+    }
+    .dash-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+    }
+    .pattern-out {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(13, 18, 27, 0.82);
+    }
+
+    /* Итог для собственника внизу — 1-в-1 bg-gradient-to-br from-primary/5 to-primary/10 */
+    .summary-card {
+      background: linear-gradient(to bottom right, rgba(43, 98, 239, 0.05), rgba(43, 98, 239, 0.1));
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(43, 98, 239, 0.15);
+    }
+    .summary-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .summary-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(13, 18, 27, 0.82);
+    }
+    .summary-ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-ol li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(13, 18, 27, 0.9);
+    }
+    .num-circle {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Подвал модалки — 1-в-1 */
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(243, 245, 249, 0.5);
+    }
+    .btn-close {
+      padding: 10px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: rgba(13, 18, 27, 0.8);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-close:hover { background: var(--muted); }
+
+    @media (max-width: 720px) {
+      .tiles-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .ref-bar, .btn-print, .btn-x, .modal-footer, .chg { display: none !important; }
+      body { background: #fff; }
+      .overlay { padding: 0; }
+      .modal { box-shadow: none; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Служебная полоска только для референса -->
+  <div class="ref-bar">
+    <span class="ref-bar-note">Референс в текущей форме модалки Оптимайзера · изменено только содержание</span>
+    <label>
+      <input type="checkbox" id="toggleChg" checked />
+      Подсветить, что поменялось
+    </label>
+  </div>
+
+  <!-- Модальное окно Оптимайзера 1-в-1 -->
+  <div class="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="weekly-report-title">
+
+      <!-- Шапка -->
+      <div class="modal-header">
+        <div>
+          <h2 id="weekly-report-title">Отчёт за неделю</h2>
+          <p>Работа РОПов · 30 ноября — 6 декабря 2026</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-print" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Напечатать
+          </button>
+          <button class="btn-x" aria-label="Закрыть">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Тело -->
+      <div class="modal-body">
+
+        <!-- 4 верхних плитки (без изменений формы) -->
+        <div class="tiles-4">
+          <div class="tile">
+            <div class="tile-label">Задач за неделю</div>
+            <div class="tile-val">12</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Уникальных</div>
+            <div class="tile-val">12</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Дублей</div>
+            <div class="tile-val">0</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Охват РОПов</div>
+            <div class="tile-val">2 / 2</div>
+          </div>
+        </div>
+
+        <!-- 1. Дисциплина блока -->
+        <div class="card">
+          <h3>1. Дисциплина блока <span class="chg">+ колонка оргзадач и баланс</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>РОП</th>
+                  <th class="num">Задач</th>
+                  <th class="num">Оргзадачи</th>
+                  <th class="num">Выполнено</th>
+                  <th class="num">В работе</th>
+                  <th class="num">Сотрудников</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="name">Селиванова Ирина Владимировна</td>
+                  <td class="num">8</td>
+                  <td class="num text-muted">2 (25%)</td>
+                  <td class="num text-excellent">7</td>
+                  <td class="num text-good">1</td>
+                  <td class="num text-muted">5</td>
+                </tr>
+                <tr>
+                  <td class="name">Белоносов Александр Сергеевич</td>
+                  <td class="num">4</td>
+                  <td class="num text-muted">0 (0%)</td>
+                  <td class="num text-excellent">4</td>
+                  <td class="num text-good">—</td>
+                  <td class="num text-muted">4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Что получилось (баланс тона) -->
+          <div class="note-box green">
+            <div class="note-box-title">Что получилось хорошо</div>
+            <ul class="dot-list">
+              <li>Оба РОПа включились в работу в системе в первую же неделю: охвачены 9 сотрудников, все задачи развития закрыты в срок (кроме 1 по больничному), перекоса в организационные задачи нет.</li>
+              <li>Оба руководителя попробовали запись встреч 1:1 на аудио (по 1 записи у каждого) — такой формат сразу даёт более точный и проверяемый итог.</li>
+            </ul>
+          </div>
+
+          <!-- Что требует внимания (существующий блок) -->
+          <div class="note-box amber">
+            <div class="note-box-title">На что обратить внимание</div>
+            <ul class="dot-list">
+              <li>У Белоносова А. С. по задачам Скребатун А. А. (05.12) и Осипенко Л. Г. (04.12) описаны обстоятельства заказов, но пока не зафиксированы выводы и договорённости с сотрудниками.</li>
+              <li>По ежедневным сигналам смены отработано 12 из 31 сигнала (Белоносов А. С. — 10 из 23, Селиванова И. В. — 2 из 8); остальная часть сигналов пока остаётся без отметки.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Фокус КД: на каких метриках работали -->
+        <div class="card">
+          <h3>2. Фокус КД: на каких метриках работали <span class="chg">+ что вне фокуса в тексте</span></h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Метрика</th>
+                  <th class="num">Задач</th>
+                  <th>Кто прорабатывал</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="name">% рекомендаций ВТЛ</td>
+                  <td class="num">2</td>
+                  <td class="text-muted">Белоносов Александр Сергеевич, Селиванова Ирина Владимировна</td>
+                </tr>
+                <tr>
+                  <td class="name">Ср. чек (наш)</td>
+                  <td class="num">2</td>
+                  <td class="text-muted">Белоносов Александр Сергеевич</td>
+                </tr>
+                <tr>
+                  <td class="name">Ср. чек оправы (наш)</td>
+                  <td class="num">2</td>
+                  <td class="text-muted">Белоносов Александр Сергеевич, Селиванова Ирина Владимировна</td>
+                </tr>
+                <tr>
+                  <td class="name">Без показателя (поручения КД и оргзадачи)</td>
+                  <td class="num">6</td>
+                  <td class="text-muted">Селиванова Ирина Владимировна</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="comment-stack">
+            <p><strong>Что попало в фокус:</strong> оба РОПа взяли в работу ключевые точки роста сети — средний чек и рекомендации ВТЛ. Особенно системно отработан чек оправы у Фатеева И. А. (04.12): разобраны причины и закреплён конкретный ориентир с датой проверки.</p>
+            <p><strong>Что осталось без задач:</strong> на этой неделе не было задач по проседающему показателю «% продаж ВТЛ» у обоих РОПов и по «% чужих заказов» у Селивановой И. В. Также по Скребатун А. А. и Осипенко Л. Г. средний чек после разборов пока продолжил снижаться — имеет смысл вернуться к этим темам на следующей неделе.</p>
+          </div>
+        </div>
+
+        <!-- 3. НОВЫЙ БЛОК: Задачи от руководителя (1-в-1 в форме блока «Планёрка → задачи недели») -->
+        <div class="card">
+          <h3>3. Задачи от руководителя <span class="chg">новый блок · в форме «Планёрки»</span></h3>
+          <p style="margin:0 0 12px; font-size:14px; color:var(--muted-foreground);">
+            Все поручения КД за неделю (развитие и организационные), а также незакрытые задачи с прошлых недель.
+          </p>
+
+          <div class="tiles-4">
+            <div class="tile">
+              <div class="tile-label">Поставлено</div>
+              <div class="tile-val">6</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">Выполнено</div>
+              <div class="tile-val text-excellent">2</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">Уточнить итог</div>
+              <div class="tile-val text-good">3</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">В работе / не проч.</div>
+              <div class="tile-val">1</div>
+            </div>
+          </div>
+
+          <div class="group-block">
+            <div class="group-head">
+              <span class="group-name">Селиванова Ирина Владимировна</span>
+              <span class="group-sub">выполнено 2 из 6 · все прочитаны</span>
+            </div>
+            <ul class="item-list">
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge ok">Выполнено</span>
+                  <p class="item-title">Убрать из «Оптиссимо» оправы Tempo (05.12 · Оргзадача)</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Итог: оправы собраны, оформлен трансфер на склад от 05.12.</p>
+                </div>
+              </li>
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge ok">Выполнено</span>
+                  <p class="item-title">Проанализировать выручку и количество приёмов по дням недели в «Зелёных горках» (05.12 · Оргзадача)</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Итог: подготовлена сводная таблица, приложена ссылка на файл.</p>
+                </div>
+              </li>
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge warn">Уточнить итог</span>
+                  <p class="item-title">Написать эссе по бренду Defender — Бабаева Е. Е., Буренок В. А., Фатеев И. А. (3 задачи · 04.12 · Контроль 09.12)</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Задачи закрыты с комментарием «информация передана, подготовят 07–08.12» — самих эссе в результате пока нет. Удобно допроверить на контрольной точке 09.12.</p>
+                </div>
+              </li>
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge neutral">В работе</span>
+                  <p class="item-title">Написать эссе по бренду Defender — Небера М. Ю. (04.12 → перенесена на 11.12 · Контроль 16.12)</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Сотрудница на больничном до 11.12; задача автоматически перейдёт в отчёт следующей недели.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Планёрка → задачи недели (существующая форма, исправлена логика системных действий) -->
+        <div class="card">
+          <h3>4. Планёрка → задачи недели <span class="chg">уточнён статус системных действий</span></h3>
+          <p style="margin:0 0 12px; font-size:14px; color:var(--muted-foreground);">
+            По протоколам: Эль Ликон планерка (02.12.2026)
+          </p>
+          <div class="tiles-4">
+            <div class="tile">
+              <div class="tile-label">Договорённостей</div>
+              <div class="tile-val">3</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">Поставлено</div>
+              <div class="tile-val text-excellent">1</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">Частично</div>
+              <div class="tile-val text-good">2</div>
+            </div>
+            <div class="tile">
+              <div class="tile-label">Не поставлено</div>
+              <div class="tile-val">0</div>
+            </div>
+          </div>
+
+          <div class="group-block">
+            <div class="group-head">
+              <span class="group-name">Общие договорённости по сети</span>
+              <span class="group-sub">выполнено 1 из 3</span>
+            </div>
+            <ul class="item-list">
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge ok">Выполнено</span>
+                  <p class="item-title">Выставить планы продаж на декабрь по каждому салону.</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Подтверждено в системе: планы на декабрь внесены по пилотным салонам.</p>
+                </div>
+              </li>
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge warn">Частично</span>
+                  <p class="item-title">Ежедневно разбирать сигналы по сменам: ставить задачу или отмечать «разобрал».</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Процесс запущен (отработано 12 из 31 сигнала за неделю), но пока не на ежедневном ритме.</p>
+                </div>
+              </li>
+              <li class="item-card">
+                <div class="item-top">
+                  <span class="badge warn">Частично</span>
+                  <p class="item-title">Фиксировать результаты задач по сотрудникам до конца недели.</p>
+                </div>
+                <div class="item-meta">
+                  <p class="note" style="margin:0;">Результаты внесены по всем закрытым задачам; у части разборов стоит добавлять конкретную договорённость и дату проверки.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Качество разбора (без кодов T1/T2, сбалансировано) -->
+        <div class="card">
+          <h3>5. Качество разбора <span class="chg">фамилии вместо T1/T2</span></h3>
+          <div class="cols-2">
+            <div>
+              <div class="col-title text-excellent">Сильные работы</div>
+              <ul class="plain-list">
+                <li><strong>Селиванова Ирина Владимировна</strong> — по Фатееву И. А. (04.12, Ср. чек оправы) разобраны 4 заказа с конкретными ценовыми ожиданиями клиентов, зафиксирована договорённость уточнять бюджет и назначена контрольная точка 11.12.</li>
+                <li><strong>Белоносов Александр Сергеевич</strong> — по Филипповой Т. В. (05.12, % рек. ВТЛ) записана встреча 1:1 и собраны обстоятельства всех четырёх случаев без рекомендации ВТЛ.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title text-poor">Что можно усилить</div>
+              <ul class="plain-list">
+                <li><strong>Белоносов Александр Сергеевич</strong> — в разборах Калякиной Н. Н. (04.12), Осипенко Л. Г. (04.12) и Скребатун А. А. (05.12) перечислены детали заказов, но стоит добавлять вывод и конкретную договорённость с сотрудником.</li>
+                <li><strong>Селиванова Ирина Владимировна</strong> — по Палаткину Н. А. (04.12, % рек. ВТЛ) разобрана причина отказа от прогрессивных линз, но не указаны ориентир и дата проверки.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Системные паттерны (существующая форма) -->
+        <div class="card">
+          <h3>6. Системные паттерны</h3>
+          <div class="patterns-stack">
+            <div class="pattern-box">
+              <div class="pattern-head">
+                <span class="dot good"></span>
+                <span>Разборы заказов пока не всегда заканчиваются конкретной договорённостью</span>
+              </div>
+              <ul class="dash-list">
+                <li>Белоносов А. С. / Калякина Н. Н. (04.12) — описаны два заказа, без вывода по упущенным предложениям.</li>
+                <li>Белоносов А. С. / Осипенко Л. Г. (04.12) — итог описан общо, без договорённости.</li>
+                <li>Белоносов А. С. / Скребатун А. А. (05.12) — указаны обстоятельства заказов, без дальнейшего действия.</li>
+              </ul>
+              <p class="pattern-out"><strong>Вывод:</strong> если в каждом разборе фиксировать простую связку «причина → о чём договорились → когда проверим», эффект на средний чек станет управляемым.</p>
+            </div>
+            <div class="pattern-box">
+              <div class="pattern-head">
+                <span class="dot good"></span>
+                <span>В разборах по ВТЛ не хватает единого правила, когда рекомендация объективно невозможна</span>
+              </div>
+              <ul class="dash-list">
+                <li>Белоносов А. С. / Филиппова Т. В. (05.12) — часть отказов объяснена индивидуально, без общего правила фиксации.</li>
+                <li>Селиванова И. В. / Палаткин Н. А. (04.12) — обсуждён вариант действий, но без срока проверки.</li>
+              </ul>
+              <p class="pattern-out"><strong>Вывод:</strong> единый критерий по сети поможет врачам и РОПам одинаково оценивать случаи без ВТЛ.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Риски и точки эскалации (существующая форма) -->
+        <div class="card">
+          <h3>7. Риски и точки эскалации</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:50%;">Риск</th>
+                  <th>Кто владеет</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Без фиксации договорённостей в разборах заказов сложно проверять изменения в работе сотрудников</td>
+                  <td class="text-muted">КД</td>
+                  <td class="text-muted">Проявилось в 3 задачах Белоносова А. С.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Итог для собственника (существующая форма внизу, сбалансированный тон) -->
+        <div class="summary-card">
+          <h3>Итог для собственника <span class="chg">сбалансированный тон</span></h3>
+          <p>
+            Первая рабочая неделя в Оптимайзере прошла продуктивно: оба РОПа подключились к разбору отклонений по среднему чеку и ВТЛ, закрыли организационные поручения в срок и сделали первые аудиозаписи встреч 1:1. Хороший ориентир качества работы на неделе — разбор Селивановой И. В. по Фатееву И. А. Главная зона роста на следующую неделю — доводить каждый разбор до конкретной договорённости со сроком проверки и закрывать поручения КД по факту готового результата.
+          </p>
+          <ol class="summary-ol">
+            <li><span class="num-circle">1</span><span>Закрепить единый стандарт закрытия задач: указывать не только описание ситуации или передачу задания, но и конкретный итог / договорённость со сроком проверки.</span></li>
+            <li><span class="num-circle">2</span><span>На новой неделе расширить фокус на проседающие метрики, которые пока остались без задач (% продаж ВТЛ у обоих РОПов и % чужих заказов у Селивановой И. В.).</span></li>
+            <li><span class="num-circle">3</span><span>Продолжить практику аудиозаписей встреч 1:1 — в первых записях уже видно, что они экономят время РОПа и дают точный итог.</span></li>
+          </ol>
+        </div>
+
+      </div>
+
+      <!-- Подвал модалки — 1-в-1 -->
+      <div class="modal-footer">
+        <button class="btn-close">Закрыть</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("toggleChg").addEventListener("change", (e) => {
+      document.body.classList.toggle("clean", !e.target.checked);
+    });
+  </script>
+</body>
+</html>
