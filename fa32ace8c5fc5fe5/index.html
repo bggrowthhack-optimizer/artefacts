@@ -24,7 +24,7 @@
 <div class="layout">
 <section class="card" id="conditions" aria-labelledby="conditionsTitle"><h2 id="conditionsTitle">Условия мотивации</h2>
 <table class="conditions"><thead><tr><th scope="col">Показатель</th><th scope="col">Результат / премия за месяц</th></tr></thead><tbody>
-<tr><td>Салоны с выполненным планом</td><td><div class="milestone"><span>0–9 салонов</span><b>0 ₽</b></div><div class="milestone"><span>10–12 салонов</span><b>30 000 ₽</b></div><div class="milestone"><span>13 салонов</span><b>40 000 ₽</b></div></td></tr>
+<tr><td>Салоны с выполненным планом</td><td><div class="milestone"><span>0–2 салона</span><b>0 ₽</b></div><div class="milestone"><span>3–5 салонов</span><b>10 000 ₽</b></div><div class="milestone"><span>6–9 салонов</span><b>20 000 ₽</b></div><div class="milestone"><span>10–12 салонов</span><b>30 000 ₽</b></div><div class="milestone"><span>13 салонов</span><b>40 000 ₽</b></div></td></tr>
 <tr><td>Средний чек</td><td><div class="milestone"><span>от 17 000 ₽</span><b>10 000 ₽</b></div><div class="milestone"><span>от 20 000 ₽</span><b>20 000 ₽</b></div></td></tr>
 <tr><td>Конверсия диагностика → заказ</td><td><div class="milestone"><span>от 75%</span><b>10 000 ₽</b></div><div class="milestone"><span>от 85%</span><b>20 000 ₽</b></div></td></tr>
 </tbody></table>
@@ -33,7 +33,7 @@
 </section>
 <section class="card" id="economics" aria-labelledby="economicsTitle"><div class="calc-title"><h2 id="economicsTitle">Экономическое обоснование</h2><span class="tag">Расчётный пример</span></div><p class="sub">Выберите уровни KPI — зарплата и валовая прибыль пересчитаются.</p>
 <div class="target-form">
-<label class="field">Салоны с планом<select id="salonTier"><option value="0" selected>0–9 салонов</option><option value="10">10–12 салонов</option><option value="13">13 салонов</option></select><small id="planBonus"></small></label>
+<label class="field">Салоны с планом<select id="salonTier"><option value="0" selected>0–2 салона</option><option value="3">3–5 салонов</option><option value="6">6–9 салонов</option><option value="10">10–12 салонов</option><option value="13">13 салонов</option></select><small id="planBonus"></small></label>
 <label class="field">Средний чек<select id="targetCheck"><option value="current">Текущий</option><option value="17000" selected>17 000 ₽</option><option value="20000">20 000 ₽</option></select><small id="checkBonus"></small></label>
 <label class="field">Конверсия<select id="targetConversion"><option value="current">Текущая</option><option value="75" selected>75%</option><option value="85">85%</option></select><small id="conversionBonus"></small></label>
 </div>
@@ -69,7 +69,7 @@
 <script id="model">
 'use strict';
 const MotivationEconomics={
- salary(salons,check,conversion){const plan=salons>=13?40000:salons>=10?30000:0;const a=check>=20000?20000:check>=17000?10000:0;const c=conversion>=85?20000:conversion>=75?10000:0;return {plan,check:a,conversion:c,total:70000+plan+a+c};},
+ salary(salons,check,conversion){const plan=salons>=13?40000:salons>=10?30000:salons>=6?20000:salons>=3?10000:0;const a=check>=20000?20000:check>=17000?10000:0;const c=conversion>=85?20000:conversion>=75?10000:0;return {plan,check:a,conversion:c,total:70000+plan+a+c};},
  calculate(p,c1,a1){const pay=this.salary(p.salons,a1,c1);const gp0=p.d*p.c/100*p.a*p.m/100;const gp1=p.d*c1/100*a1*p.m/100;const deltaGp=gp1-gp0;const wageChange=pay.total-p.currentSalary;const payrollChange=wageChange*(1+p.burden/100);return {pay,gp0,gp1,deltaGp,wageChange,payrollChange,companyEffect:deltaGp-payrollChange};}
 };
 if(typeof window!=='undefined')window.MotivationEconomics=MotivationEconomics;
@@ -94,7 +94,7 @@ fields.forEach(id=>$(id).addEventListener('input',update));targets.forEach(id=>$
 $('print').addEventListener('click',()=>window.print());
 $('share').addEventListener('click',async()=>{const url=new URL(location.href);url.search='';url.hash='';[...targets,...fields].forEach(id=>url.searchParams.set(id,$(id).value));try{await navigator.clipboard.writeText(url.href);$('shareStatus').textContent='Ссылка скопирована.';$('shareUrl').hidden=true;}catch{$('shareUrl').value=url.href;$('shareUrl').hidden=false;$('shareUrl').focus();$('shareUrl').select();$('shareStatus').textContent='Скопируйте ссылку из поля ниже.';}});
 const query=new URLSearchParams(location.search);for(const id of targets){const v=query.get(id);if(v!==null&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}
-const savedSalonCount=query.get('salonTier')??query.get('salons');if(savedSalonCount!==null&&savedSalonCount!==''){const n=Number(savedSalonCount);if(Number.isInteger(n)&&n>=0&&n<=13)$('salonTier').value=n>=13?'13':n>=10?'10':'0';}
+const savedSalonCount=query.get('salonTier')??query.get('salons');if(savedSalonCount!==null&&savedSalonCount!==''){const n=Number(savedSalonCount);if(Number.isInteger(n)&&n>=0&&n<=13)$('salonTier').value=n>=13?'13':n>=10?'10':n>=6?'6':n>=3?'3':'0';}
 fields.forEach(id=>{if(!query.has(id))return;const el=$(id),old=el.value,v=query.get(id),n=Number(v);if(v!==''&&Number.isFinite(n)&&n>=+el.min&&n<=+el.max){el.value=v;if(!el.validity.valid)el.value=old;}});
 update();
 </script>
