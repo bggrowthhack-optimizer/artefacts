@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="generator" content="Оптимайзер">
+<meta name="description" content="Мотивация РОПа «Вижу»: условия KPI и интерактивный калькулятор дохода.">
+<title>Вижу · Мотивация РОПа · Оптимайзер</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#142740;--muted:#52637b;--line:#dce4ef;--blue:#2455e6;--blue-soft:#eaf0ff;--navy:#102440;--green:#146747}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 Montserrat,Arial,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}a{color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #88a9ff;outline-offset:3px}h1,h2,p{margin:0}[hidden]{display:none!important}.wrap{width:min(100%,1220px);padding:0 26px;margin:auto}.top{background:var(--navy);color:#fff;padding:23px 0 25px}.brand{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px;color:#d6e0f0;margin-bottom:15px}.brand b{font-size:16px;letter-spacing:.4px;color:white}.brand span{text-align:right}h1{font-size:clamp(25px,3.2vw,34px);line-height:1.3;letter-spacing:-.7px}.salary-intro{font-size:18px;color:#d9e5f8;margin-top:10px}.salary-intro strong{color:white}.content{padding-top:24px;padding-bottom:26px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}.layout>.card{display:flex;flex-direction:column;min-width:0;height:100%}#conditions>.rule{padding-bottom:18px}#results{padding-bottom:18px}#conditions>.credit,#calculator>.calc-credit{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px}h2{font-size:21px;line-height:1.35;letter-spacing:-.4px}.conditions{border-collapse:collapse;width:100%;font-size:13px;margin-top:18px}.conditions th{color:var(--muted);font-size:12px;text-align:left;padding:0 0 10px;font-weight:600}.conditions th+th{padding-left:12px}.conditions td{padding:15px 0;border-top:1px solid var(--line);vertical-align:top}.conditions td:first-child{width:34%;font-weight:600;padding-right:10px}.conditions td+td{padding-left:12px}.milestone{display:flex;justify-content:space-between;align-items:center;gap:9px;width:100%;margin:0 0 4px;padding:4px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;text-align:left;font-size:14px;transition:background-color .15s ease,border-color .15s ease}.milestone:last-child{margin-bottom:0}.milestone:hover{background:#f5f8fe}.milestone.active{background:var(--blue-soft);border-color:#c6d6ff;color:var(--navy)}.milestone b{white-space:nowrap;font-weight:600}.milestone.active b{color:var(--blue)}.rule{font-size:12px;line-height:1.65;color:var(--muted);margin-top:16px}.credit{font-size:12px;color:var(--muted);margin-top:16px}.credit b{color:var(--blue)}#calculator{scroll-margin-top:18px}.sub{font-size:13px;color:var(--muted);margin-top:8px}.target-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-top:23px}.field{display:block;font-size:14px;color:var(--ink);font-weight:600;min-width:0}.field select{display:block;width:100%;min-width:0;height:47px;margin-top:7px;border:1px solid #b8c7dc;border-radius:9px;background:white;color:var(--ink);padding:10px 31px 10px 11px;font-size:14px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2352637b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}.field small{display:block;font-size:12px;line-height:1.5;font-weight:400;color:var(--muted);margin-top:7px}.results{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}.metric{background:#f2f5fb;border-radius:12px;padding:18px;min-width:0}.metric .label{font-size:12px;line-height:1.5;color:var(--muted)}.metric strong{display:block;font-size:clamp(22px,2.25vw,29px);letter-spacing:-.7px;line-height:1.3;margin-top:7px;white-space:nowrap}.metric small{display:block;font-size:12px;line-height:1.5;margin-top:8px;color:var(--muted)}.metric.salary{background:var(--blue);color:white}.metric.salary .label,.metric.salary small{color:#e4ecff}.metric.bonus.has-bonus strong{color:var(--green)}.metric.breakdown{grid-column:1/-1;background:#f8fafd;border:1px solid var(--line);padding:16px 18px}.breakdown-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}.breakdown-item{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}.breakdown-item b{color:var(--ink);font-weight:600;white-space:nowrap}.breakdown-item.earned b{color:var(--blue)}.scale{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.scale-bar{height:8px;border-radius:999px;background:#dfe7f3;overflow:hidden;display:flex}.scale-base{height:100%;background:#96afd6;flex-shrink:0}.scale-bonus{height:100%;background:var(--blue);transition:width .2s ease}.scale-labels{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-top:6px}.calc-credit{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:12px;color:var(--muted)}.calc-credit b{color:var(--blue)}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}.plain{font-size:12px;border:1px solid #c6d2e4;border-radius:8px;background:white;color:var(--ink);padding:8px 12px;font-weight:600}.plain:hover{background:#f5f8fe}.status{font-size:12px;color:var(--muted)}.share-url{width:100%;font-size:12px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:10px}.footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:17px;margin-top:20px;font-size:11px;color:var(--muted)}
+@media(min-width:1000px){.conditions{font-size:14px}.milestone{font-size:14px}.target-form{margin-top:22px}.field select{font-size:15px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.metric strong{font-size:31px}.conditions td:first-child{width:30%}.conditions{font-size:14px}.milestone{font-size:14px}}
+@media(max-width:540px){.wrap{padding:0 16px}.top{padding:19px 0 22px}.brand{font-size:11px;gap:15px}.brand span{max-width:175px}.salary-intro{font-size:15px}.content{padding-top:17px}.card{padding:20px 16px}h2{font-size:20px}.conditions{font-size:13px}.milestone{font-size:14px;gap:6px;padding:5px 7px}.conditions td:first-child{width:32%;padding-right:8px}.conditions td+td{padding-left:8px}.target-form{grid-template-columns:1fr;gap:16px;margin-top:18px}.field select{font-size:16px;height:48px}.field{font-size:14px}.field small{font-size:12px}.results{grid-template-columns:1fr}.metric strong{font-size:32px}.metric .label{font-size:13px}.breakdown-list{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.milestone,.scale-bonus{transition:none}}
+@media print{html{scroll-behavior:auto}body{background:white;font-family:Arial,sans-serif;font-size:12px}.wrap{max-width:none;width:100%;padding:0}.top{background:white;color:var(--ink);padding:0 0 15px}.brand{color:var(--muted);margin-bottom:10px}.brand b,.salary-intro strong{color:var(--ink)}.salary-intro{color:var(--muted)}h1{font-size:25px}h2{font-size:18px}.layout{grid-template-columns:1fr 1fr;gap:14px}.card{padding:15px;break-inside:avoid}.content{padding-top:10px}.conditions td{padding:11px 0}.conditions,.milestone{font-size:11px}.milestone{padding:2px 5px}.rule,.credit{font-size:10px}.target-form{gap:9px;margin-top:15px}.field{font-size:11px}.field select{font-size:12px;height:38px}.field small{font-size:10px}.results{gap:10px;margin-top:15px}.metric{padding:12px}.metric strong{font-size:23px}.metric .label,.metric small{font-size:10px}.breakdown-item,.scale-labels{font-size:10px}.actions,.share-url{display:none!important}.footer{font-size:10px;margin-top:15px}.calc-credit{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><b>ОПТИМАЙЗЕР</b><span>Вижу · калькулятор мотивации</span></div><h1>Мотивация РОПа</h1><p class="salary-intro"><strong>70 000 ₽ оклад</strong> + премии за достигнутые KPI</p></div></header>
+<main class="wrap content">
+<div class="layout">
+<section class="card" id="conditions" aria-labelledby="conditionsTitle"><h2 id="conditionsTitle">Условия мотивации</h2>
+<table class="conditions"><thead><tr><th scope="col">Показатель</th><th scope="col">Результат / премия за месяц</th></tr></thead><tbody>
+<tr><td>Салоны с выполненным планом</td><td>
+<button class="milestone" type="button" data-target="salonTier" data-value="0"><span>0–2 салона</span><b>0 ₽</b></button>
+<button class="milestone" type="button" data-target="salonTier" data-value="3"><span>3–5 салонов</span><b>10 000 ₽</b></button>
+<button class="milestone" type="button" data-target="salonTier" data-value="6"><span>6–9 салонов</span><b>20 000 ₽</b></button>
+<button class="milestone" type="button" data-target="salonTier" data-value="10"><span>10–12 салонов</span><b>30 000 ₽</b></button>
+<button class="milestone" type="button" data-target="salonTier" data-value="13"><span>13 салонов</span><b>40 000 ₽</b></button>
+</td></tr>
+<tr><td>Средний чек</td><td>
+<button class="milestone" type="button" data-target="targetCheck" data-value="17000"><span>от 17 000 ₽</span><b>10 000 ₽</b></button>
+<button class="milestone" type="button" data-target="targetCheck" data-value="20000"><span>от 20 000 ₽</span><b>20 000 ₽</b></button>
+</td></tr>
+<tr><td>Конверсия диагностика → заказ</td><td>
+<button class="milestone" type="button" data-target="targetConversion" data-value="75"><span>от 75%</span><b>10 000 ₽</b></button>
+<button class="milestone" type="button" data-target="targetConversion" data-value="85"><span>от 85%</span><b>20 000 ₽</b></button>
+</td></tr>
+</tbody></table>
+<p class="rule">По каждому KPI берётся премия за наивысший достигнутый порог. Ниже первого порога — 0 ₽. Три премии складываются с окладом. Максимальный доход — 150 000 ₽.</p>
+<p class="credit">Рассчитано в <b>Оптимайзере</b></p>
+</section>
+<section class="card" id="calculator" aria-labelledby="calculatorTitle"><h2 id="calculatorTitle">Калькулятор дохода</h2><p class="sub">Выберите достигнутые показатели — доход за месяц пересчитается автоматически.</p>
+<div class="target-form">
+<label class="field">Салоны с планом<select id="salonTier"><option value="0" selected>0–2 салона</option><option value="3">3–5 салонов</option><option value="6">6–9 салонов</option><option value="10">10–12 салонов</option><option value="13">13 салонов</option></select><small id="planBonus"></small></label>
+<label class="field">Средний чек<select id="targetCheck"><option value="0">до 17 000 ₽</option><option value="17000" selected>от 17 000 ₽</option><option value="20000">от 20 000 ₽</option></select><small id="checkBonus"></small></label>
+<label class="field">Конверсия<select id="targetConversion"><option value="0">ниже 75%</option><option value="75" selected>от 75%</option><option value="85">от 85%</option></select><small id="conversionBonus"></small></label>
+</div>
+<div id="results" aria-live="polite"><div class="results">
+<div class="metric salary"><div class="label">Итоговый доход / мес.</div><strong id="salary"></strong><small id="salaryFormula"></small></div>
+<div class="metric bonus" id="bonusCard"><div class="label">Премии за KPI / мес.</div><strong id="bonusTotal"></strong><small id="bonusShare"></small></div>
+<div class="metric breakdown">
+<div class="breakdown-list">
+<div class="breakdown-item"><span>Оклад</span><b>70 000 ₽</b></div>
+<div class="breakdown-item" id="rowPlan"><span>Салоны с планом</span><b id="valPlan"></b></div>
+<div class="breakdown-item" id="rowCheck"><span>Средний чек</span><b id="valCheck"></b></div>
+<div class="breakdown-item" id="rowConversion"><span>Конверсия</span><b id="valConversion"></b></div>
+</div>
+<div class="scale" aria-hidden="true">
+<div class="scale-bar"><div class="scale-base" style="width:46.67%"></div><div class="scale-bonus" id="scaleBonus"></div></div>
+<div class="scale-labels"><span>Оклад 70 000 ₽</span><span id="scalePercent"></span><span>Максимум 150 000 ₽</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="calc-credit"><span>Рассчитано в <b>Оптимайзере</b></span><span>Можно нажимать на пороги в таблице условий</span></div>
+</section>
+</div>
+<div class="actions"><button class="plain" id="share" type="button">Ссылка с расчётом</button><button class="plain" id="print" type="button">Печать / PDF</button><span class="status" id="shareStatus" role="status"></span></div><input class="share-url" id="shareUrl" aria-label="Ссылка с расчётом" readonly hidden>
+<footer class="footer"><span>Рассчитано в Оптимайзере · Вижу</span><span>Мотивация РОПа · расчёт дохода</span></footer>
+</main>
+<script id="model">
+'use strict';
+const MotivationCalc={
+ BASE:70000,
+ MAX_BONUS:80000,
+ MAX_TOTAL:150000,
+ salary(salons,check,conversion){
+  const plan=salons>=13?40000:salons>=10?30000:salons>=6?20000:salons>=3?10000:0;
+  const checkBonus=check>=20000?20000:check>=17000?10000:0;
+  const conversionBonus=conversion>=85?20000:conversion>=75?10000:0;
+  const bonus=plan+checkBonus+conversionBonus;
+  return {base:this.BASE,plan,check:checkBonus,conversion:conversionBonus,bonus,total:this.BASE+bonus};
+ }
+};
+if(typeof window!=='undefined')window.MotivationCalc=MotivationCalc;
+</script>
+<script id="ui">
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n);
+const rub=n=>fmt(Math.round(n))+' ₽';
+const bonusText=n=>n>0?'+'+rub(n):rub(0);
+const targets=['salonTier','targetCheck','targetConversion'];
+const milestones=Array.from(document.querySelectorAll('.milestone'));
+
+function update(){
+ const salons=+$('salonTier').value;
+ const check=+$('targetCheck').value;
+ const conversion=+$('targetConversion').value;
+ const r=MotivationCalc.salary(salons,check,conversion);
+
+ $('planBonus').textContent='Премия '+rub(r.plan);
+ $('checkBonus').textContent='Премия '+rub(r.check);
+ $('conversionBonus').textContent='Премия '+rub(r.conversion);
+
+ $('salary').textContent=rub(r.total);
+ $('salaryFormula').textContent=r.bonus>0?'Оклад 70 000 ₽ + премии '+rub(r.bonus):'Только оклад (без премий)';
+ $('bonusTotal').textContent=bonusText(r.bonus);
+ $('bonusCard').classList.toggle('has-bonus',r.bonus>0);
+ $('bonusShare').textContent='из '+rub(MotivationCalc.MAX_BONUS)+' возможных';
+
+ $('valPlan').textContent=bonusText(r.plan);
+ $('valCheck').textContent=bonusText(r.check);
+ $('valConversion').textContent=bonusText(r.conversion);
+ $('rowPlan').classList.toggle('earned',r.plan>0);
+ $('rowCheck').classList.toggle('earned',r.check>0);
+ $('rowConversion').classList.toggle('earned',r.conversion>0);
+
+ const bonusWidth=(r.bonus/MotivationCalc.MAX_TOTAL)*100;
+ $('scaleBonus').style.width=bonusWidth.toFixed(2)+'%';
+ const pct=Math.round((r.total/MotivationCalc.MAX_TOTAL)*100);
+ $('scalePercent').textContent=pct+'% от максимума';
+
+ milestones.forEach(btn=>{
+  const isActive=$(btn.dataset.target).value===btn.dataset.value;
+  btn.classList.toggle('active',isActive);
+  btn.setAttribute('aria-pressed',String(isActive));
+ });
+}
+
+targets.forEach(id=>$(id).addEventListener('change',update));
+
+milestones.forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const sel=$(btn.dataset.target);
+  if(sel.value===btn.dataset.value&&btn.dataset.target!=='salonTier'){
+   sel.value='0';
+  }else{
+   sel.value=btn.dataset.value;
+  }
+  update();
+ });
+});
+
+$('print').addEventListener('click',()=>window.print());
+$('share').addEventListener('click',async()=>{
+ const url=new URL(location.href);
+ url.search='';
+ url.hash='';
+ targets.forEach(id=>url.searchParams.set(id,$(id).value));
+ try{
+  await navigator.clipboard.writeText(url.href);
+  $('shareStatus').textContent='Ссылка скопирована.';
+  $('shareUrl').hidden=true;
+ }catch{
+  $('shareUrl').value=url.href;
+  $('shareUrl').hidden=false;
+  $('shareUrl').focus();
+  $('shareUrl').select();
+  $('shareStatus').textContent='Скопируйте ссылку из поля ниже.';
+ }
+});
+
+const query=new URLSearchParams(location.search);
+for(const id of targets){
+ const v=query.get(id);
+ if(v!==null&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;
+}
+const savedSalonCount=query.get('salonTier')??query.get('salons');
+if(savedSalonCount!==null&&savedSalonCount!==''){
+ const n=Number(savedSalonCount);
+ if(Number.isInteger(n)&&n>=0&&n<=13)$('salonTier').value=n>=13?'13':n>=10?'10':n>=6?'6':n>=3?'3':'0';
+}
+update();
+</script>
+</body>
+</html>
