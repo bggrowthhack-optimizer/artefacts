@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Модный взгляд — памятка РОПа по ИПР (8 сотрудников · 12 недель)</title>
+<style>
+:root {
+  --bg: #F3F6F9;
+  --surface: #FFFFFF;
+  --soft: #F7FAFC;
+  --ink: #162A3A;
+  --muted: #52677A;
+  --line: #DCE5EE;
+  --navy: #142F43;
+  --teal: #0D7377;
+  --teal-bg: #EBF6F6;
+  --teal-bd: #B3DFDF;
+  --amber: #B45309;
+  --amber-bg: #FEF6EB;
+  --amber-bd: #F3CF9B;
+  --green: #166534;
+  --green-bg: #ECFDF3;
+  --green-bd: #A7E8C2;
+  --warn-bg: #FFFBEB;
+  --warn-bd: #F3C365;
+  --warn-ink: #854D0E;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(20, 47, 67, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Roboto", "DejaVu Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  padding-bottom: 48px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Top sticky bar */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.nav-btn:hover { border-color: var(--teal); color: var(--ink); }
+.nav-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* Sections */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #142F43 0%, #0D646B 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 28px 28px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(20, 47, 67, 0.14);
+}
+.hero-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.16);
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+  max-width: 780px;
+}
+
+/* Grids & Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card-teal { background: var(--teal-bg); border-color: var(--teal-bd); }
+.card-amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+.card-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-ink); }
+.card-green { background: var(--green-bg); border-color: var(--green-bd); }
+
+.sec-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  color: var(--navy);
+}
+.sec-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: -6px 0 14px;
+}
+
+.stat-num { font-size: 22px; font-weight: 800; color: var(--teal); line-height: 1.2; }
+.stat-num.amber { color: var(--amber); }
+.stat-num.navy { color: var(--navy); }
+.stat-lbl { font-size: 14px; font-weight: 700; margin-top: 4px; }
+.stat-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+.step-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--teal); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; margin-bottom: 10px;
+}
+
+/* Routes flow */
+.track {
+  border-radius: 16px;
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  margin-bottom: 14px;
+}
+.track-b { background: #FFFBF5; border-color: var(--amber-bd); }
+.track-a { background: #F3FAFA; border-color: var(--teal-bd); }
+.track-head { margin-bottom: 14px; }
+.track-title { font-size: 16px; font-weight: 800; }
+.track-b .track-title { color: var(--amber); }
+.track-a .track-title { color: var(--teal); }
+.track-who { font-size: 13px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+.flow-3 { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; gap: 6px; align-items: stretch; }
+.flow-arrow { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--muted); }
+.stage-mini {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.stage-mini.hl-b { border: 2px solid var(--amber); }
+.stage-mini.hl-a { border: 2px solid var(--teal); }
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.pill-amber { background: var(--amber); color: #fff; }
+.pill-teal { background: var(--teal); color: #fff; }
+.pill-soft { background: #E7EEF4; color: var(--muted); }
+.pill-green { background: var(--green); color: #fff; }
+
+.sync-bar {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+/* 40-min bar */
+.tbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2.4fr 1.6fr 1fr;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.tbar div { padding: 9px 4px; }
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th {
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th.num, td.num { text-align: right; white-space: nowrap; }
+tr.grp-b td { background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: 13px; }
+tr.grp-a td { background: var(--teal-bg); color: var(--teal); font-weight: 700; font-size: 13px; }
+tr.clickable { cursor: pointer; transition: background 0.12s; }
+tr.clickable:hover td { background: #F1F7FA; }
+.open-link {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+}
+.open-link.b { border-color: var(--amber-bd); color: var(--amber); }
+.open-link.a { border-color: var(--teal-bd); color: var(--teal); }
+
+/* Employee Picker Strip */
+.emp-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.emp-tab {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  border-radius: 11px;
+  padding: 9px 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s;
+  min-width: 124px;
+}
+.emp-tab:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.emp-tab .et-role { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.emp-tab.b .et-role { color: var(--amber); }
+.emp-tab.a .et-role { color: var(--teal); }
+.emp-tab .et-name { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.emp-tab .et-prog { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.emp-tab.b.active { background: var(--amber-bg); border-color: var(--amber); }
+.emp-tab.a.active { background: var(--teal-bg); border-color: var(--teal); }
+
+/* Employee Header Card */
+.emp-hero {
+  border-radius: 16px;
+  padding: 20px 22px;
+  border: 1.5px solid var(--teal-bd);
+  background: var(--teal-bg);
+  margin-bottom: 14px;
+}
+.emp-hero.b { border-color: var(--amber-bd); background: var(--amber-bg); }
+.emp-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.emp-hero h2 { font-size: 22px; line-height: 1.2; margin: 4px 0; }
+.emp-place { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 8px; }
+.kpi {
+  background: #fff;
+  border: 1px solid rgba(20,47,67,0.1);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.kpi.acc-a { border-color: var(--teal); }
+.kpi.acc-a .kpi-val { color: var(--teal); }
+.kpi.acc-b { border-color: var(--amber); }
+.kpi.acc-b .kpi-val { color: var(--amber); }
+.emp-warn {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(20,47,67,0.18);
+  font-size: 13px;
+}
+
+.quote-box {
+  background: #fff;
+  border: 1.5px solid var(--teal-bd);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.quote-box.b { border-color: var(--amber-bd); }
+.quote-txt { font-size: 15.5px; font-weight: 700; color: var(--teal); line-height: 1.45; margin-top: 6px; }
+.quote-box.b .quote-txt { color: var(--amber); }
+
+/* Stage filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stage-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.stage-filter-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stage-filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.progress-summary { font-size: 13px; font-weight: 700; color: var(--teal); }
+
+/* Stage Group & Weekly Cards */
+.stage-group { margin-bottom: 22px; }
+.stage-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.stage-banner.s1-a { background: var(--teal); color: #fff; }
+.stage-banner.s1-b { background: var(--amber); color: #fff; }
+.stage-banner.s2 { background: #1E3A5F; color: #fff; }
+.stage-banner.s3 { background: #475569; color: #fff; }
+.stage-banner small { font-weight: 500; opacity: 0.9; font-size: 12.5px; }
+
+.weeks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.week-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+.week-card.is-check {
+  border: 1.5px solid var(--green-bd);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FDF9 100%);
+}
+.week-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.w-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--teal-bg);
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+.route-b .w-badge { background: var(--amber-bg); color: var(--amber); }
+.is-check .w-badge { background: var(--green); color: #fff !important; }
+.w-title { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+
+.copy-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.copy-btn:hover { border-color: var(--teal); color: var(--teal); background: #fff; }
+.copy-btn.copied { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+
+.chk-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  cursor: pointer;
+  user-select: none;
+}
+.chk-item input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.route-b .chk-item input { accent-color: var(--amber); }
+.chk-item.done span { text-decoration: line-through; color: #8A9BA8; }
+
+.week-hw {
+  margin-top: auto;
+  background: var(--soft);
+  border-left: 3.5px solid var(--teal);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.8px;
+  line-height: 1.4;
+}
+.route-b .week-hw { border-left-color: var(--amber); }
+.is-check .week-hw { background: var(--green-bg); border-left-color: var(--green) !important; color: #14532D; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid-3, .grid-2, .weeks-grid, .flow-3, .grid-5 { grid-template-columns: 1fr; }
+  .flow-arrow { transform: rotate(90deg); padding: 2px 0; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .tbar { font-size: 10.5px; }
+}
+
+@media print {
+  .top-nav, .emp-picker, .filter-bar, .copy-btn { display: none !important; }
+  body { background: #fff; }
+  .view { display: block !important; }
+  .week-card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Модный взгляд · Памятка РОПа (12 недель)</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="overview">1. Как это работает</button>
+      <button class="nav-btn" data-view="cheats">2. Встреча 40 мин и шпаргалки</button>
+      <button class="nav-btn" data-view="pointa">3. Точка А (все 8 человек)</button>
+      <button class="nav-btn" data-view="plans">4. Планы по неделям (96 задач)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+  <section id="view-overview" class="view active">
+    <div class="hero">
+      <div class="hero-kicker">Простое руководство для Ольги Брежневой · 14.12.2026</div>
+      <h1>Как развиваем 8 сотрудников:<br>понятный план на 12 недель</h1>
+      <p>
+        Без сложных терминов и полотна текста. Каждую неделю — 1 понятная встреча по 40 минут.
+        У консультантов и оптометристов <strong>два разных маршрута</strong>, но все 12 недель по каждому
+        сотруднику уже расписаны по шагам во вкладке «Планы по неделям» — с галочками и кнопкой копирования в Оптимайзер.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="stat-num">8 сотрудников</div>
+        <div class="stat-lbl">3 консультанта + 5 оптометристов</div>
+        <div class="stat-desc">У каждого — свой персональный план на все 12 недель с учётом его реальных цифр и ошибок.</div>
+      </div>
+      <div class="card">
+        <div class="stat-num amber">1 раз в неделю</div>
+        <div class="stat-lbl">12 еженедельных задач на человека</div>
+        <div class="stat-desc">В Оптимайзер сначала загружаем тест Этапа 1 (декабрь–январь), но здесь видны все 12 недель сразу. У Волобуевой — ритм раз в 2 недели.</div>
+      </div>
+      <div class="card">
+        <div class="stat-num navy">40 минут</div>
+        <div class="stat-lbl">Короткая рабочая встреча</div>
+        <div class="stat-desc">Не лекция и не теория: разбираем живые случаи со смены, тренируем фразы и даём простое задание на неделю.</div>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Что сделать Ольге прямо сейчас (3 шага)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-circle">1</div>
+        <div class="stat-lbl">Передать Руслану график смен</div>
+        <div class="stat-desc">Указать удобные дни по каждому из 8 человек — Руслан сам расставит задачи Этапа 1 в Оптимайзере.</div>
+      </div>
+      <div class="card">
+        <div class="step-circle">2</div>
+        <div class="stat-lbl">Проверять отметки ВТЛ в iTigris</div>
+        <div class="stat-desc">Каждый день по 10–15 минут смотреть, ставят ли сотрудники комментарий о рекомендации ВТЛ. Без этого в системе везде 0%.</div>
+      </div>
+      <div class="card">
+        <div class="step-circle">3</div>
+        <div class="stat-lbl">Открывать нужную неделю перед встречей</div>
+        <div class="stat-desc">Перейти во вкладку «Планы по неделям», выбрать фамилию и идти по галочкам. Прогресс сохраняется прямо в браузере.</div>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Два маршрута на 12 недель (как они стыкуются)</h2>
+    <p class="sec-sub">Оптометрист создаёт рекомендацию в кабинете, а консультант сохраняет её в зале и закрывает сомнения по цене.</p>
+
+    <div class="track track-b">
+      <div class="track-head">
+        <div class="track-title">Маршрут Б · Консультанты (работа в зале)</div>
+        <div class="track-who">Волобуева Н. В. · Попова О. Г. · Грачева Н. Ю.</div>
+      </div>
+      <div class="flow-3">
+        <div class="stage-mini hl-b">
+          <span class="pill pill-amber">Этап 1 · Недели 1–4</span>
+          <div class="stat-lbl">Вход в контакт и перевод в кабинет</div>
+          <div class="stat-desc">Убираем «клиент сам смотрит оправу» и «посчитаю по бумажке». Подходим вовремя, узнаём бытовую задачу до цены и переводим в кабинет (в Волгореченске — запись к врачу или свойства линз).</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="stage-mini">
+          <span class="pill pill-soft">Этап 2 · Недели 5–8</span>
+          <div class="stat-lbl">Приём передачи + польза до цены</div>
+          <div class="stat-desc">Принимаем клиента из кабинета без повторного опроса и не предлагаем первыми линзы за 3 000 ₽. За 40 секунд простыми словами объясняем отличие хороших линз до суммы.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="stage-mini">
+          <span class="pill pill-soft">Этап 3 · Недели 9–12</span>
+          <div class="stat-lbl">Возражения в зале («дорого», «подумаю»)</div>
+          <div class="stat-desc">Отделяем реальный лимит денег от непонятой пользы. Не даём скидку по привычке — возвращаем клиента к тому дискомфорту, который он сам назвал в начале.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sync-bar">
+      <span class="pill pill-teal" style="margin:0; flex-shrink:0;">Точка стыковки</span>
+      <span>На <strong>Этапе 2 (Недели 5–8)</strong> оба маршрута работают синхронно: оптометристы учатся передавать клиента по 5 пунктам, а консультанты в это же время учатся правильно эту передачу принимать.</span>
+    </div>
+
+    <div class="track track-a">
+      <div class="track-head">
+        <div class="track-title">Маршрут А · Оптометристы (работа в кабинете)</div>
+        <div class="track-who">Савельева В. И. · Федорова Е. А. · Денисова Л. М. · Широзанова Е. В. · Дубкова Е. В.</div>
+      </div>
+      <div class="flow-3">
+        <div class="stage-mini hl-a">
+          <span class="pill pill-teal">Этап 1 · Недели 1–4</span>
+          <div class="stat-lbl">Истинная проблема, риски и ВТЛ</div>
+          <div class="stat-desc">Уходим от формальных вопросов, разговоров «только про акцию» и страха «клиенту дорого». Узнаём реальную боль, спокойно показываем риски обычных линз, даём ВТЛ и отмечаем в iTigris.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="stage-mini">
+          <span class="pill pill-soft">Этап 2 · Недели 5–8</span>
+          <div class="stat-lbl">Передача клиента в зал (5 пунктов)</div>
+          <div class="stat-desc">Не отпускаем словами «вот рецепт, до свидания». Передаём клиента консультанту при нём по 5 коротким пунктам без фраз «посмотрите что-нибудь попроще».</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="stage-mini">
+          <span class="pill pill-soft">Этап 3 · Недели 9–12</span>
+          <div class="stat-lbl">Возражения в кабинете</div>
+          <div class="stat-desc">Разбираем «я просто проверить зрение», «боюсь не привыкну», «возьму обычные для учёбы», «на пенсии дорого». Защищаем рекомендацию через проблему и риски.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-warn">
+      <strong>Главное правило:</strong> переходя к новому этапу, мы не бросаем старый. На 5–8 неделях продолжаем проверять, вскрыта ли проблема и названы ли риски; на 9–12 неделях проверяем всю цепочку целиком.
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: 40 MIN + CHEAT SHEETS ==================== -->
+  <section id="view-cheats" class="view">
+    <h2 class="sec-title" style="margin-top:0;">Как провести 1 встречу за 40 минут</h2>
+    <p class="sec-sub">Каждая еженедельная встреча идёт по одной простой схеме. Текущие вопросы по смене разбираем отдельно.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="tbar">
+        <div style="background:#1E3A5F;">5 мин · Цифры</div>
+        <div style="background:#0E7490;">5 мин · Случай</div>
+        <div style="background:#0D7377;">15 мин · Разбор и игра</div>
+        <div style="background:#B45309;">10 мин · Повтор сам</div>
+        <div style="background:#166534;">5 мин · Итог</div>
+      </div>
+      <div class="grid-5">
+        <div class="card" style="padding:12px; background:var(--soft); box-shadow:none;">
+          <div class="stat-lbl" style="font-size:13px;">1. Смотрим факт</div>
+          <div class="stat-desc" style="font-size:12px;">Открываем заказы, ВТЛ, средний чек и отметки в iTigris. Хвалим за рост.</div>
+        </div>
+        <div class="card" style="padding:12px; background:var(--soft); box-shadow:none;">
+          <div class="stat-lbl" style="font-size:13px;">2. Берём случай</div>
+          <div class="stat-desc" style="font-size:12px;">Сотрудник сам приносит 1 удачный и 1 сложный диалог со смены.</div>
+        </div>
+        <div class="card" style="padding:12px; background:var(--soft); box-shadow:none;">
+          <div class="stat-lbl" style="font-size:13px;">3. Тренируем</div>
+          <div class="stat-desc" style="font-size:12px;">Показываем, как сказать лучше. Играем диалог: Ольга — клиент, сотрудник — специалист.</div>
+        </div>
+        <div class="card" style="padding:12px; background:var(--soft); box-shadow:none;">
+          <div class="stat-lbl" style="font-size:13px;">4. Повтор сам</div>
+          <div class="stat-desc" style="font-size:12px;">Сотрудник повторяет сцену своими словами без подсказок.</div>
+        </div>
+        <div class="card" style="padding:12px; background:var(--soft); box-shadow:none;">
+          <div class="stat-lbl" style="font-size:13px;">5. Задание</div>
+          <div class="stat-desc" style="font-size:12px;">Пишем в Оптимайзер итог и 1 простое задание на неделю.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Как ставить зачёт (на 4-й, 8-й и 12-й неделях)</h2>
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card card-green">
+        <div class="stat-lbl" style="color:var(--green);">Зелёный: сдал этап</div>
+        <div class="stat-desc" style="color:#14532D;">На неделе 4 — минимум <strong>3 из 5</strong> реальных случаев без подсказки. На неделях 8 и 12 — минимум <strong>4 из 5</strong> → идём дальше.</div>
+      </div>
+      <div class="card card-warn">
+        <div class="stat-lbl" style="color:var(--warn-ink);">Жёлтый: рано идти дальше</div>
+        <div class="stat-desc" style="color:var(--warn-ink);">Если меньше порога — не спешим на следующий этап. Показываем живой пример прямо на смене и повторяем слабое место.</div>
+      </div>
+      <div class="card">
+        <div class="stat-lbl">Что записывать в Оптимайзер</div>
+        <div class="stat-desc">Всего 3 строчки: (1) цифры недели, (2) какая реплика клиента вызвала сложность, (3) задание на следующую неделю.</div>
+      </div>
+    </div>
+
+    <div class="card card-amber" style="margin-bottom:16px;">
+      <div class="track-title" style="color:var(--amber); margin-bottom:6px;">Шпаргалка №1 · «Моделирование рецепта» за 10 минут (вместо слова «перепроверка»)</div>
+      <p style="font-size:13.5px; margin-bottom:12px;">
+        По решению планёрки 14.12 слово «перепроверка» убираем, чтобы не спорить с врачами и клиентами с чужими рецептами. Предлагаем спокойно смоделировать рецепт под реальную нагрузку через 3 вопроса:
+      </p>
+      <div class="grid-3">
+        <div class="card" style="padding:14px;">
+          <span class="pill pill-amber">Вопрос 1</span>
+          <div class="stat-lbl">Истинная проблема</div>
+          <div class="stat-desc">«Что сейчас неудобно в обычном дне — устают глаза, мешают блики, приходится снимать очки?»</div>
+        </div>
+        <div class="card" style="padding:14px;">
+          <span class="pill pill-amber">Вопрос 2</span>
+          <div class="stat-lbl">Спокойные риски</div>
+          <div class="stat-desc">«Если поставить обычные линзы, эта усталость никуда не уйдёт — давайте проверим на модели.»</div>
+        </div>
+        <div class="card" style="padding:14px;">
+          <span class="pill pill-amber">Вопрос 3</span>
+          <div class="stat-lbl">Лучшее решение</div>
+          <div class="stat-desc">«Под вашу задачу лучше всего подойдёт вот такой вариант — посмотрите, как станет комфортнее.»</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-teal">
+      <div class="track-title" style="color:var(--teal); margin-bottom:6px;">Шпаргалка №2 · 5 пунктов передачи клиента из кабинета в зал</div>
+      <p style="font-size:13.5px; margin-bottom:12px;">
+        Оптометрист проговаривает эти 5 коротких пунктов при клиенте — консультант подхватывает и не начинает опрос заново:
+      </p>
+      <div class="grid-5">
+        <div class="card" style="padding:13px;">
+          <span class="pill pill-teal">1</span>
+          <div class="stat-lbl">Проблема</div>
+          <div class="stat-desc">Зачем пришёл клиент и что мешает в обычном дне.</div>
+        </div>
+        <div class="card" style="padding:13px;">
+          <span class="pill pill-teal">2</span>
+          <div class="stat-lbl">Проверка</div>
+          <div class="stat-desc">Что показала диагностика простым языком.</div>
+        </div>
+        <div class="card" style="padding:13px;">
+          <span class="pill pill-teal">3</span>
+          <div class="stat-lbl">Риски</div>
+          <div class="stat-desc">Что останется неудобным в простых линзах.</div>
+        </div>
+        <div class="card" style="padding:13px;">
+          <span class="pill pill-teal">4</span>
+          <div class="stat-lbl">Решение</div>
+          <div class="stat-desc">Какие линзы рекомендованы и почему именно они.</div>
+        </div>
+        <div class="card" style="padding:13px;">
+          <span class="pill pill-teal">5</span>
+          <div class="stat-lbl">Сомнения</div>
+          <div class="stat-desc">О чём клиент уже спросил или переживает.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: POINT A TABLE ==================== -->
+  <section id="view-pointa" class="view">
+    <h2 class="sec-title" style="margin-top:0;">Точка А всех 8 сотрудников на 14 декабря</h2>
+    <p class="sec-sub">Живые данные Оптимайзера за 3 полных месяца (сентябрь–ноябрь) и 1–14 декабря. Нажмите на любую строку, чтобы сразу открыть 12-недельный план этого сотрудника.</p>
+
+    <div class="table-wrap" style="margin-bottom:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Сотрудник и точка</th>
+            <th class="num">Заказы (3 мес.)</th>
+            <th class="num">ВТЛ сейчас → цель</th>
+            <th class="num">Ср. чек (3 мес.)</th>
+            <th>Главная проблема простыми словами</th>
+            <th class="num">План</th>
+          </tr>
+        </thead>
+        <tbody id="pointa-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card card-warn">
+      <div class="stat-lbl" style="color:var(--warn-ink); margin-bottom:8px;">На какие цифры в Оптимайзере пока не опираемся (в работе у Эмиля после встречи 14.12)</div>
+      <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Рекомендации ВТЛ везде показывают 0%</strong> — сотрудники не писали их в комментариях iTigris. С 14 декабря Ольга проверяет комментарии ежедневно, реальная база появится через 1–2 недели.</li>
+        <li><strong>У Савельевой (0/39) и Широзановой (0/43) все заказы упали в «чужие»</strong> — из-за этого их конверсия в системе равна 0%. Эмиль исправляет привязку «свой/чужой».</li>
+        <li><strong>У Федоровой бесплатные экспресс-проверки не видны в iTigris</strong> (а у Денисовой своих заказов больше, чем подборов: 25 против 21). Пока ведём простой лист проверок.</li>
+        <li><strong>Сверить 2 фамилии и ритм:</strong> «Играчева» → Грачева, «Шаразанова» → Широзанова; для <strong>Волобуевой</strong> заложен темп 1 встреча в 2 недели.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: 12-WEEK PLANS ==================== -->
+  <section id="view-plans" class="view">
+    <div id="emp-picker" class="emp-picker"></div>
+    <div id="emp-detail"></div>
+  </section>
+
+</main>
+
+<script>
+const EMPLOYEES = [{"id": "volobueva", "emp_id": "1000000015", "route": "B", "role": "Консультант", "name": "Волобуева Наталья Владимировна", "short": "Волобуева Н. В.", "place": "3 смены в неделю с врачом · ритм 1 встреча в 2 недели", "pace_badge": "1 раз в 2 недели", "orders_3m": "135", "own_for": "107 свои / 28 чужие", "vtl_now": "3,0%", "vtl_goal": "12%", "rec_goal": "65%", "avg_check": "8 517 ₽", "dec_stats": "16 заказов · ВТЛ 6,2% · чек 6 827 ₽", "data_warn": "Рекомендации ВТЛ в Оптимайзере пока 0% — заработают после ежедневных отметок в iTigris.", "problem_short": "Клиент выбирает оправу один, продавец сидит в бумагах", "problem": "Наталья часто занята документами, пока клиент сам смотрит оправы. Из-за этого не узнаёт задачу человека до расчёта, и на «дорого» не на что опереться. Чек в декабре просел до 6 827 ₽.", "phrase": "«Подскажите, в каких ситуациях нынешние очки мешают сильнее всего — за рулём, за экраном или при чтении?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: договариваемся о плане и учимся подходить к клиенту", "steps": ["Показать цифры старта (ВТЛ 3%, чек 6 827 ₽ в дек.) и согласовать ритм — 1 встреча в 2 недели из-за смен с врачом.", "Обсудить, что мешает отрываться от бумаг в первые 10 секунд, когда клиент заходит в зал.", "Показать простой заход вместо «Вам помочь?» — вопрос про дискомфорт в обычном дне.", "Потренировать этот вопрос в паре и договориться каждый день отмечать рекомендации ВТЛ в iTigris."], "hw": "Принести 2 примера живого входа в разговор со смены и 1 вопрос, где было сложнее всего.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и тренируем вход у витрины", "steps": ["Разобрать 2 примера Натальи и посмотреть недельные цифры и отметки в iTigris.", "Сравнить «Вам помочь?» и вопрос про условия ношения очков (руль, телефон, работа).", "Проиграть 2 диалога со сменой ролей: клиент говорит «я только посмотреть оправу».", "Зачесть обе сцены, когда клиент сам назвал конкретную задачу до разговора о цене."], "hw": "Записать 3 реальных подхода у витрины: что сказала Наталья, что ответил клиент, какая нашлась задача.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 живых входа и перевод в кабинет к врачу", "steps": ["Посмотреть 3 записи со смены — сначала Наталья сама отмечает, что получилось хорошо.", "Разделить 3 ситуации: «просто смотрю», «нужна оправа» и «пришла с чужим рецептом».", "Потренировать мягкий перевод клиента к врачу (или на моделирование рецепта) до выбора оправы.", "Повторить 2 сцены без подсказок: клиент спокойно понимает, зачем зайти в кабинет."], "hw": "Собрать 5 контактов у витрины с отметкой: узнала задачу, перевела ли в кабинет, отметила ли в iTigris.", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 реальных входов в зале", "steps": ["Принять 5 случаев со смены — Наталья показывает самый удачный и самый сложный.", "Сверить средний чек, ВТЛ и заполнение комментариев в iTigris за месяц.", "Оценить 5 случаев по 3 пунктам: подошла вовремя → узнала задачу до цены → предложила кабинет.", "Переиграть 1 слабый случай без подсказок. Рубеж — минимум 3 зачёта из 5."], "hw": "Записать 1 поправку и принести 2 случая после врача к старту Этапа 2.", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем приём передачи от врача (5 пунктов)", "steps": ["Проверить поправку с прошлой недели и открыть Этап 2 — работу после кабинета.", "На 2 случаях найти, какая часть слов врача терялась при переходе к оправам.", "Разобрать 5 пунктов приёма передачи: проблема, проверка, риски, рекомендация, сомнения.", "Ольга играет врача, Наталья подхватывает клиента при нём без повторного опроса и подбирает оправу под линзы."], "hw": "Записать 2 реальные связки: «что сказал врач — первая фраза Натальи — реакция клиента».", "is_check": false}, {"num": 6, "stage": 2, "title": "Учимся за 40 секунд объяснять пользу линз до цены", "steps": ["Проверить 2 записи передачи с недели 5: не потерялись ли слова врача и риски в зале.", "Собрать простой рассказ без терминов: чем рекомендованные линзы и покрытия лучше обычных.", "Потренировать сравнение 2 вариантов до озвучивания суммы — на бытовом примере клиента.", "Ольга как клиент пересказывает, за что доплата; если запомнила только бренд — упрощаем фразу."], "hw": "Провести 3 реальных расчёта с объяснением пользы до цены и записать реакцию клиента.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живых сравнения вариантов после кабинета", "steps": ["Посмотреть 3 расчёта со смены и сверить средний чек и ВТЛ за неделю.", "Найти момент, где разговор соскользнул с удобства глаз на цену оправы или скидку.", "Переиграть слабый случай: сначала польза и остающийся дискомфорт в простой линзе, потом сумма.", "Проверить комментарии ВТЛ в iTigris по этим случаям."], "hw": "Собрать 5 новых расчётов после кабинета к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач и презентаций до цены", "steps": ["Принять 5 реальных расчётов со смены (или добавить 1–2 наблюдения Ольги в зале).", "Оценить всю накопленную цепочку: задача → приняла передачу → объяснила пользу до цены. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 12%), средний чек и конверсию со стартом.", "Переиграть самый сложный расчёт без подсказок."], "hw": "К Этапу 3 принести 2 отказа по цене, 1 удачную продажу и 3 самых частых возражения.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем декабрьское «дорого» и алгоритм ответа", "steps": ["Сравнить декабрьскую тренировку «дорого» с 2 последними отказами: где сдались слишком рано.", "Разобрать простой шаг: согласиться → уточнить, дело в бюджете или в сомнении в пользе → вернуть к задаче.", "Проиграть 2 сцены: реальная нехватка бюджета (подбираем доступное) и сомнение в пользе (показываем разницу).", "Повторить обе сцены без подсказок: вопрос о причине всегда идёт раньше замены линз."], "hw": "Выписать 3 реальных возражения со смены (дословно, что сказал клиент и что ответила Наталья).", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «дорого» и «я подумаю» в ролевых играх", "steps": ["Разделить 3 случая со смены: лимит денег, непонятая польза и вежливая пауза «подумаю».", "Потренировать «дорого» через возврат к дискомфорту, который клиент назвал в начале.", "Потренировать «я подумаю»: выяснить, что осталось неясно, и спокойно выдать понятный расчёт.", "Зачесть обе сцены, если нет давления и клиент сам обозначил следующий шаг."], "hw": "Собрать 5 полных консультаций в зале — от входа у витрины до ответа на возражение.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 сложных продаж в зале целиком", "steps": ["Оценить 5 случаев от начала до конца: вход и задача → передача → польза до цены → возражение.", "Сначала оценивает сама Наталья, потом Ольга — разобрать расхождения.", "Повторить самое слабое место в условиях, когда Наталья параллельно оформляет другой заказ.", "Сравнить с 4-й и 8-й неделями, проверить рост чека и ВТЛ."], "hw": "Выбрать 1 лучший и 1 незавершённый случай квартала и сводку заказов к финалу.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (ВТЛ, чек, конверсия, отметки в iTigris).", "Проиграть без подготовки контрольную сцену: «Оправу я выбрала сама, а линзы поставьте обычные».", "Зафиксировать, что уже вошло в привычку (нужны 2 последние пятёрки не ниже 4 из 5).", "Назначить дату короткой проверки через 2–4 недели по 3 новым случаям, чтобы навык не откатился."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "popova", "emp_id": "1000000078", "route": "B", "role": "Консультант", "name": "Попова Ольга Геннадьевна", "short": "Попова О. Г.", "place": "Верхнеуральск · 1 встреча в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "64", "own_for": "42 свои / 22 чужие", "vtl_now": "3,1%", "vtl_goal": "18%", "rec_goal": "70%", "avg_check": "10 939 ₽", "dec_stats": "14 заказов · ВТЛ 21,4% · чек 12 954 ₽", "data_warn": "В декабре чек и ВТЛ (21,4%) уже выросли — важно закрепить, чтобы не откатиться к линзам за 3 000 ₽.", "problem_short": "Часто сама предлагает линзы за 3 000 ₽ до вопроса о бюджете", "problem": "В начале декабря средний чек падал с 12 940 до 9 690 ₽: Ольга часто первой называла базовые линзы за 3 000 ₽, ещё не узнав реальный бюджет и задачу клиента. В середине декабря продажи ВТЛ выросли — закрепляем систему.", "phrase": "«Давайте сначала разберёмся, для каких задач вам очки и что сейчас мешает, а по цене подберём удобный вариант?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: закрепляем рост декабря и убираем догадки о бюджете", "steps": ["Похвалить декабрьский рост (ВТЛ 21,4%, чек 12 954 ₽) и показать, почему в начале месяца чек проседал на линзах за 3 000 ₽.", "Договориться о правиле: не предлагать 3 000 ₽ первой, пока не выяснена задача клиента.", "Потренировать стартовый вопрос о задаче до разговора о суммах и перевод в кабинет.", "Закрепить ежедневную отметку рекомендаций ВТЛ в iTigris."], "hw": "Принести 2 примера со смены (кто первым назвал цену) и 1 сложный вопрос.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и отделяем реальный бюджет от догадок", "steps": ["Разобрать 2 примера со смены: где клиент сам назвал лимит, а где продавец додумал за него.", "Проиграть 2 клиентов: у одного жёсткий бюджет, второй просто сравнивает варианты.", "В обеих сценах сначала вскрыть бытовую задачу и только потом говорить про деньги.", "Зачесть обе сцены без преждевременного упоминания линз за 3 000 ₽."], "hw": "Записать 3 консультации: задача клиента, перевод в кабинет, момент первого упоминания цены.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 входа в зале и перевод в кабинет / на моделирование", "steps": ["Посмотреть 3 записи со смены и сверить средний чек (линзы и оправы отдельно).", "Проверить, сколько клиентов (включая чужие рецепты) удалось мягко перевести к специалисту.", "Потренировать объяснение смысла кабинета без навязывания: зачем уточнить задачу до расчёта.", "Повторить 2 сцены без подсказок."], "hw": "Собрать 5 консультаций с фиксацией задачи до цены и отметками в iTigris.", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 консультаций и средний чек", "steps": ["Принять 5 записей со смены — Ольга сама показывает лучший и спорный случай.", "Сверить средний чек линз, ВТЛ и комментарии в iTigris.", "Оценить 5 случаев: задача названа до цены → бюджет не додуман → предложен кабинет / моделирование. Рубеж — 3 из 5.", "Переиграть случай, где разговор ушёл в 3 000 ₽ на старте."], "hw": "Записать 1 поправку и принести 2 расчёта после кабинета (ВТЛ и за 3 000 ₽) к Этапу 2.", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем приём передачи без сброса в линзы за 3 000 ₽", "steps": ["На 2 случаях после кабинета найти, в какой момент клиент скатился к базовой линзе.", "Разобрать 5 пунктов приёма передачи: проблема, проверка, риски, рекомендация, сомнения.", "Потренировать приём передачи в паре: начинать расчёт с рекомендованных линз, а не с дешёвых.", "Зачесть сцену, где аргументы специалиста полностью сохранены в зале."], "hw": "Записать 2 реальные передачи: слова специалиста, первая фраза в зале, какие 2 варианта сравнили.", "is_check": false}, {"num": 6, "stage": 2, "title": "Собираем понятное сравнение «ВТЛ vs 3 000 ₽» за 40 секунд", "steps": ["Взять 2 расчёта одной задачи с большой разницей в цене, убрать всё лишнее.", "Собрать формулу на 40 секунд: «что одинаково — что даёт ВТЛ — какой дискомфорт останется за 3 000 ₽».", "Засечь время: Ольга Брежнева как клиент пересказывает разницу без брендов и терминов.", "Доработать формулировку, пока разница не станет кристально понятной на слух."], "hw": "Провести 3 реальных сравнения до озвучивания цены и записать вопросы клиентов.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живых расчёта и выбор базовой пары", "steps": ["Сравнить 1 осознанный выбор базовой линзы и 2 случая, где клиент ушёл к 3 000 ₽ из-за неясной пользы.", "Проверить, прозвучало ли перед ценой, чем клиент жертвует при упрощении.", "Переиграть слабый случай: честно показать разницу и спокойно принять осознанный выбор клиента.", "Сверить недельный чек линз и ВТЛ."], "hw": "Собрать 5 новых расчётов после передачи к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач и сравнений до цены", "steps": ["Принять 5 реальных расчётов со смены (добавить 1–2 наблюдения Ольги при нехватке).", "Оценить цепочку: задача → приняла передачу → объяснила разницу с 3 000 ₽ до суммы. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 18%), чек и конверсию со стартом.", "Переиграть самый сложный расчёт без подсказок."], "hw": "К Этапу 3 принести 2 отказа по цене, 1 удачную продажу и 3 частых возражения.", "is_check": true}, {"num": 9, "stage": 3, "title": "Раскладываем средний чек и алгоритм на «за 3 000 устроит»", "steps": ["Сравнить 2 равных периода по линзам и оправам отдельно (и без 1 самого крупного заказа).", "Разобрать алгоритм на «за 3 000 хватит»: принять → уточнить, что важно в очках → вернуть к задаче и комфорту.", "Потренировать ответ без скидки по привычке: показать, что клиент недополучает каждый день.", "Отличить реальный лимит денег (уважаем выбор) от сомнения в ценности."], "hw": "Выписать 3 реальных возражения («дорого», «за 3 000», «подумаю») с дословным ответом.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «за 3 000 хватит», «дорого» и «я подумаю»", "steps": ["В 3 кейсах отделить лимит бюджета от непонятой разницы и паузы.", "Проиграть «за 3 000 устроит» и «я подумаю» с простым письменным сравнением 2 вариантов.", "Спросить клиента, чего не хватает для решения, вместо давления или скидки.", "Зачесть обе сцены без подсказок: понятны разница, полная сумма и следующий шаг."], "hw": "Собрать 5 свежих расчётов с отработкой возражения по цене.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 сложных продаж без скидки по привычке", "steps": ["Оценить 5 случаев целиком: вход и задача → передача → сравнение до цены → возражение.", "Сыграть сложную сцену: клиент с порога просит «самые дешёвые» при высокой нагрузке на глаза.", "Сравнить оценки с 4-й и 8-й неделями и убедиться, что конверсия не снизилась при росте чека.", "Разобрать оставшиеся мелкие пробуксовки."], "hw": "Подготовить сводку по чеку, ВТЛ и 2 контрастных случая (выбор ВТЛ и осознанный базовый выбор).", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (ВТЛ, чек линз, конверсия, iTigris).", "Проиграть без подготовки: «Меня вполне устроят обычные линзы за 3 000 ₽, зачем платить больше?»", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату короткой проверки через 2–4 недели по 3 новым расчётам."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "gracheva", "emp_id": "1000000059", "route": "B", "role": "Консультант", "name": "Грачева Наталия Юрьевна", "short": "Грачева Н. Ю.", "place": "Волгореченск · нет пост. оптометриста (врач 3–4 ч)", "pace_badge": "1 раз в неделю", "orders_3m": "54", "own_for": "27 свои / 27 чужие (50%)", "vtl_now": "1,9%", "vtl_goal": "10%", "rec_goal": "60%", "avg_check": "6 772 ₽", "dec_stats": "7 заказов · ВТЛ 0% · чек 7 097 ₽", "data_warn": "Половина заказов — по чужим рецептам; самый низкий чек в восьмёрке (6 772 ₽). Сверить фамилию («Играчева» в протоколе 07.12).", "problem_short": "Много чужих рецептов — сразу считает базовые линзы по бумажке", "problem": "В Волгореченске нет постоянного оптометриста, и 50–70% клиентов приходят с чужими рецептами. Наталия часто сразу считает самые простые линзы по бумажке, не узнавая образ жизни клиента — отсюда чек 6 772 ₽.", "phrase": "«Для каких задач заказываете эти очки и что в прежних сейчас неудобно — экран, руль или чтение?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: два рабочих пути для чужих рецептов в Волгореченске", "steps": ["Показать цифры старта (чек 6 772 ₽, 50% чужих заказов) и разобрать особенности работы с приходящим врачом.", "Закрепить 2 пути при чужом рецепте: (1) рецепт старый / есть жалобы → мягко записать к врачу; (2) свежий / отказался → узнать бытовую задачу под свойства линз.", "Проговорить границы: не критикуем чужого врача, не спорим о рецепте, не меняем диоптрии.", "Потренировать 3 вопроса про образ жизни и закрепить отметки в iTigris."], "hw": "Принести 2 примера обращений с чужим рецептом и 1 сложный вопрос.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и тренируем вопросы за чужим рецептом", "steps": ["Разобрать 2 примера Наталии: удалось ли дойти до задачи без спора о рецепте.", "Проиграть 2 сцены: в одной клиент соглашается на запись к приходящему врачу, в другой отказывается.", "Убедиться, что при отказе Наталия спокойно возвращается к задачам клиента, а не бросает разговор.", "Зачесть обе сцены без давления."], "hw": "Описать 3 обращения со смены: давность рецепта, что мешает клиенту, какой маршрут выбрали.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 чужих рецепта и мягкую запись к врачу", "steps": ["Посмотреть 3 записи со смены и проверить средний чек за неделю.", "Потренировать спокойное объяснение, чем неудобно «просто повторить старые очки» (без запугивания).", "Повторить 2 сцены: клиент понимает заботу и сам выбирает — записаться к врачу или подобрать улучшенные линзы.", "Проверить отметки рекомендаций в iTigris."], "hw": "Собрать 5 обращений с чужим рецептом к зачёту Этапа 1.", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 обращений с чужим рецептом", "steps": ["Принять 5 обращений со смены и посчитать, сколько клиентов записались к приходящему врачу.", "Сверить средний чек, ВТЛ и комментарии в iTigris.", "Оценить 5 случаев: задача узнана до расчёта → показаны бытовые неудобства → предложен понятный путь. Рубеж — 3 из 5.", "Переиграть случай, где сразу посчитали минимальный вариант без вопросов."], "hw": "Принести к Этапу 2 по 2 случая: после приходящего врача и по чужому рецепту.", "is_check": true}, {"num": 5, "stage": 2, "title": "Разделяем 2 сценария: после приходящего врача и без врача", "steps": ["Разобрать приём передачи от приходящего врача по 5 пунктам в его смены.", "Разобрать переход от чужого рецепта к подбору свойств линз и покрытий в дни без врача.", "Проиграть обе ветки: нет потери смысла после врача и нет пустого расчёта дешёвых линз без врача.", "Зачесть обе сцены без смены чужих диоптрий."], "hw": "Записать 2 реальные консультации (1 после врача, 1 по чужому рецепту) с переходом к свойствам линз.", "is_check": false}, {"num": 6, "stage": 2, "title": "Учимся понятно рассказывать про линзы и покрытия до цены", "steps": ["Проверить 2 записи с недели 5: прозвучала ли живая польза покрытий/утончения/ВТЛ до суммы.", "Собрать короткое сравнение «базовая линза vs линза под задачу» (блики за рулём, экран, толщина).", "Ольга как клиент называет 1 конкретное отличие, за которое готова доплатить.", "Убрать технические термины, оставить понятный бытовой язык."], "hw": "Провести 3 реальных сравнения по чужим рецептам до озвучивания цены.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живых сравнения (старые очки vs новые задачи)", "steps": ["Взять 2 случая «повторить старые очки» и 1 «поменялась работа» и разобрать презентацию.", "Найти момент, где согласились на чек 5–6 тыс. ₽ без рассказа про покрытия и линзы.", "Переиграть слабый диалог без подсказок — вернуть к задаче и проверить понимание клиента.", "Сверить динамику среднего чека по Волгореченску."], "hw": "Собрать 5 свежих диалогов (с источником рецепта и итоговым чеком) к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 консультаций и рост чека", "steps": ["Принять 5 реальных консультаций со смены.", "Оценить цепочку: задача → передача врача или свойства линз до цены → понятная разница. Рубеж — 4 из 5.", "Сверить средний чек (уходим от 6 772 ₽ вверх), ВТЛ и конверсию.", "Переиграть самую слабую консультацию без подсказок."], "hw": "К Этапу 3 принести 2 отказа и 3 частых возражения по чужим рецептам.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем отказы «просто сделайте обычные по рецепту»", "steps": ["В 3 случаях отделить страх переплаты от спешки и недоверия к допуслугам.", "Разобрать алгоритм: уважить отказ от врача → вернуть к бытовой задаче → сравнить комфорт 2 вариантов.", "Потренировать сцену «сделайте самые дешёвые по бумажке» без спора и без сдачи пользы.", "Повторить без подсказок."], "hw": "Выписать 3 реальных возражения со смены с дословным ответом Наталии.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «у меня свой рецепт», «дорого» и «подумаю»", "steps": ["Разобрать 3 случая со смены: где не хватило возврата к неудобствам старых очков.", "Проиграть «поставьте обычные» и «дорого / сравню в другой оптике» со сменой ролей.", "Повторить обе сцены без подсказок: клиент чувствует уважение и понимает отличие вариантов.", "Зачесть оба диалога."], "hw": "Собрать 5 новых обращений с полным прохождением цепочки консультанта.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 обращений (с врачом и без врача)", "steps": ["Оценить 5 случаев целиком: вход и задача → маршрут/передача → польза до цены → возражение.", "Сыграть сложный кейс: клиент торопится, отказывается от врача и просит минимальную сумму.", "Сравнить средний чек и зачёты с 4-й и 8-й неделями раздельно по чужим рецептам и после врача.", "Подготовить 2 показательных кейса к финалу."], "hw": "Свести итоги двух маршрутов и динамику среднего чека к финальной встрече.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (чек, ВТЛ, записи к врачу, конверсия).", "Проиграть без подготовки: «У меня свой рецепт, к врачу не пойду — просто поставьте обычные линзы».", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату контрольной проверки через 2–4 недели по 3 новым обращениям."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "saveleva", "emp_id": "1000000083", "route": "A", "role": "Оптометрист", "name": "Савельева Валерия Ильинична", "short": "Савельева В. И.", "place": "Агаповка · 1 встреча в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "39", "own_for": "0 свои / 39 чужие*", "vtl_now": "2,6%", "vtl_goal": "15%", "rec_goal": "75%", "avg_check": "7 665 ₽", "dec_stats": "7 заказов · ВТЛ 28,6% · чек 13 669 ₽", "data_warn": "*Сбой учёта (чинит Эмиль): все 39 заказов упали в «чужие», конверсия в системе 0%. Смотрим на ВТЛ, чек линз и отметки в iTigris.", "problem_short": "Решает за пожилых клиентов, что им «дорого», и не предлагает ВТЛ", "problem": "Валерия заранее предполагает, что старшим клиентам дорогие линзы не по карману, а при сложностях отправляет их к врачу. В ноябре был самый низкий чек на линзы (4 020 ₽), но в декабре уже есть 2 заказа ВТЛ (чек 13 669 ₽) — закрепляем уверенность.", "phrase": "«Когда в течение дня вам приходится снимать или менять очки — и что при этом раздражает больше всего?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: убираем фильтр «возраст = нет денег» и включаем iTigris", "steps": ["Похвалить декабрьский прорыв (чек 13 669 ₽, 2 заказа ВТЛ) и пояснить, что сбой «0 своих» чинит Эмиль.", "Договориться о главном: не решать за клиента 50+, что ему дорого — предлагать лучшее решение каждому, кому подходит.", "Потренировать стартовый вопрос о смене расстояний и снятии очков в течение дня.", "Закрепить ежедневную отметку рекомендаций ВТЛ в iTigris."], "hw": "Принести 2 примера подборов 40+ и 1 вопрос, где было сложнее всего.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и учимся слышать реальную боль без догадок", "steps": ["Разобрать 2 примера Валерии: опирались на слова клиента или на возраст/догадки о пенсии.", "Проиграть старшего клиента в 2 вариантах: с ограниченным бюджетом и без него — вопросы задаём одинаковые.", "Проверить, что Валерия повторяет жалобу словами самого клиента.", "Зачесть обе сцены, если ни одно решение не отброшено заранее."], "hw": "Выписать 3 реальных подбора: что неудобно в быту, что сказала Валерия, говорил ли клиент сам о цене.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 подбора: спокойно показываем риски обычных линз", "steps": ["В 3 подборах отделить реальные слова клиента о деньгах от предположений специалиста.", "На 2 живых случаях сформулировать риски простых линз (постоянно снимать, усталость, неудобно в движении).", "Связать проблему и риск с рекомендацией ВТЛ простым бытовым языком без брендов (сложную клинику — на разбор к Лилии Забировне).", "Повторить связку без подсказок."], "hw": "Собрать 5 подборов 40+ (боль, озвученный риск, рекомендация ВТЛ, отметка в iTigris).", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 подборов 40+ и отметки в iTigris", "steps": ["Принять 5 подборов со смены и сверить средний чек линз и отметки ВТЛ в iTigris.", "Оценить 5 случаев: вскрыта реальная боль → спокойно показан риск обычных линз → дана понятная рекомендация ВТЛ. Рубеж — 3 из 5.", "Выписать 1–2 сложных случая, которые хотелось отправить к врачу, для разбора с наставником.", "Переиграть 1 слабый подбор без подсказок."], "hw": "Принести 2 случая выхода клиента из кабинета к старту Этапа 2 (передача).", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем передачу консультанту по 5 пунктам при клиенте", "steps": ["На 2 случаях найти, что потерялось между кабинетом и залом: жалоба, риски или сама рекомендация.", "Закрепить 5 пунктов передачи при клиенте: проблема, проверка, риски, рекомендация, сомнения.", "Валерия передаёт клиента Ольге (в роли консультанта) без обесценивающих слов «посмотрите попроще».", "Зачесть 2 передачи подряд."], "hw": "Записать 3 реальные передачи в смене: что сказала Валерия, как продолжил консультант, дошло ли до расчёта.", "is_check": false}, {"num": 6, "stage": 2, "title": "Тренируем передачу возрастных и осторожных клиентов", "steps": ["Проверить 3 передачи с недели 5: совпало ли понимание клиента и консультанта с рекомендацией.", "Проиграть передачу старшего клиента, который сразу спрашивает о цене: как передать ценность ВТЛ и не обнулить её.", "Сверить по 3 карточкам исправление учёта «свой/чужой» после правки Эмиля.", "Повторить сложную передачу без подсказок."], "hw": "Провести 3 реальные передачи в смене с сохранением всех 5 пунктов.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живые передачи и обратную связь из зала", "steps": ["Проверить 3 реальных подбора: дошли ли проблема и риски до расчёта в зале.", "Найти фразу в кабинете, которая ослабила передачу, и заменить её на укрепление доверия к консультанту.", "Переиграть слабую передачу без подсказок.", "Сверить средний чек линз и ВТЛ за неделю."], "hw": "Собрать 5 новых подборов с полной передачей к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач из кабинета в зал", "steps": ["Принять 5 реальных передач со смены (добавить 1–2 наблюдения Ольги при нехватке).", "Оценить цепочку: боль → риски → рекомендация ВТЛ → полная передача по 5 пунктам. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 15%), чек линз и статус учёта в системе.", "Переиграть самую слабую передачу без подсказок."], "hw": "К Этапу 3 принести 2 отказа и 3 частых возражения в кабинете.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем возражение «на пенсии дорого» через бытовую пользу", "steps": ["В 3 отказах отделить реальный жёсткий лимит денег от страха цены и непонятной пользы ВТЛ.", "Разобрать шаг: спокойно поддержать заботу о бюджете → вернуть к главной боли → честно показать, что теряется в обычных линзах.", "Проиграть «на пенсии не по карману» с передачей бюджета консультанту без сдачи ценности.", "Повторить сцену без подсказок."], "hw": "Выписать 3 реальных возражения в кабинете с дословным ответом Валерии.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «возьму как раньше» и «боюсь не привыкну»", "steps": ["В 3 кейсах найти, где рекомендацию отдали без возврата к рискам обычных линз.", "Проиграть «привыкла менять две пары очков» и «боюсь не привыкну, зря потрачу деньги».", "Зачесть обе сцены: клиент сохраняет свободу выбора, но чётко понимает риски и альтернативы.", "Проверить связку с передачей консультанту."], "hw": "Собрать 5 свежих подборов от первого вопроса до ответа на сомнение и передачи.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 сложных подборов целиком", "steps": ["Оценить 5 подборов по всей цепочке: проблема → риски → рекомендация → передача → возражение.", "Повторить 1 эпизод со старшим клиентом целиком — от входа в кабинет до передачи в зал.", "Сравнить долю рекомендаций (по iTigris), чек линз и зачёты с 4-й и 8-й неделями.", "Проверить исправление учёта заказов."], "hw": "Подготовить 2 контрастных случая (заказ ВТЛ и осознанный базовый выбор) к финалу.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (ВТЛ, чек линз, отметки iTigris).", "Проиграть без подготовки: «Мне на пенсии такие очки не по карману, давайте обычные».", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату короткой проверки через 2–4 недели по 3 новым подборам."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "fedorova", "emp_id": "1000000077", "route": "A", "role": "Оптометрист", "name": "Федорова Елена Андреевна", "short": "Федорова Е. А.", "place": "Много экспресс-проверок · 1 встреча в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "14", "own_for": "8 свои / 6 чужие", "vtl_now": "14,3%", "vtl_goal": "15%", "rec_goal": "60%", "avg_check": "10 510 ₽", "dec_stats": "1 заказ · ВТЛ 0% · чек 12 480 ₽", "data_warn": "Бесплатные экспресс-проверки не попадают в iTigris (09.12 было ~10 проверок и 1 заказ). Ведите простой ручной лист проверок.", "problem_short": "Клиенты уходят после экспресс-проверки без понятного вывода", "problem": "На ~10 бесплатных экспресс-проверок выходит примерно 1 заказ — и непонятно, кому очки реально не нужны, а кто просто не понял итог проверки и ушёл без передачи в зал.", "phrase": "«С каким вопросом пришли сегодня и что в зрении заставило задуматься о проверке?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: вводим лист 3 итогов экспресс-проверки и учимся вскрывать цель", "steps": ["Показать цифры старта и договориться вести простой лист всех проверок с 3 итогами: (1) очки не нужны, (2) нужна полная диагностика, (3) пора подбирать очки.", "Разобрать, почему клиенты уходят: если не назвать простыми словами риски откладывания, человек просто уходит.", "Потренировать стартовый вопрос о реальной жалобе вместо молчаливого осмотра.", "Закрепить отметки рекомендаций ВТЛ в iTigris."], "hw": "Принести 3 разобранных визита из прошлых проверок (цель, итог, куда ушёл клиент) и 1 вопрос.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и разделяем 3 честных итога проверки", "steps": ["Разобрать 3 визита: отделить тех, кому очки реально не нужны, от тех, кому нужна коррекция.", "Проиграть 3 учебных примера: ненужный заказ не навязываем, а реальную жалобу фиксируем словами клиента.", "Потренировать мягкий переход от экспресс-проверки к полному подбору, когда видны отклонения.", "Зачесть все 3 сцены."], "hw": "Записать 3 реальные проверки со смены: жалоба, итог, что сказала Елена и куда ушёл клиент.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 проверки: объясняем итог и риски понятным языком", "steps": ["Разложить 3 визита: жалоба → итог проверки → риски откладывания → рекомендация → следующий шаг.", "На 2 случаях сформулировать риски бездействия (усталость, головная боль, дискомфорт) спокойным языком.", "Потренировать проверку понимания: просить клиента своими словами подтвердить, что он понял итог.", "Повторить 2 сцены без подсказок."], "hw": "Собрать лист 5 завершённых проверок (уместность заказа, озвученные риски, исход).", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 проверок и реальную конверсию подходящих", "steps": ["Принять лист 5 проверок — отделить нецелевые проверки от подходящих визитов.", "Оценить подходящие случаи: вскрыта жалоба → понятным языком озвучен риск → дана рекомендация. Рубеж — 3 из 5.", "Разобрать 1–2 ухода без заказа и переиграть концовку проверки.", "Сверить отметки ВТЛ в iTigris."], "hw": "Отобрать 2 подходящие проверки для отработки передачи консультанту на Этапе 2.", "is_check": true}, {"num": 5, "stage": 2, "title": "Убираем обрывы после проверки через 5-пунктовую передачу", "steps": ["Разобрать 2 ухода без заказа: где клиент просто не понял, что идти нужно к консультанту.", "Внедрить 5 пунктов передачи при клиенте: жалоба, итог проверки, риски, рекомендация, открытый вопрос.", "Ольга играет консультанта, Елена передаёт клиента так, чтобы расчёт стал естественным продолжением.", "Зачесть 2 передачи подряд без обрыва «вот ваш рецепт»."], "hw": "Записать 3 реальные передачи после проверки: что передала Елена, как продолжил консультант, итог.", "is_check": false}, {"num": 6, "stage": 2, "title": "Тренируем передачу и сверяем учёт проверок с заказами", "steps": ["Проверить 3 передачи с недели 5: услышал ли консультант жалобу и риски, а не только диоптрии.", "Проиграть 2 передачи: клиент готов к ВТЛ и клиент сомневается в срочности заказа.", "Сверить лист проверок и заказы за 2 недели (учитывая решение бухгалтерии по iTigris).", "Повторить сложную передачу без подсказок."], "hw": "Провести 3 реальные передачи в смене с фиксацией всех 5 пунктов и итога в зале.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живые передачи и причины оставшихся уходов", "steps": ["Проверить 3 визита после проверки: прозвучали ли жалоба и риски и состоялся ли расчёт.", "На 1 оборвавшемся визите найти, чего не хватило до передачи, и переиграть завершение.", "Проверить, что клиент сам может пересказать итог без чтения рецепта.", "Сверить динамику конверсии подходящих визитов."], "hw": "Собрать 5 новых проверок с подтверждённой целью, передачей и исходом к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач после проверки", "steps": ["Принять 5 реальных проверок со смены.", "Оценить цепочку: жалоба → понятный итог и риски → рекомендация → передача по 5 пунктам. Рубеж — 4 из 5.", "Сверить долю обоснованных передач, ВТЛ и заказы со стартом.", "Переиграть самый неясный финал без подсказок."], "hw": "К Этапу 3 принести 2 ухода без заказа и 3 частых фразы-отказа после проверки.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем отказы: «просто проверить» vs «дорого»", "steps": ["В 3 случаях разделить 3 причины: реально нет показаний, не понят риск откладывания, смутила цена.", "Разобрать алгоритм на «просто проверить»: уважить право не покупать → вернуть к жалобе и рискам → предложить расчёт без обязательств.", "Проиграть сцену: не уговариваем без показаний, а при реальной проблеме переводим на расчёт.", "Повторить без подсказок."], "hw": "Выписать 3 реальных возражения после проверки с дословным ответом Елены.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «просто проверить», «подумаю» и цену", "steps": ["В 3 кейсах найти, где разговор оборвался сразу после первой фразы клиента.", "Проиграть «подумаю потом» (возврат к риску и понятный расчёт) и «дорого» (передача бюджета консультанту).", "Зачесть обе сцены без подсказок: клиент понимает риск бездействия и конкретный шаг.", "Проверить честность при отсутствии показаний."], "hw": "Собрать 5 новых проверок с прохождением всей цепочки от входа до передачи.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 проверок от входа до передачи", "steps": ["Оценить 5 проверок целиком: жалоба → риски → рекомендация → передача → работа с сомнением.", "Переиграть самое неясное завершение, включая честный случай, когда очки не нужны.", "Сравнить с 4-й и 8-й неделями долю понятных завершений и конверсию подходящих визитов.", "Отметить, где ещё нужна помощь наставника."], "hw": "Подготовить сводку по проверкам, передачам и заказам + 1 удачный и 1 спорный кейс.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (доля передач, ВТЛ, заказы из подходящих проверок).", "Проиграть без подготовки: «Спасибо, я просто хотел узнать, изменилось ли зрение».", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату контрольной проверки через 2–4 недели по 3 новым проверкам."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "denisova", "emp_id": "1000000067", "route": "A", "role": "Оптометрист", "name": "Денисова Любовь Михайловна", "short": "Денисова Л. М.", "place": "Зелёный Лог · много звонков по акциям · 1 раз в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "43", "own_for": "25 свои / 18 чужие*", "vtl_now": "9,3%", "vtl_goal": "22%", "rec_goal": "80%", "avg_check": "9 880 ₽", "dec_stats": "9 заказов · ВТЛ 22,2% · чек 9 291 ₽", "data_warn": "*Своих заказов (25) больше, чем подборов (21) — конверсия завышена. Смотрим на средний чек (просел до 9 291 ₽) и отметки ВТЛ в iTigris.", "problem_short": "Разговор крутится вокруг акции, а не проблемы клиента — чек падает", "problem": "Любовь активно приглашает клиентов (39 звонков на 04.12), и в декабре доля ВТЛ выросла до 22,2%. Но в Зелёном Логе проседает средний чек (9 291 ₽): беседа строится вокруг скидки, а не вокруг зрительной боли и рисков.", "phrase": "«Когда мы договаривались о проверке, какой дискомфорт со зрением хотелось решить в первую очередь?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: переводим разговор с акции на глаза и средний чек", "steps": ["Похвалить рост ВТЛ в декабре (22,2%), но показать просадку среднего чека до 9 291 ₽.", "Договориться о правиле: вопрос об условиях акции закрываем за 15 секунд и сразу переводим беседу на зрение.", "Потренировать стартовый вопрос о дискомфорте для клиента после звонка.", "Закрепить ежедневную отметку рекомендаций ВТЛ в iTigris."], "hw": "Принести 2 примера приёма после звонка/акции и 1 сложный вопрос.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и учимся начинать приём без опоры на скидку", "steps": ["Сопоставить 2 приглашения (на акцию и на проверку) — убрать обещания обязательной покупки.", "Проиграть начало приёма после акции и после обычной записи: сначала реальная проблема, не название скидки.", "Зачесть 2 сцены, где цель визита названа словами самого клиента о зрении.", "Проверить отметки в iTigris за неделю."], "hw": "Взять 3 примера из журнала: источник, ожидание клиента, выявленная проблема и исход.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 2 удачных заказа ВТЛ и 1 визит без покупки: роль рисков", "steps": ["Сравнить 2 прошлых заказа ВТЛ и 1 уход: звучали ли в них риски прежнего решения и реальная боль.", "Воссоздать обе беседы вообще без упоминания акции — только проблема, риски и польза ВТЛ в обычном дне.", "Попросить Ольгу пересказать связь «боль → риск → рекомендация».", "Повторить слабый эпизод без скидки."], "hw": "Собрать 5 консультаций (приглашённые и обычные) с проблемой, рисками и отметкой в iTigris.", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 приёмов и динамику чека", "steps": ["Принять 5 записей (разделяя приглашённых и самостоятельных) и сверить средний чек и ВТЛ.", "Оценить 5 случаев: цель названа словами клиента → озвучены риски → рекомендация без скидки. Рубеж — 3 из 5.", "Найти момент, где акция снова перетянула разговор в цену, и переиграть его.", "Сверить заполнение комментариев ВТЛ в iTigris."], "hw": "Отобрать 2 случая после акции для отработки передачи консультанту на Этапе 2.", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем 5-пунктовую передачу без фразы «клиент по акции»", "steps": ["Найти случай, когда консультанту передали только название акции, и разобрать, как это сбило чек.", "Закрепить 5 пунктов передачи при клиенте: проблема, проверка, риски, рекомендация, вопрос по условиям.", "Любовь передаёт клиента после акции Ольге (консультанту); расчёт строится от проблемы, а не от скидки.", "Зачесть 2 передачи подряд."], "hw": "Записать 3 реальные связки: «ожидание от звонка — передача 5 пунктов — первые слова консультанта».", "is_check": false}, {"num": 6, "stage": 2, "title": "Тренируем передачу приглашённых и самостоятельных клиентов", "steps": ["Проверить 3 связки с недели 5: не потерялись ли риски на этапе расчёта в зале.", "Проиграть 2 передачи: клиент после акции готов сравнить варианты и клиент пришёл «только на проверку».", "Зачесть обе сцены: в первой сохранена ценность ВТЛ, во второй уважена свобода выбора.", "Повторить сложную передачу без подсказок."], "hw": "Провести 3 реальные передачи в смене и посмотреть, что произошло после расчёта.", "is_check": false}, {"num": 7, "stage": 2, "title": "Сравниваем живые передачи с заказом и без заказа", "steps": ["Разобрать 2 пары схожих визитов (с заказом и без): где разошлись объяснение рисков и передача.", "Повторить сложный диалог с вопросом «Как это будет выглядеть в вашем обычном дне?» перед выходом в зал.", "Проверить, не вернулся ли разговор в зале обратно к акции.", "Сверить средний чек в Зелёном Логе."], "hw": "Собрать 5 новых визитов с источником, полной передачей и исходом к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач и средний чек", "steps": ["Принять 5 реальных передач со смены.", "Оценить цепочку: боль → риски → рекомендация без скидки → 5 пунктов передачи. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 22%), средний чек и конверсию со стартом.", "Переиграть самую слабую передачу без подсказок."], "hw": "К Этапу 3 принести 2 отказа и 3 частых возражения клиентов после акций.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем возражения «пришла по акции» и «дорого»", "steps": ["В 3 отказах отделить фокус на скидке от непонятого риска и реального бюджета.", "Разобрать шаг: подтвердить условия акции → вернуть к зрительной проблеме → сравнить риски 2 вариантов.", "Проиграть сцену: клиент видит, что акция не отменяет его задачу, и спокойно сравнивает варианты.", "Повторить без подсказок."], "hw": "Выписать 3 реальных возражения со смены с дословным ответом Любови.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «возьму акционный вариант», «дорого» и «подумаю»", "steps": ["В 3 кейсах найти, где беседа снова скатилась в скидку вместо пользы.", "Проиграть «возьму по акции» и «подумаю / посоветуюсь» через возврат к проблеме и рискам.", "Повторить обе сцены без подсказок: клиент чётко видит, что получает и чем рискует.", "Зачесть оба диалога."], "hw": "Собрать 5 свежих консультаций по всей цепочке (приглашённые и обычные раздельно).", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 визитов из двух каналов", "steps": ["Оценить 5 визитов целиком: проблема → риски → рекомендация → передача → возражение.", "Взять случай, где акция перетянула разговор, и провести его целиком от входа до ответа на сомнение.", "Сравнить качество всех шагов у приглашённых и самостоятельных (и динамику чека).", "Разобрать оставшиеся пробуксовки."], "hw": "Подготовить раздельно цифры звонков, явок, передач и заказов + 2 сильных кейса.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (ВТЛ, средний чек, конверсия, iTigris).", "Проиграть без подготовки: «Я пришла только по вашей акции, а не за дорогими линзами».", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату контрольной проверки через 2–4 недели по 3 новым визитам."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "shirozanova", "emp_id": "1000000068", "route": "A", "role": "Оптометрист", "name": "Широзанова Екатерина Викторовна", "short": "Широзанова Е. В.", "place": "Советская · чужие рецепты и семейные заказы · 1 раз в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "43", "own_for": "0 свои / 43 чужие*", "vtl_now": "16,3%", "vtl_goal": "18%", "rec_goal": "75%", "avg_check": "11 678 ₽", "dec_stats": "9 заказов · ВТЛ 11,1% · чек 10 874 ₽", "data_warn": "*Сбой учёта (чинит Эмиль): все 43 заказа упали в «чужие», конверсия 0%. Сверить фамилию («Шаразанова» в протоколе 07.12).", "problem_short": "Берёт дешёвые чужие заказы по 5–6 тыс. ₽ ради плана", "problem": "На Советской просел чек (с ~15 тыс. до заказов по 5–6 тыс. ₽ с дешёвыми линзами по чужим рецептам): Екатерина берёт любые заказы ради плана. В семейных заказах (учёба) проблема пользователя не переводится в понятные риски для родителя.", "phrase": "«Давайте за 10 минут смоделируем рецепт под реальную нагрузку: что мешает в течение дня и что важнее всего защитить?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: запускаем «моделирование рецепта» и работу с семьёй", "steps": ["Объяснить новое правило с 14.12: вместо «перепроверки» используем «моделирование рецепта» — спокойно, без спора с чужим врачом.", "Разобрать 3 вопроса моделирования (10 минут): истинная проблема → риски простых линз → лучшее решение.", "Потренировать заход на моделирование чужого рецепта и закрепить отметки ВТЛ в iTigris.", "Пояснить, что сбой «0 своих» чинит Эмиль, а наша цель — остановить падение чека на Советской."], "hw": "Принести 2 реальных обращения (чужой рецепт и семейный заказ) и 1 сложный вопрос.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и разделяем вопросы пользователя и покупателя", "steps": ["Восстановить 2 декабрьских случая (учёба и ремонт): где проблема подтверждена, а где догадки.", "Разделить границы: ремонт не превращаем в обязательный подбор; при чужом рецепте не меняем назначение без моделирования.", "Проиграть семейный визит: сначала выслушать того, кто носит очки, потом того, кто платит, и резюмировать оба запроса.", "Зачесть 2 диалога без давления на семью."], "hw": "Принести 3 реальных диалога: кто носит очки, какая у него проблема и что важно тому, кто платит.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 случая: спокойно объясняем риски стандартной линзы", "steps": ["Вернуться к случаю с учёбой: какие риски и свойства реально относятся к задаче (без лишних обещаний).", "С наставником собрать понятное сравнение стандартной и рекомендованной линзы через комфорт и усталость.", "Убрать формальное «всё понятно?» — спрашивать: «что для вас важнее сравнить при выборе?».", "Повторить 2 сцены без подсказок."], "hw": "Собрать 5 обращений (чужие рецепты и семьи) с моделированием, рисками и отметкой в iTigris.", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 обращений и чек на Советской", "steps": ["Принять 5 обращений со смены и сверить средний чек, ВТЛ, число моделирований и iTigris.", "Оценить 5 случаев: вскрыта проблема пользователя → спокойно показаны риски → оба собеседника поняли разницу. Рубеж — 3 из 5.", "Переиграть 1–2 заказа по 5–6 тыс. ₽, где клиент молча взял дешёвые линзы.", "Сверить статус исправления учёта у Эмиля."], "hw": "Отобрать 1 одиночный и 1 семейный случай к старту Этапа 2 (передача).", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем 5-пунктовую передачу с учётом двух позиций", "steps": ["На 2 случаях проверить, где терялся смысл между кабинетом и залом.", "Закрепить 5 пунктов передачи при обоих собеседниках: проблема пользователя, проверка/моделирование, риски, рекомендация, критерий покупателя.", "Ольга играет консультанта: Екатерина передаёт оба контура так, чтобы в зале не ушли в минимальную цену.", "Зачесть 2 передачи подряд."], "hw": "Записать 3 реальные передачи: как консультант продолжил разговор с семьёй/клиентом.", "is_check": false}, {"num": 6, "stage": 2, "title": "Тренируем передачу после подбора и после моделирования", "steps": ["Проверить 3 передачи с недели 5: услышал ли консультант риски, важные для покупателя.", "Проиграть 2 сценария: передача после подбора и передача после моделирования чужого рецепта.", "Зачесть обе сцены, если у покупателя звучит собственный критерий выбора, а не молчаливое «ладно».", "Повторить сложную передачу без подсказок."], "hw": "Провести 3 реальные передачи в смене и записать, почему клиент выбрал свой вариант.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живые связки и молчаливый выбор стандарта", "steps": ["В 3 случаях отделить осознанный выбор базовой линзы от ситуации, где семья просто не поняла рисков.", "Найти момент, после которого покупатель замолчал или сразу спросил цену, и восстановить пропущенный вопрос.", "Переиграть слабый переход: заново связать проблему пользователя с рисками и передать в зал.", "Сверить средний чек на Советской."], "hw": "Собрать 5 новых консультаций с моделированием, передачей и источником рецепта к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 передач (одиночные и семейные)", "steps": ["Принять 5 реальных передач со смены.", "Оценить цепочку: проблема → риски → рекомендация → передача с учётом обоих собеседников. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 18%), чек на Советской и статус учёта в системе.", "Переиграть самый сложный семейный случай без подсказок."], "hw": "К Этапу 3 принести 2 отказа и 3 частых возражения родителей/клиентов.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем возражение «возьмём обычные для учёбы»", "steps": ["В 3 отказах разобрать причину: бюджет семьи, неверие в разницу или страх переплаты «на 1 год».", "Разобрать шаг: принять разумный вопрос родителя → вернуть к ежедневной нагрузке пользователя → сравнить риски 2 линз.", "Потренировать честный ответ без давления и уважение к окончательному отказу семьи.", "Повторить без подсказок."], "hw": "Выписать 3 реальных возражения со смены с дословным ответом Екатерины.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «чем хуже обычные?», «дорого» и «подумаем»", "steps": ["В 3 кейсах найти, где разговор скатился в технические термины вместо понятной пользы.", "Проиграть «обычные не хуже» и «дорого для учебных очков» со сменой ролей.", "Повторить обе сцены без подсказок: соблюдены границы чужого рецепта и понятно отличие вариантов.", "Зачесть оба диалога."], "hw": "Собрать 5 свежих консультаций от выявления проблемы до ответа на возражение и передачи.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 сложных случаев (1 клиент и семья)", "steps": ["Оценить 5 случаев целиком: проблема → риски → рекомендация → передача → возражение.", "Переиграть самый сложный семейный эпизод, где просят только дешёвый вариант при высокой нагрузке.", "Сравнить чек на Советской, ВТЛ и зачёты с 4-й и 8-й неделями; разнести заказы по источникам.", "Разобрать оставшиеся мелкие ошибки."], "hw": "Подготовить 1 пример осознанного выбора, 1 сложный кейс и сводку по источникам.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (чек Советской, ВТЛ, моделирования, iTigris).", "Проиграть без подготовки: «Для учёбы возьмём обычные стандартные линзы — чем они вообще хуже?»", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату контрольной проверки через 2–4 недели по 3 новым случаям."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}, {"id": "dubkova", "emp_id": "1000000072", "route": "A", "role": "Оптометрист", "name": "Дубкова Елена Владимировна", "short": "Дубкова Е. В.", "place": "Карла Маркса, 130 · 1 встреча в неделю", "pace_badge": "1 раз в неделю", "orders_3m": "24", "own_for": "14 свои / 10 чужие", "vtl_now": "16,7%", "vtl_goal": "25%", "rec_goal": "80%", "avg_check": "13 003 ₽", "dec_stats": "4 заказа · ВТЛ 25,0% · чек 7 450 ₽", "data_warn": "Мало заказов в ноябре (3) и декабре (4), чек в декабре временно упал до 7 450 ₽. Оцениваем качество каждого сложного подбора.", "problem_short": "Сложные клиенты уходят «подумать» из-за страха адаптации", "problem": "У Елены сильная база и самый высокий чек за 3 месяца (13 003 ₽, линзы в ноябре 14 995 ₽). Но в сложных случаях (прогрессивы и офис) клиенты ждут «чудо-очки на всё сразу», пугаются привыкания и уходят «подумать».", "phrase": "«На каких расстояниях проходит основная часть вашего дня и в какой момент глаза устают или теряют фокус?»", "weeks": [{"num": 1, "stage": 1, "title": "Старт: раскладываем рабочий день и честные ограничения ВТЛ", "steps": ["Похвалить сильную базу за 3 месяца (13 003 ₽) и разобрать, как вернуть чек на Карла Маркса, 130.", "Показать на схеме дня разницу офисных и прогрессивных линз строго по задачам (а не по акции).", "Потренировать стартовый вопрос о дистанциях и утомляемости в течение дня.", "Закрепить ежедневную отметку рекомендаций ВТЛ в iTigris."], "hw": "Принести 2 описания рабочего дня клиентов и 1 сложный случай.", "is_check": false}, {"num": 2, "stage": 1, "title": "Принимаем отчёт и подбираем решение строго по дню клиента", "steps": ["По материалам наставника сверить различия офисного и прогрессивного решения без брендов.", "Разобрать 2 распорядка дня и 1 случай, где данных не хватает — назвать недостающий вопрос.", "Отдельно разобрать 1 пример, где сложное решение действительно не нужно, и как это честно сказать.", "Зачесть все 3 сцены."], "hw": "Подготовить 3 реальных описания дня клиента: дистанции, смена фокуса, главная боль.", "is_check": false}, {"num": 3, "stage": 1, "title": "Разбираем 3 подбора: показываем риски И честные ограничения", "steps": ["В 3 описаниях выделить риски обычных линз и пределы каждого сложного решения (где работает офис, где прогрессив).", "На схеме дня показать: какую боль снимает решение, какой риск остаётся в базовых и где его граница.", "Проверить: собеседник без подсказок называет 1 пользу, 1 риск бездействия и 1 ограничение.", "Повторить 2 сцены без завышенных обещаний."], "hw": "Собрать 5 сложных подборов (задача дня, риски, ограничения, отметка в iTigris).", "is_check": false}, {"num": 4, "stage": 1, "title": "Зачёт Этапа 1: проверяем 5 сложных подборов и снятие ожиданий", "steps": ["Принять 5 сложных подборов со смены и сверить средний чек, ВТЛ и отметки в iTigris.", "Оценить 5 случаев: разобрана нагрузка дня → озвучены риски и честные ограничения → точная рекомендация. Рубеж — 3 из 5.", "Переиграть 1–2 случая, где клиент ждал «очки на всё сразу» или ушёл в паузу.", "Зафиксировать 1 поправку."], "hw": "Отобрать 2 сложных подбора для отработки передачи консультанту на Этапе 2.", "is_check": true}, {"num": 5, "stage": 2, "title": "Внедряем 5-пунктовую передачу сложных рекомендаций без «переобещаний»", "steps": ["На 2 прошлых уходах проверить, не пообещал ли консультант лишнего из-за неполной передачи.", "Закрепить 5 пунктов передачи при клиенте: задачи дня, проверка, риски и ограничения, рекомендация, главное сомнение.", "Елена передаёт сложного клиента Ольге (консультанту), сохраняя честные границы решения.", "Зачесть 2 передачи подряд."], "hw": "Записать 3 реальные передачи сложных рекомендаций и реакцию консультанта.", "is_check": false}, {"num": 6, "stage": 2, "title": "Тренируем передачу при завышенных ожиданиях и страхе цены", "steps": ["Проверить 3 передачи с недели 5: совпали ли ожидания клиента после кабинета и после зала.", "Проиграть 2 передачи: клиент ждёт «идеальные очки на всё» и клиент пугается цены прогрессивов.", "Зачесть обе сцены: консультант сохраняет ограничения и возвращает к задачам рабочего дня.", "Повторить сложную передачу без подсказок."], "hw": "Провести 3 реальные передачи в смене с фиксацией 5 пунктов и итога расчёта/паузы.", "is_check": false}, {"num": 7, "stage": 2, "title": "Разбираем 3 живые передачи и причины уходов в паузу", "steps": ["Сопоставить 3 передачи с ноябрьским разбором (16.11) о потере связи после паузы.", "Найти, где клиент потерял уверенность: на рисках в кабинете, при передаче или на сумме в зале.", "Переиграть слабый момент: проверить понимание клиента перед выходом в зал и оставить вопрос для консультанта.", "Сверить чек на Карла Маркса, 130."], "hw": "Собрать 5 новых сложных подборов с передачей по 5 пунктам к зачёту Этапа 2.", "is_check": false}, {"num": 8, "stage": 2, "title": "Зачёт Этапа 2: проверяем 5 сложных передач", "steps": ["Принять 5 реальных передач со смены.", "Оценить цепочку: день клиента → риски и ограничения → рекомендация → передача по 5 пунктам. Рубеж — 4 из 5.", "Сверить ВТЛ (цель 25%), средний чек и конверсию со стартом.", "Переиграть самую сложную передачу без подсказок."], "hw": "К Этапу 3 принести 2 паузы/отказа и 3 частых возражения по адаптации и цене.", "is_check": true}, {"num": 9, "stage": 3, "title": "Разбираем страх адаптации, негативный опыт и паузу", "steps": ["В 3 отказах разделить 3 причины: страх непривыкания, прежняя неудача, сомнение в цене.", "Разобрать шаг на «не привыкну»: принять опыт → уточнить, что пошло не так → вернуть к боли/рискам → объяснить поддержку (без ложных гарантий сроков).", "С наставником проиграть диалог после прежней неудачи: клиент знает, к кому и как обратиться при трудностях.", "Повторить без подсказок."], "hw": "Выписать 3 реальных возражения (адаптация, цена, пауза) с ответом Елены и решением клиента.", "is_check": false}, {"num": 10, "stage": 3, "title": "Тренируем «не привыкну», «дорого» и «уйду подумать»", "steps": ["В 3 кейсах отделить вежливую паузу от нерешённого страха адаптации или цены.", "Проиграть «уйду подумать» (выдать понятный расчёт и согласовать контакт только по согласию) и «дорого».", "Повторить обе сцены без подсказок: при паузе понятен следующий шаг, при отказе — уважительный финал.", "Зачесть оба диалога."], "hw": "Собрать 5 свежих сложных случаев по всей цепочке с фактическим следующим шагом.", "is_check": false}, {"num": 11, "stage": 3, "title": "Сквозной разбор 5 сложных случаев в роли наставника", "steps": ["Елена сама оценивает 5 случаев по всей цепочке (боль → риски/ограничения → рекомендация → передача → возражение) и объясняет Ольге.", "Ольга меняет 1 условие рабочего дня и добавляет возражение по адаптации — Елена перестраивает аргументацию без подсказок.", "Сверить оценки с 4-й и 8-й неделями и чек на Карла Маркса, 130.", "Отобрать 2 истории для обмена опытом в команде."], "hw": "Подготовить 2 обезличенные истории для команды, сводку заказов и вопросы к финалу.", "is_check": false}, {"num": 12, "stage": 3, "title": "Финальный зачёт квартала и контрольная проверка", "steps": ["Сравнить цифры «старт → факт» (ВТЛ, чек, выход из пауз, iTigris).", "Проиграть без подготовки: «В прошлый раз я так и не привыкла к таким очкам — боюсь снова выбросить деньги».", "Зафиксировать закрепление (2 последние пятёрки не ниже 4 из 5).", "Назначить дату контрольной проверки через 2–4 недели по 3 новым подборам."], "hw": "Поддерживающий контроль через 2–4 недели.", "is_check": true}]}];
+const STORAGE_KEY = 'mv_rop_ipr_checks_v1';
+
+let state = {
+  view: 'overview',
+  empId: EMPLOYEES[0].id,
+  stageFilter: 'all', // 'all' | '1' | '2' | '3'
+  checks: {}
+};
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state.checks = JSON.parse(saved);
+} catch (e) {}
+
+function saveChecks() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checks)); } catch (e) {}
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getEmpProgress(emp) {
+  let done = 0, total = 0;
+  emp.weeks.forEach(wk => {
+    wk.steps.forEach((_, idx) => {
+      total++;
+      if (state.checks[`${emp.id}_w${wk.num}_s${idx}`]) done++;
+    });
+  });
+  return { done, total };
+}
+
+function switchView(viewName) {
+  state.view = viewName;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
+  if (viewName === 'plans') renderPlans();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openEmployee(empId) {
+  state.empId = empId;
+  switchView('plans');
+}
+
+function renderPointATable() {
+  const tbody = document.getElementById('pointa-tbody');
+  let html = '';
+  const groups = [
+    { label: 'Маршрут Б · Консультанты (работа в зале)', route: 'B', cls: 'grp-b' },
+    { label: 'Маршрут А · Оптометристы (работа в кабинете)', route: 'A', cls: 'grp-a' },
+  ];
+  groups.forEach(g => {
+    html += `<tr class="${g.cls}"><td colspan="6">${g.label}</td></tr>`;
+    EMPLOYEES.filter(e => e.route === g.route).forEach(e => {
+      const rCls = e.route === 'B' ? 'b' : 'a';
+      html += `
+        <tr class="clickable" onclick="openEmployee('${e.id}')">
+          <td>
+            <strong>${esc(e.short)}</strong>
+            <div style="font-size:12px; color:var(--muted);">${esc(e.place)}</div>
+          </td>
+          <td class="num">${esc(e.orders_3m)}<div style="font-size:11px; color:var(--muted);">${esc(e.own_for)}</div></td>
+          <td class="num"><strong>${esc(e.vtl_now)}</strong> → ${esc(e.vtl_goal)}</td>
+          <td class="num">${esc(e.avg_check)}</td>
+          <td>${esc(e.problem_short)}</td>
+          <td class="num"><span class="open-link ${rCls}">12 недель →</span></td>
+        </tr>`;
+    });
+  });
+  tbody.innerHTML = html;
+}
+
+function renderEmpPicker() {
+  const wrap = document.getElementById('emp-picker');
+  wrap.innerHTML = EMPLOYEES.map(e => {
+    const rCls = e.route === 'B' ? 'b' : 'a';
+    const act = e.id === state.empId ? 'active' : '';
+    const prog = getEmpProgress(e);
+    return `
+      <button class="emp-tab ${rCls} ${act}" onclick="selectEmp('${e.id}')">
+        <div class="et-role">${e.route === 'B' ? 'Консультант' : 'Оптометрист'}</div>
+        <div class="et-name">${esc(e.short)}</div>
+        <div class="et-prog">${prog.done}/${prog.total} шагов · ${esc(e.pace_badge)}</div>
+      </button>`;
+  }).join('');
+}
+
+function selectEmp(id) {
+  state.empId = id;
+  renderPlans();
+}
+
+function setStageFilter(val) {
+  state.stageFilter = val;
+  renderPlans();
+}
+
+function toggleStep(key) {
+  state.checks[key] = !state.checks[key];
+  saveChecks();
+  renderPlans();
+}
+
+function copyWeekTask(empId, weekNum, btn) {
+  const emp = EMPLOYEES.find(e => e.id === empId);
+  const wk = emp.weeks.find(x => x.num === weekNum);
+  const text = [
+    `${emp.short} — Неделя ${wk.num} (Этап ${wk.stage}): ${wk.title}`,
+    '',
+    'План встречи:',
+    ...wk.steps.map((s, i) => `${i + 1}. ${s}`),
+    '',
+    (wk.is_check ? 'Итог зачёта: ' : 'Задание на следующую неделю: ') + wk.hw
+  ].join('\n');
+
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Скопировано ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    prompt('Скопируйте текст задачи:', text);
+  });
+}
+
+function renderPlans() {
+  renderEmpPicker();
+  const emp = EMPLOYEES.find(e => e.id === state.empId);
+  const isB = emp.route === 'B';
+  const rCls = isB ? 'b' : 'a';
+  const prog = getEmpProgress(emp);
+
+  const stageMeta = isB ? {
+    1: { cls: 's1-b', title: 'Этап 1 (Недели 1–4) · Вход в контакт, потребность и перевод в кабинет', note: 'Запускаем сейчас (декабрь–январь)' },
+    2: { cls: 's2',   title: 'Этап 2 (Недели 5–8) · Приём передачи + польза линз и покрытий до цены', note: 'Синхронно с оптометристами' },
+    3: { cls: 's3',   title: 'Этап 3 (Недели 9–12) · Возражения в зале («дорого», «подумаю») и итог', note: 'Закрепление всей цепочки' },
+  } : {
+    1: { cls: 's1-a', title: 'Этап 1 (Недели 1–4) · Истинная проблема, риски и понятная рекомендация ВТЛ', note: 'Запускаем сейчас (декабрь–январь)' },
+    2: { cls: 's2',   title: 'Этап 2 (Недели 5–8) · Передача клиента консультанту по 5 пунктам', note: 'Синхронно с консультантами' },
+    3: { cls: 's3',   title: 'Этап 3 (Недели 9–12) · Возражения в кабинете и итог квартала', note: 'Закрепление всей цепочки' },
+  };
+
+  let stagesHtml = '';
+  [1, 2, 3].forEach(stNum => {
+    if (state.stageFilter !== 'all' && String(stNum) !== state.stageFilter) return;
+    const sm = stageMeta[stNum];
+    const wks = emp.weeks.filter(x => x.stage === stNum);
+    stagesHtml += `
+      <div class="stage-group">
+        <div class="stage-banner ${sm.cls}">
+          <span>${sm.title}</span>
+          <small>${sm.note}</small>
+        </div>
+        <div class="weeks-grid">
+          ${wks.map(wk => `
+            <article class="week-card ${wk.is_check ? 'is-check' : ''}">
+              <div class="week-head">
+                <div>
+                  <span class="w-badge">${wk.is_check ? `Неделя ${wk.num} · Зачёт` : `Неделя ${wk.num}`}</span>
+                  <div class="w-title">${esc(wk.title)}</div>
+                </div>
+                <button class="copy-btn" onclick="copyWeekTask('${emp.id}', ${wk.num}, this)" title="Скопировать текст задачи для Оптимайзера">Копировать</button>
+              </div>
+              <ul class="chk-list">
+                ${wk.steps.map((s, idx) => {
+                  const key = `${emp.id}_w${wk.num}_s${idx}`;
+                  const checked = !!state.checks[key];
+                  return `
+                    <li class="chk-item ${checked ? 'done' : ''}" onclick="toggleStep('${key}')">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleStep('${key}')" />
+                      <span>${esc(s)}</span>
+                    </li>`;
+                }).join('')}
+              </ul>
+              <div class="week-hw">
+                <strong>${wk.is_check ? 'Итог и переход:' : 'Задание к следующей неделе:'}</strong> ${esc(wk.hw)}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('emp-detail').innerHTML = `
+    <div class="route-${rCls}">
+      <div class="emp-hero ${rCls}">
+        <div class="emp-hero-top">
+          <div>
+            <span class="pill ${isB ? 'pill-amber' : 'pill-teal'}" style="margin-bottom:6px;">
+              ${isB ? 'Маршрут Б · Консультант (зал)' : 'Маршрут А · Оптометрист (кабинет)'}
+            </span>
+            <h2>${esc(emp.name)}</h2>
+            <div class="emp-place">${esc(emp.place)} · ID в Оптимайзере: ${esc(emp.emp_id)}</div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-lbl">Заказы (3 мес.)</div>
+              <div class="kpi-val">${esc(emp.orders_3m)}</div>
+            </div>
+            <div class="kpi acc-${rCls}">
+              <div class="kpi-lbl">ВТЛ сейчас → цель</div>
+              <div class="kpi-val">${esc(emp.vtl_now)} → ${esc(emp.vtl_goal)}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Ср. чек (3 мес.)</div>
+              <div class="kpi-val">${esc(emp.avg_check)}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">1–14 декабря</div>
+              <div class="kpi-val" style="font-size:12.5px;">${esc(emp.dec_stats)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="emp-warn"><strong>Важно по цифрам:</strong> ${esc(emp.data_warn)}</div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">В чём сейчас главная проблема</div>
+          <p style="font-size:14px; margin-top:6px;">${esc(emp.problem)}</p>
+        </div>
+        <div class="quote-box ${rCls}">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;">С какого вопроса начинать разговор с клиентом</div>
+          <div class="quote-txt">${esc(emp.phrase)}</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="stage-pills">
+          <button class="stage-filter-btn ${state.stageFilter === 'all' ? 'active' : ''}" onclick="setStageFilter('all')">Все 12 недель</button>
+          <button class="stage-filter-btn ${state.stageFilter === '1' ? 'active' : ''}" onclick="setStageFilter('1')">Этап 1 (Нед. 1–4)</button>
+          <button class="stage-filter-btn ${state.stageFilter === '2' ? 'active' : ''}" onclick="setStageFilter('2')">Этап 2 (Нед. 5–8)</button>
+          <button class="stage-filter-btn ${state.stageFilter === '3' ? 'active' : ''}" onclick="setStageFilter('3')">Этап 3 (Нед. 9–12)</button>
+        </div>
+        <div class="progress-summary">Отмечено шагов: ${prog.done} из ${prog.total}</div>
+      </div>
+
+      ${stagesHtml}
+    </div>
+  `;
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+renderPointATable();
+renderPlans();
+</script>
+</body>
+</html>
