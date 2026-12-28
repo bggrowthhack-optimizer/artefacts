@@ -496,7 +496,11 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 .sliders-4{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
 .sliders-4 .control{padding:10px 12px}
 .sliders-4 .control label{font-size:13.5px}
-.result-spektr{padding:18px 20px;justify-content:space-between;background:linear-gradient(180deg,rgba(240,246,255,0.94),rgba(255,255,255,0.92));border-color:rgba(24,73,198,0.18)}
+.result-spektr{padding:16px 20px;justify-content:space-between;background:linear-gradient(180deg,rgba(240,246,255,0.94),rgba(255,255,255,0.92));border-color:rgba(24,73,198,0.18)}
+.model-totals{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--border);padding-top:8px}
+.model-totals .label{font-size:12.5px;line-height:1.25;display:block}
+.model-totals strong{display:block;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.model-totals small{font-size:12px;color:var(--muted);display:block}
 .revision-table table{font-size:16px;line-height:1.22}
 .revision-table thead th{padding:10px 12px;font-size:14px}
 .revision-table tbody th{color:var(--fg);border-bottom:1px solid var(--border)}
@@ -1406,20 +1410,22 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <span class="label" style="margin:0">Доход на целевого клиента</span>
             <span class="pill green-bg" id="activeRateBadge">Старт · 15 000 ₽/сал</span>
           </div>
-          <div style="display:flex;align-items:baseline;gap:12px;margin:4px 0 8px">
-            <strong class="metric" id="avgPerClient" style="margin:0;font-size:38px">11 301 ₽</strong>
-            <span class="green" id="avgDelta" style="font-size:16px;font-weight:700">+0 ₽</span>
+          <div style="display:flex;align-items:baseline;gap:10px;margin:2px 0 4px">
+            <strong class="metric" id="avgPerClient" style="margin:0;font-size:24px">11 301 ₽</strong>
+            <span class="green" id="avgDelta" style="font-size:13px;font-weight:700">+0 ₽</span>
           </div>
           <div class="breakdown" id="breakdown" style="margin-bottom:6px"></div>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:8px">
-          <div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:4px">
-            <span>Доп. доход (мес. / темп в год)</span>
+        <div class="model-totals">
+          <div>
+            <span class="label">Прирост выручки</span>
             <strong class="blue" id="modelMoney">0 ₽</strong>
+            <small id="modelMoneyYear">0 ₽ в год</small>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:14.5px">
-            <span>Валовая прибыль (~70%, до ФОТ/аренды)</span>
+          <div>
+            <span class="label">Валовая прибыль</span>
             <strong class="green" id="modelProfit">0 ₽</strong>
+            <small id="modelProfitYear">0 ₽ в год</small>
           </div>
         </div>
       </div>
@@ -2151,10 +2157,10 @@ function update() {
 
   const scaledRev = r.revenue * k;
   const scaledGp = r.grossProfit * k;
-  document.getElementById('modelMoney').textContent =
-    '+' + num(scaledRev / 1e6, 2) + ' млн / +' + num((scaledRev * 12) / 1e6, 1) + ' млн';
-  document.getElementById('modelProfit').textContent =
-    '+' + num(scaledGp / 1e6, 2) + ' млн / +' + num((scaledGp * 12) / 1e6, 1) + ' млн';
+  document.getElementById('modelMoney').textContent = '+' + num(scaledRev / 1e6, 2) + ' млн';
+  document.getElementById('modelMoneyYear').textContent = '+' + num((scaledRev * 12) / 1e6, 1) + ' млн в год';
+  document.getElementById('modelProfit').textContent = '+' + num(scaledGp / 1e6, 2) + ' млн';
+  document.getElementById('modelProfitYear').textContent = '+' + num((scaledGp * 12) / 1e6, 1) + ' млн в год';
 
   document.getElementById('scaleNote').textContent =
     '11 салонов · ' + num(baseFlow, 0) + ' клиентов/мес.';
@@ -2192,7 +2198,7 @@ function update() {
 }
 
 document.getElementById('assumptions').textContent =
-  'База: 11 салонов, 2 118 целевых клиентов на очки/мес. Чек: свой 16 655 ₽, мимо 10 757 ₽, готовые 953 ₽, Δ ВТЛ 17 000 ₽.';
+  'База: 11 салонов, 2 118 клиентов/мес. Чек: свой 16 655 ₽, мимо 10 757 ₽, готовые 953 ₽, Δ ВТЛ 17 000 ₽. Валовая прибыль: 70% прироста до ФОТ/аренды.';
 
 document.querySelectorAll('.slide').forEach(s => {
   const fSrc = s.dataset.source !== undefined ? s.dataset.source : config.source;
