@@ -349,26 +349,59 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 .pcode{display:inline-block;font-size:11.8px;font-weight:700;color:var(--blue);background:rgba(24,73,198,0.09);border-radius:7px;padding:3px 7px;white-space:nowrap}
 .pcode.g{color:var(--green);background:rgba(13,148,136,0.13)}
 .plan-tbl tr.hl-row td{background:rgba(13,148,136,0.055)}
-.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.sv-row{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(15,43,91,0.07);font-size:14px}
-.sv-n{font-weight:600}.sv-bars{display:flex;flex-direction:column;gap:4px}
-.sv-b{height:17px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;min-width:40px}
-.sv-b b{font-size:12px;color:#fff}.sv-b.strong{background:#0D9488}.sv-b.weak{background:#B91C1C}.sv-b.avg{background:#1849C6}
-.sv-x{font-weight:700;text-align:right;white-space:nowrap}
-.sv-legend{font-size:12.5px;color:var(--muted)}.sv-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px}.sv-legend i.strong{background:#0D9488}.sv-legend i.weak{background:#B91C1C}
-.sv-note{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
-.diag-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:20px 22px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.cyc-wrap{display:flex;flex-direction:column;gap:16px}
+.cyc-steps{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:stretch}
+.cyc-arr{display:flex;align-items:center;justify-content:center;color:var(--blue);opacity:0.45;font-size:18px;font-weight:700}
+.cyc-step{background:var(--glass-accent);border:1px solid var(--glass-accent-border);border-radius:15px;padding:13px 15px;box-shadow:0 8px 20px -14px rgba(15,43,91,0.16);display:flex;flex-direction:column;gap:5px}
+.cyc-step b{font-size:14.5px;color:var(--blue);line-height:1.22}
+.cyc-step span{font-size:13.3px;line-height:1.36;color:var(--fg)}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.diag-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:18px 22px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .diag-card.build{background:var(--glass-accent);border:1px solid var(--glass-accent-border);box-shadow:var(--glass-accent-shadow)}
-.diag-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.diag-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1px solid rgba(15,43,91,0.09)}
 .diag-head h3{font-size:16.5px;margin:0;color:var(--fg)}
-.diag-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#B91C1C}
+.diag-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
 .diag-card.build .diag-tag{color:var(--blue)}
-.diag-list{display:flex;flex-direction:column;gap:11px;flex:1;justify-content:center}
-.diag-item{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
-.diag-num{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(185,28,28,0.1);color:#B91C1C;margin-top:1px}
+.diag-list{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.diag-item{display:grid;grid-template-columns:28px 1fr;gap:11px;align-items:start}
+.diag-num{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(13,148,136,0.12);color:var(--green);margin-top:2px}
 .diag-card.build .diag-num{background:rgba(24,73,198,0.12);color:var(--blue)}
-.diag-item p{margin:0;font-size:13.6px;line-height:1.38;color:var(--muted)}
-.diag-item p strong{color:var(--fg)}
+.diag-item p{margin:0;font-size:14px;line-height:1.38;color:var(--muted)}
+.diag-item p strong{display:block;font-size:14.8px;color:var(--fg);margin-bottom:2px}
+.plan90-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan90-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:18px 20px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.plan90-card.accent{background:var(--glass-accent);border-color:var(--glass-accent-border);box-shadow:var(--glass-accent-shadow)}
+.plan90-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.plan90-head h3{margin:0;font-size:17px;color:var(--fg)}
+.plan90-wk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);background:rgba(24,73,198,0.09);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.plan90-sub{margin:0;font-size:13.8px;font-weight:700;color:var(--blue)}
+.plan90-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan90-ul li{position:relative;padding-left:14px;font-size:13.6px;line-height:1.38;color:var(--muted)}
+.plan90-ul li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.plan90-ul li strong{color:var(--fg)}
+.jump-link{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:7px 12px;border-radius:10px;border:1px solid rgba(24,73,198,0.22);background:rgba(24,73,198,0.07);color:var(--blue);font:inherit;font-size:12.8px;font-weight:700;cursor:pointer;transition:.15s}
+.jump-link:hover{background:var(--sapphire);color:#fff;border-color:transparent}
+.apx-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.jump-back{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid rgba(24,73,198,0.22);background:rgba(235,243,255,0.85);color:var(--blue);font:inherit;font-size:12.8px;font-weight:700;cursor:pointer;transition:.15s;margin-top:4px}
+.jump-back:hover{background:var(--sapphire);color:#fff;border-color:transparent}
+.kp-bar{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.kp-bar-box{background:var(--sapphire);border-radius:15px;padding:13px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--sapphire-shadow)}
+.kp-bar-box.light{background:var(--glass-accent);border:1px solid var(--glass-accent-border);color:var(--fg);box-shadow:var(--glass-accent-shadow)}
+.kp-bar-box span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:0.86;margin-bottom:2px}
+.kp-bar-box.light span{color:var(--blue);opacity:1}
+.kp-bar-box strong{display:block;font-size:26px;line-height:1.08;white-space:nowrap}
+.kp-bar-box.light strong{color:var(--green)}
+.kp-bar-box small{font-size:12.8px;line-height:1.32;opacity:0.9;max-width:290px}
+.kp-bar-box.light small{color:var(--muted);opacity:1;max-width:230px}
+.kp-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;flex:1}
+.kp-box{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:17px 21px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;gap:10px}
+.kp-box.safe{background:linear-gradient(165deg,rgba(240,253,250,0.92),rgba(255,255,255,0.92));border-color:rgba(13,148,136,0.22)}
+.kp-box h3{margin:0;font-size:16.5px;color:var(--fg);padding-bottom:8px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.kp-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.kp-box li{position:relative;padding-left:15px;font-size:14.2px;line-height:1.42;color:var(--muted)}
+.kp-box li::before{content:"";position:absolute;left:0;top:6px;width:6.5px;height:6.5px;border-radius:50%;background:var(--blue)}
+.kp-box.safe li::before{background:var(--green)}
+.kp-box li strong{color:var(--fg)}
 .tag-est{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(194,109,31,0.12);color:var(--amber);white-space:nowrap}
 .tag-fact{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(13,148,136,0.12);color:var(--green);white-space:nowrap}
 .note-box{background:rgba(235,243,254,0.62);border:1px solid rgba(15,43,91,0.08);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.4;color:var(--muted)}
@@ -499,7 +532,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 .result-spektr{padding:16px 20px;justify-content:space-between;background:linear-gradient(180deg,rgba(240,246,255,0.94),rgba(255,255,255,0.92));border-color:rgba(24,73,198,0.18)}
 .model-totals{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--border);padding-top:8px}
 .model-totals .label{font-size:12.5px;line-height:1.25;display:block}
-.model-totals strong{display:block;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.model-totals strong{display:block;font-size:21.5px;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
 .model-totals small{font-size:12px;color:var(--muted);display:block}
 .revision-table table{font-size:16px;line-height:1.22}
 .revision-table thead th{padding:10px 12px;font-size:14px}
@@ -529,15 +562,43 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 .monthly-table tbody th.plan-group{padding:7px 9px;background:rgba(24,73,198,.08);color:var(--blue);font-size:12.5px}
 .monthly-table tr:not(.plan-group-row)>:is(th,td):nth-child(3n+2){border-left:1px solid rgba(24,73,198,.12)}
 .monthly-table .revision-note{margin:12px 9px 0}
-.growth-proof .content{gap:16px}
-.growth-anchor{background:var(--glass-accent);border-color:var(--glass-accent-border);padding:17px 22px 18px}
-.growth-anchor h3{margin:0 0 12px;font-size:17px}
-.growth-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.growth-anchor .growth-proof-grid>div{border-left:1px solid rgba(24,73,198,.17);padding-left:20px}
-.growth-anchor .growth-proof-grid>div:first-child{border:0;padding-left:0}
-.growth-proof .compact-card p{font-size:15px}
-.growth-proof .growth-steps .compact-card{justify-content:flex-start}
-.growth-proof .growth-steps h3{margin-bottom:6px;line-height:1.25}
+.bridge-grid{display:grid;grid-template-columns:268px 26px 1fr 26px 268px;align-items:stretch;min-height:396px}
+.brg-arrow{display:flex;align-items:center;justify-content:center}
+.brg-arrow svg{width:22px;height:44px;display:block}
+.brg-col{border-radius:18px;padding:15px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;position:relative;overflow:hidden}
+.brg-a{background:var(--glass);border:1px solid rgba(15,43,91,0.1);box-shadow:var(--glass-shadow)}
+.brg-mid{background:var(--glass-accent);border:1.5px solid var(--glass-accent-border);box-shadow:var(--glass-accent-shadow);padding:15px 18px}
+.brg-b{background:var(--sapphire);border:1px solid rgba(255,255,255,0.2);box-shadow:var(--sapphire-shadow);color:#fff}
+.brg-b>*{position:relative;z-index:1}
+.brg-b::after{content:"";position:absolute;right:-26px;bottom:-26px;width:140px;height:140px;transform:rotate(-8deg);background:linear-gradient(135deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.015) 50%,rgba(255,255,255,0.06) 100%);-webkit-mask:var(--opt-mark) center/contain no-repeat;mask:var(--opt-mark) center/contain no-repeat;pointer-events:none;z-index:0}
+.brg-tag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:rgba(15,43,91,0.07);color:#475569;white-space:nowrap}
+.brg-mid .brg-tag{background:rgba(24,73,198,0.11);color:var(--blue)}
+.brg-b .brg-tag{background:rgba(255,255,255,0.16);color:rgba(255,255,255,0.95)}
+.brg-a-kpi{padding-bottom:12px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.brg-a-kpi strong{display:block;font-size:34px;line-height:1.05;color:var(--fg);letter-spacing:-.02em;white-space:nowrap}
+.brg-a-kpi span{display:block;font-size:12.6px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.brg-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.brg-ul li{position:relative;padding-left:16px;font-size:14.2px;line-height:1.42;color:var(--muted)}
+.brg-ul li::before{content:"";position:absolute;left:0;top:6.5px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.brg-ul li strong{color:var(--fg);display:block;margin-bottom:2px}
+.brg-mid-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid rgba(24,73,198,0.14)}
+.brg-mid-head h3{margin:0;font-size:16.5px;color:var(--fg);letter-spacing:-.01em}
+.brg-steps{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:space-between}
+.brg-step{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;background:rgba(255,255,255,0.88);border:1px solid rgba(24,73,198,0.11);border-radius:13px;padding:11px 14px;box-shadow:0 4px 12px -10px rgba(15,43,91,0.14)}
+.brg-num{width:28px;height:28px;border-radius:8px;background:var(--sapphire);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brg-step h4{margin:0 0 2px;font-size:14.8px;line-height:1.25;color:var(--fg)}
+.brg-step p{margin:0;font-size:13.4px;line-height:1.35;color:var(--muted)}
+.brg-b-hero{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:12px 12px;text-align:center}
+.brg-b-hero strong{display:block;font-size:44px;line-height:1.02;color:#fff;letter-spacing:-.025em;white-space:nowrap}
+.brg-b-hero .brg-b-sub{display:block;font-size:12.3px;color:rgba(226,238,255,0.92);margin-top:3px;white-space:nowrap}
+.brg-money{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.18);font-size:12.3px;font-weight:700;color:#99F6E4;white-space:nowrap}
+.brg-b-mid{background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.17);border-radius:12px;padding:9px 10px;text-align:center}
+.brg-b-mid .brg-b-lbl{display:block;font-size:10.8px;text-transform:uppercase;letter-spacing:.05em;color:rgba(219,234,254,0.88);margin-bottom:3px;white-space:nowrap}
+.brg-b-mid .brg-b-val{font-size:18px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em}
+.brg-b-list{display:flex;flex-direction:column;gap:6px;background:rgba(9,24,54,0.22);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:10px 12px}
+.brg-b-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.2px;line-height:1.28;color:rgba(226,238,255,0.9);border-bottom:1px solid rgba(255,255,255,0.09);padding-bottom:5px;white-space:nowrap}
+.brg-b-row:last-child{border-bottom:0;padding-bottom:0}
+.brg-b-row b{color:#fff;font-weight:700;white-space:nowrap}
 .muted-text{color:var(--muted)}
 .fc{position:relative;width:1184px;height:442px;margin:0 auto}
 .fc-svg{position:absolute;inset:0;width:1184px;height:442px;pointer-events:none;z-index:1}
@@ -675,7 +736,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 3: WHAT WORKS (богатый слайд: репутация + медицина + экономика + инфраструктура) -->
-<section class="slide" data-title="Что в «Спектре» уже работает на сильном уровне" data-notes="Уважительно фиксируем реальные сильные стороны сети (без связки «но сейчас будет плохое»). Источники: (1) 2ГИС и Яндекс Карты Барнаул - рейтинг филиалов 4,8-5,0, бренд на рынке более 18 лет (с 2006 г.), клиенты в отзывах хвалят врачей, подбор прогрессивов и ночных линз; (2) сайт optika-spectr.ru и ВК - кабинеты ортокератологии (ночных линз), аппаратное лечение, своя мастерская, формат Спектр PRO в ТРЦ Галактика, оптик-стилисты, партнерство с «Мисс Барнаул»; (3) 1С 2026 - маржа 71,74% (товарная 70,49%), свой чек 16 655 ₽ (78,9% дохода), Галактика 50,6% и Спектр 3 46,5% в 40+, Спектр 7 81,6% конверсии; (4) интервью с командой - ИД, замдиректора, 2 освобожденных управляющих, 1С, Битрикс24, телефония Дом.ру, программа лояльности.">
+<section class="slide" data-title="Что в «Спектре» уже работает на сильном уровне" data-notes="Уважительно фиксируем реальные сильные стороны сети (без связки «но сейчас будет плохое»). Источники: (1) 2ГИС и Яндекс Карты Барнаул - рейтинг филиалов 4,6-5,0, бренд на рынке 20 лет (с 2006 г., в 2026 г. юбилейная акция «Спектр 20 лет»), клиенты в отзывах хвалят врачей, подбор прогрессивов и ночных линз; (2) сайт optika-spectr.ru и ВК - кабинеты ортокератологии (ночных линз), аппаратное лечение, своя мастерская, формат Спектр PRO в ТРЦ Галактика, оптик-стилисты, партнерство с «Мисс Барнаул»; (3) 1С 2026 - маржа 71,74% (товарная 70,49%), свой чек 16 655 ₽ (78,9% дохода), Галактика 50,1% и Спектр 3 46,1% в 40+ (без бифокалов FT28), Спектр 7 81,6% конверсии; (4) интервью с командой - ИД, замдиректора, 2 освобожденных управляющих, 1С, Битрикс24, телефония Дом.ру, программа лояльности.">
   <header class="header">
     <h1 class="title">Что в «Спектре» уже работает на сильном уровне</h1>
     <p class="subtitle">Высокое доверие в городе, сильная медицина и здоровая маржа - фундамент для роста уже создан внутри сети.</p>
@@ -684,8 +745,8 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
     <div class="row three" style="gap:16px">
       <div class="s3-kpi g">
         <span class="s3-lbl">Репутация в Барнауле</span>
-        <strong>4,8-5,0<span class="s3-stars">★★★★★</span></strong>
-        <p>Рейтинг филиалов в 2ГИС и Яндексе, более 18 лет на рынке (с 2006 г.).</p>
+        <strong>4,6-5,0<span class="s3-stars">★★★★★</span></strong>
+        <p>Рейтинг филиалов в 2ГИС и Яндексе, 20 лет на рынке (с 2006 г.).</p>
       </div>
       <div class="s3-kpi g">
         <span class="s3-lbl">Экономика своих заказов</span>
@@ -696,7 +757,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
       <div class="s3-kpi hero">
         <span class="s3-lbl">Сила своего кабинета</span>
         <strong>16 655 ₽</strong>
-        <p>Средний чек по своему рецепту (79% дохода); лидеры в 40+ держат 47-51% ВТЛ.</p>
+        <p>Средний чек по своему рецепту (79% дохода); лидеры в 40+ держат 46-50% ВТЛ.</p>
       </div>
     </div>
     <div class="row" style="gap:16px">
@@ -711,7 +772,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
       <div class="s3-card">
         <h3>Готовая база для масштабирования</h3>
         <ul class="s3-ul">
-          <li><strong>Ориентиры уже внутри сети:</strong> Галактика (50,6% в 40+, чек 27 970 ₽), Спектр 3 (46,5% в 40+) и Спектр 7 (81,6% конверсии) доказывают реальность планки.</li>
+          <li><strong>Ориентиры уже внутри сети:</strong> Галактика (50,1% в 40+, чек 27 970 ₽), Спектр 3 (46,1% в 40+) и Спектр 7 (81,6% конверсии) доказывают реальность планки.</li>
           <li><strong>Управленческий каркас:</strong> есть исполнительный директор, замдиректора по обучению и двое освобожденных от продаж управляющих (по 3 салона).</li>
           <li><strong>Инструменты уже куплены:</strong> 1С, Битрикс24, IP-телефония Дом.ру и программа лояльности - систему продаж можно разворачивать без стройки с нуля.</li>
         </ul>
@@ -723,7 +784,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 4: BARNAUL MARKET & COMPETITION -->
-<section class="slide" data-title="Рынок Барнаула: конкуренты рядом, а доля уже высокая" data-notes="Источники: открытые данные 2ГИС Барнаул, официальные сайты сетей (optika-spectr.ru, optika-barnaul.ru, happylook.ru, stefan.su) и Росстат/Минздрав. Оценка доли Спектра в Барнауле (строго в людях/клиентах и точках, без пересчета в пары очков в год): население города ~622 тыс., коррекцией зрения пользуются ~45-50% (~280-310 тыс. чел.). Через 11 стационарных салонов Спектра проходит ~25,4 тыс. целевых клиентов в год (19 064 за 9 мес. x12/9). За стандартный горизонт визита клиента (2,5-3 года) с поправкой на повторные обращения (~15% за 2 года по данным 1С) через сеть проходит ~55-65 тыс. чел. - это ~18-23% всех жителей Барнаула с коррекцией зрения (каждый 4-5-й клиент города). По точкам у сети 11 салонов из ~85 оптик города (~13% точек, 2-е место после Взгляда) - поток на салон выше среднего по рынку. Оговорка для озвучки: часть клиентов приезжает из Алтайского края. Главный вывод для собственника: при доле ~1/5 аудитории и 4,7-5,0 ★ у 6 конкурентов отвоевывать новый трафик дорого - гораздо быстрее поднять эффективность внутри салонов.">
+<section class="slide" data-title="Рынок Барнаула: конкуренты рядом, а доля уже высокая" data-notes="Источники: открытые данные 2ГИС Барнаул, официальные сайты сетей (optika-spectr.ru, optika-barnaul.ru, happylook.ru, stefan.su) и Росстат/Минздрав. Оценка доли Спектра в Барнауле (строго в людях/клиентах и точках, без пересчета в пары очков в год): население города ~622 тыс., коррекцией зрения пользуются ~45-50% (~280-310 тыс. чел.). Через 11 стационарных салонов Спектра проходит ~25,4 тыс. целевых клиентов в год (19 064 за 9 мес. x12/9). За стандартный горизонт визита клиента (2,5-3 года) с поправкой на повторные обращения (~15% за 2 года по данным 1С) через сеть проходит ~55-65 тыс. чел. - это ~18-23% всех жителей Барнаула с коррекцией зрения (каждый 4-5-й клиент города). По точкам у сети 11 салонов из ~85 оптик города (~13% точек, 2-е место после Взгляда) - поток на салон выше среднего по рынку. Оговорка для озвучки: часть клиентов приезжает из Алтайского края. Главный вывод для собственника: при доле ~1/5 аудитории и 4,6-5,0 ★ у крупных сетей отвоевывать новый трафик дорого - гораздо быстрее поднять эффективность внутри салонов.">
   <header class="header">
     <h1 class="title">Рынок Барнаула: конкуренты рядом, а доля уже высокая</h1>
     <p class="subtitle">Население ~622 тыс., у всех крупных сетей 4,6-5,0 ★ - в «Спектр» уже ходит каждый 4-5-й клиент города.</p>
@@ -807,10 +868,10 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 5: SALES FUNNEL (ВОРОНКА ОТ ВХОДА ДО ОПТИМАЛЬНОГО РЕШЕНИЯ) -->
-<section class="slide" data-title="Воронка: до лучшего решения доходит 1 из 7" data-notes="Воронка пути клиента в 11 стационарных салонах за 01.01 - 30.09.2026: (1) Вход 19 064 целевых клиента на очки (100%); минус 4 728 без инд. заказа (3 652 ушли после проверки при конверсии кабинета 71,8%: 9 309 из 12 961; плюс 1 076 купили готовые по 953 ₽); (2) 14 336 индивидуальных заказов на 214,4 млн ₽ (75,2%); минус 4 129 заказов мимо кабинета (28,8%, чек 10 757 ₽, минус 35%); (3) 10 207 заказов по своему рецепту со средним чеком 16 655 ₽ (53,5%, 170,0 млн ₽); 7 105 заказов (72,4% из 9 819 «Наших новых» с датой рождения) остались на базовой линзе без ВТЛ; (4) 2 714 заказов со сложной линзой ВТЛ (27,6% от своих / 14,2% от входа: дети 29,7%, 18-39 25,3%, 40+ 27,7%; лидеры сети в 40+ - Галактика 50,6%, Спектр 3 46,5%). Мостик к слайду 6: средний чек не всегда отражает фактическую эффективность воронки, поэтому предлагаем оценивать ее по метрике - средний доход на одного целевого клиента.">
+<section class="slide" data-title="Воронка: до лучшего решения доходит 1 из 7" data-notes="Воронка пути клиента в 11 стационарных салонах за 01.01 - 30.09.2026: (1) Вход 19 064 целевых клиента на очки (100%); минус 4 728 без инд. заказа (3 652 ушли после проверки при конверсии кабинета 71,8%: 9 309 из 12 961; плюс 1 076 купили готовые по 953 ₽); (2) 14 336 индивидуальных заказов на 214,4 млн ₽ (75,2%); минус 4 129 заказов мимо кабинета (28,8%, чек 10 757 ₽, минус 35%); (3) 10 207 заказов по своему рецепту со средним чеком 16 655 ₽ (53,5%, 170,0 млн ₽); из них по 9 818 заказам есть полная разбивка линз и даты рождения в файле 02 (еще 389 без разбивки: 317 вне выгрузки 02, 56 призм и 16 без даты рождения); (4) 7 169 заказов (73,0% из 9 818) остались на базовой линзе и 2 649 заказов (27,0% от 9 818 / 13,9% ≈ 14% от входа) получили сложную линзу ВТЛ без обычных бифокалов FT28 (дети 29,7%, 18-39 25,3%, 40+ 26,6%; лидеры сети в 40+ - Галактика 50,1%, Спектр 3 46,1%). Мостик к слайду 6: средний чек не всегда отражает фактическую эффективность воронки, поэтому предлагаем оценивать ее по метрике - средний доход на одного целевого клиента.">
   <header class="header">
     <h1 class="title">Воронка: до лучшего решения доходит 1 из 7</h1>
-    <p class="subtitle">11 салонов за 9 мес. 2026: из 19 064 целевых клиентов сложную линзу получают только 2 714.</p>
+    <p class="subtitle">11 салонов за 9 мес. 2026: из 19 064 целевых клиентов сложную линзу получают только 2 649.</p>
   </header>
   <div class="content">
     <div class="fn-wrap">
@@ -857,7 +918,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
         </div>
         <div class="fn-card goal">
           <span class="fn-step">4 · Сложная линза</span>
-          <strong class="fn-val green">2 714</strong>
+          <strong class="fn-val green">2 649</strong>
           <p class="fn-sub">оптимальное решение</p>
         </div>
       </div>
@@ -878,10 +939,10 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
           </ul>
         </div>
         <div class="fn-drop">
-          <span class="fn-drop-hdr">72% базовая линза</span>
+          <span class="fn-drop-hdr">73% базовая линза</span>
           <ul class="fn-drop-ul">
-            <li>сложных линз лишь <strong>27,6%</strong></li>
-            <li>у лидеров - <strong>47-51%</strong> сложных</li>
+            <li>сложных лишь <strong>27,0%</strong> (из 9 818 с ДР)</li>
+            <li>389 без разбивки (вне 02, призмы, ДР)</li>
           </ul>
         </div>
       </div>
@@ -1007,7 +1068,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 7: BRANCH COMPARISON (FULL 7-METRIC VISUAL SCORECARD & BAR CHART) -->
-<section class="slide" data-title="Разброс по ключевой метрике: от 8 116 ₽ до 19 894 ₽" data-notes="Полная карта 11 стационарных салонов за январь - сентябрь 2026: индивидуальные заказы (14 336), общий средний чек заказов (14 956 ₽ = свой + мимо кабинета), конверсия рецепт->заказ (71,8%, файл 02), доля заказов мимо кабинета (28,8% от инд. заказов), доля готовых очков (7,0% от всех покупателей очков), доля ВТЛ (27,8% узкое ядро по 9 840 заказам «Наших новых») и итоговая ключевая метрика - средний доход на одного целевого клиента (11 301 ₽, вертикальная отсечка на шкале). Цветовая карта сразу показывает точку потерь каждого салона: у Спектра 2 (2 101 заказ) - 39,4% мимо кабинета и 20,9% ВТЛ; у Спектра 7 (2 202 заказа) - лучшая конверсия 81,6%, но самый низкий чек 10 774 ₽ и ВТЛ 19,9%; у Спектра 8 - низкая конверсия 65,0%; у Спектра 6 и А.Петрова - высокая доля готовых 11,5% и 13,1%. *Спектр 4 и А.Петрова: с учетом заказов вне файла 02 конверсия 75,5% и 77,0%.">
+<section class="slide" data-title="Разброс по ключевой метрике: от 8 116 ₽ до 19 894 ₽" data-notes="Полная карта 11 стационарных салонов за январь - сентябрь 2026: индивидуальные заказы (14 336), общий средний чек заказов (14 956 ₽ = свой + мимо кабинета), конверсия рецепт->заказ (71,8%, файл 02), доля заказов мимо кабинета (28,8% от инд. заказов), доля готовых очков (7,0% от всех покупателей очков), доля ВТЛ по единой пост-аудитной методике без бифокалов FT28 (27,0% = 2 649 из 9 818 заказов «Наших новых» с датой рождения) и итоговая ключевая метрика - средний доход на одного целевого клиента (11 301 ₽, вертикальная отсечка на шкале). Цветовая карта сразу показывает точку потерь каждого салона: лидер по ВТЛ - Спектр 3 (42,7%) и Галактика (42,3%); у Спектра 2 (2 101 заказ) - 39,4% мимо кабинета и 18,6% ВТЛ; у Спектра 7 (2 202 заказа) - лучшая конверсия 81,6%, но самый низкий чек 10 774 ₽ и ВТЛ 20,1%; у Спектра 8 - низкая конверсия 65,0%; у Спектра 6 и А.Петрова - высокая доля готовых 11,5% и 13,1%. *Спектр 4 и А.Петрова: с учетом заказов вне файла 02 конверсия до 75,5% и 77,0%.">
   <header class="header">
     <h1 class="title">Разброс по ключевой метрике: от 8 116 ₽ до 19 894 ₽</h1>
     <p class="subtitle">11 филиалов по ключевой метрике (доход на клиента) и 6 драйверам, которые формируют разброс в 2,5 раза.</p>
@@ -1035,7 +1096,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm n">71,0%</span></td>
             <td class="num"><span class="hm g">19,5%</span></td>
             <td class="num"><span class="hm g">3,0%</span></td>
-            <td class="num"><span class="hm g">45,8%</span></td>
+            <td class="num"><span class="hm g">42,3%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill g" style="width:100%"></div><i class="br-ref"></i></div><span class="br-val g">19 894 ₽</span></div></td>
           </tr>
           <tr>
@@ -1045,7 +1106,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm n">73,6%</span></td>
             <td class="num"><span class="hm n">28,6%</span></td>
             <td class="num"><span class="hm g">4,5%</span></td>
-            <td class="num"><span class="hm g">39,0%</span></td>
+            <td class="num"><span class="hm g">42,7%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill g" style="width:87.0%"></div><i class="br-ref"></i></div><span class="br-val g">17 316 ₽</span></div></td>
           </tr>
           <tr>
@@ -1055,7 +1116,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm n">68,9%</span></td>
             <td class="num"><span class="hm n">29,4%</span></td>
             <td class="num"><span class="hm y">8,6%</span></td>
-            <td class="num"><span class="hm g">35,2%</span></td>
+            <td class="num"><span class="hm g">34,7%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill b" style="width:59.9%"></div><i class="br-ref"></i></div><span class="br-val b">11 907 ₽</span></div></td>
           </tr>
           <tr>
@@ -1065,7 +1126,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm n">72,4%</span></td>
             <td class="num"><span class="hm n">30,6%</span></td>
             <td class="num"><span class="hm n">6,2%</span></td>
-            <td class="num"><span class="hm n">25,5%</span></td>
+            <td class="num"><span class="hm y">21,7%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill b" style="width:58.2%"></div><i class="br-ref"></i></div><span class="br-val b">11 575 ₽</span></div></td>
           </tr>
           <tr>
@@ -1075,7 +1136,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm g">74,3%</span></td>
             <td class="num"><span class="hm y">32,7%</span></td>
             <td class="num"><span class="hm n">8,3%</span></td>
-            <td class="num"><span class="hm n">29,6%</span></td>
+            <td class="num"><span class="hm n">29,1%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill b" style="width:56.2%"></div><i class="br-ref"></i></div><span class="br-val">11 177 ₽</span></div></td>
           </tr>
           <tr>
@@ -1085,7 +1146,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm n">71,4%</span></td>
             <td class="num"><span class="hm y">39,4%</span></td>
             <td class="num"><span class="hm n">5,3%</span></td>
-            <td class="num"><span class="hm y">20,9%</span></td>
+            <td class="num"><span class="hm y">18,6%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:51.3%"></div><i class="br-ref"></i></div><span class="br-val">10 211 ₽</span></div></td>
           </tr>
           <tr>
@@ -1095,7 +1156,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm y">67,4%*</span></td>
             <td class="num"><span class="hm n">27,0%</span></td>
             <td class="num"><span class="hm n">7,6%</span></td>
-            <td class="num"><span class="hm n">25,8%</span></td>
+            <td class="num"><span class="hm n">27,0%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:49.9%"></div><i class="br-ref"></i></div><span class="br-val">9 924 ₽</span></div></td>
           </tr>
           <tr>
@@ -1105,7 +1166,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm y">65,0%</span></td>
             <td class="num"><span class="hm n">28,7%</span></td>
             <td class="num"><span class="hm n">6,3%</span></td>
-            <td class="num"><span class="hm n">27,8%</span></td>
+            <td class="num"><span class="hm n">22,9%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:48.8%"></div><i class="br-ref"></i></div><span class="br-val">9 703 ₽</span></div></td>
           </tr>
           <tr>
@@ -1115,7 +1176,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm y">66,8%</span></td>
             <td class="num"><span class="hm n">29,1%</span></td>
             <td class="num"><span class="hm y">11,5%</span></td>
-            <td class="num"><span class="hm y">21,2%</span></td>
+            <td class="num"><span class="hm y">21,0%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:44.9%"></div><i class="br-ref"></i></div><span class="br-val y">8 937 ₽</span></div></td>
           </tr>
           <tr>
@@ -1125,7 +1186,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm g">81,6%</span></td>
             <td class="num"><span class="hm g">21,5%</span></td>
             <td class="num"><span class="hm n">5,4%</span></td>
-            <td class="num"><span class="hm y">19,9%</span></td>
+            <td class="num"><span class="hm y">20,1%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:44.4%"></div><i class="br-ref"></i></div><span class="br-val y">8 836 ₽</span></div></td>
           </tr>
           <tr>
@@ -1135,7 +1196,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><span class="hm y">67,3%*</span></td>
             <td class="num"><span class="hm n">26,1%</span></td>
             <td class="num"><span class="hm y">13,1%</span></td>
-            <td class="num"><span class="hm n">24,7%</span></td>
+            <td class="num"><span class="hm n">23,6%</span></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill y" style="width:40.8%"></div><i class="br-ref"></i></div><span class="br-val y">8 116 ₽</span></div></td>
           </tr>
           <tr class="br-avg-row">
@@ -1145,7 +1206,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
             <td class="num"><strong>71,8%</strong></td>
             <td class="num"><strong>28,8%</strong></td>
             <td class="num"><strong>7,0%</strong></td>
-            <td class="num"><strong>27,8%</strong></td>
+            <td class="num"><strong>27,0%</strong></td>
             <td><div class="br-cell"><div class="br-track"><div class="br-fill b" style="width:56.8%"></div><i class="br-ref"></i></div><span class="br-val b">11 301 ₽</span></div></td>
           </tr>
         </tbody>
@@ -1253,11 +1314,11 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 10: POINT 3 - CONVERSION RX -> ORDER (единый формат точки потерь) -->
-<section class="slide" data-title="Каждый четвертый после проверки не дошел до покупки очков" data-notes="Точка 3 (зал). 12 961 рецепт → 9 309 с заказом (71,82%), 3 652 без заказа, 9 624 заказа (1,0338 зак./рец.), 1 рецепт = 17 218 ₽. Сроки: день 0 - 18,9%, 1-7 дн. - 57,6%, до 30 дн. - 96,2%. Вилка: 2-е место Ленина 118 (74,28%) = 10,70 млн/год (ВП 7,68 млн); лидер Спектр 7 (81,60%) = 29,09 млн/год (ВП 20,87 млн). Шум (~15-20%): 317 своих заказов вне 02 (113 в Сп4 → 75,5%, 75 в А.Петрова → 77,0%) + ~343 недозревших рецепта сентября (модельная фора Сп7 +1,5-2 п.п., лаг ср. 6,9 дн. / мед. 3,0 дн.; 40,1% день-в-день против 29-33% еще у 3 салонов и 0,5-3,3% у 7 салонов).">
+<section class="slide" data-title="Каждый четвертый после проверки не дошел до покупки очков" data-notes="Точка 3 (зал). 12 961 рецепт -> 9 309 с заказом (71,82%), 3 652 без заказа, 9 624 заказа (1,0338 зак./рец.), 1 рецепт = 17 218 ₽. Вилка: 2-е место Ленина 118 (74,28%) = 10,70 млн/год (ВП 7,68 млн); лидер Спектр 7 (81,60%) = 29,09 млн/год (ВП 20,87 млн). По салонам: Спектр 7 - 81,6% (370 без заказа из 2 011), Ленина 118 - 74,3% (386 из 1 501), Спектр 6 - 66,8% (311 из 936), Спектр 8 - 65,0% (370 из 1 056). Шум (~15-20%): 317 своих заказов вне 02 (113 в Сп4 -> 75,5%, 75 в А.Петрова -> 77,0%) + ~343 недозревших рецепта сентября. Важная техническая оговорка для разговора: поле «Дата создания» в выгрузке 02 у многих заказов отражает дату выдачи/проведения после изготовления (например, у прогрессивов медиана 19 дней и 0% в 1-7 дней), поэтому долю покупок «в день проверки» по текущей выгрузке не заявляем - проверим это на этапе интеграции 1С.">
   <header class="header">
     <span class="lp-kicker">Потеря 3 из 4 · Конверсия в зале</span>
     <h1 class="title">Каждый четвертый после проверки не дошел до покупки очков</h1>
-    <p class="subtitle">3 652 клиента получили ваш рецепт и ушли без заказа - даже среди купивших 81% решается не сразу.</p>
+    <p class="subtitle">3 652 клиента получили ваш рецепт и ушли без заказа - разброс конверсии по салонам от 65,0% до 81,6%.</p>
   </header>
   <div class="content">
     <div class="lp-grid">
@@ -1268,13 +1329,14 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
           <div class="lp-kpi"><strong>17 218 ₽</strong><span>цена 1 рецепта</span></div>
         </div>
         <div>
-          <h3>Когда покупают те, кто в итоге оформил заказ (9 009 заказов)</h3>
-          <div class="lp-bar-row4"><span>В день проверки</span><div class="lp-bar-track"><div class="lp-bar-fill soft" style="width:49%"></div></div><span class="lp-bar-sub">1 699 зак.</span><strong class="num">18,9%</strong></div>
-          <div class="lp-bar-row4"><span>Через 1-7 дней</span><div class="lp-bar-track"><div class="lp-bar-fill dark" style="width:100%"></div></div><span class="lp-bar-sub">3 490 зак.</span><strong class="num">38,7%</strong></div>
-          <div class="lp-bar-row4"><span>Через 8-30 дней</span><div class="lp-bar-track"><div class="lp-bar-fill" style="width:99%"></div></div><span class="lp-bar-sub">3 476 зак.</span><strong class="num">38,6%</strong></div>
-          <div class="lp-bar-row4"><span>Позже 30 дней</span><div class="lp-bar-track"><div class="lp-bar-fill loss" style="width:10%"></div></div><span class="lp-bar-sub">337 зак.</span><strong class="num loss-txt">3,7%</strong></div>
+          <h3>Конверсия «рецепт → заказ» по салонам (9 мес. 2026)</h3>
+          <div class="lp-bar-row4"><span>Спектр 7 · Красногв.</span><div class="lp-bar-track"><div class="lp-bar-fill soft" style="width:100%"></div></div><span class="lp-bar-sub">370 без зак.</span><strong class="num">81,6%</strong></div>
+          <div class="lp-bar-row4"><span>Спектр · Ленина 118</span><div class="lp-bar-track"><div class="lp-bar-fill dark" style="width:91%"></div></div><span class="lp-bar-sub">386 без зак.</span><strong class="num">74,3%</strong></div>
+          <div class="lp-bar-row4"><span>Итого по 11 салонам</span><div class="lp-bar-track"><div class="lp-bar-fill" style="width:88%"></div></div><span class="lp-bar-sub">3 652 без зак.</span><strong class="num">71,8%</strong></div>
+          <div class="lp-bar-row4"><span>Спектр 6 · Георгиева</span><div class="lp-bar-track"><div class="lp-bar-fill loss" style="width:82%"></div></div><span class="lp-bar-sub">311 без зак.</span><strong class="num loss-txt">66,8%</strong></div>
+          <div class="lp-bar-row4"><span>Спектр 8 · Сиреневая</span><div class="lp-bar-track"><div class="lp-bar-fill loss" style="width:80%"></div></div><span class="lp-bar-sub">370 без зак.</span><strong class="num loss-txt">65,0%</strong></div>
         </div>
-        <p class="lp-note"><strong>Вывод по срокам:</strong> после 30 дней почти никто не возвращается (3,7%). С поправкой на шум (~15-20%) чистый резерв - ~2 900-3 000 рецептов.</p>
+        <p class="lp-note"><strong>Поправка на учет (~15-20%):</strong> 317 своих заказов вне 02 (в т.ч. Сп4 и А.Петрова) и недозревший сентябрь - чистый резерв ~2 900-3 000 рецептов.</p>
       </div>
 
       <div class="lp-money">
@@ -1291,16 +1353,16 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
           <span>Валовая прибыль / год</span>
           <strong>-7,7 … -20,9 млн</strong>
         </div>
-        <p class="lp-calc"><strong>Расчет:</strong> разрыв конверсии 71,8% против 74,3-81,6% на 12 961 рецептах × 17 218 ₽ (×12/9).</p>
+        <p class="lp-calc"><strong>Расчет:</strong> посалонно подтягиваем салоны ниже 74,3% (сеть → 75,4%, Сп7 остается 81,6%) и до 81,6% × 17 218 ₽ (×12/9).</p>
       </div>
     </div>
   </div>
-  <p class="takeaway">Почти никто не покупает позже 30 дней (3,7%) - возвращать ушедших нужно на 2-й и 7-й день.</p>
+  <p class="takeaway">Разрыв по салонам 16,6 п.п. - передача от врача продавцу и возврат ушедших закрывают эту потерю.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
 <!-- SLIDE 11: POINT 4 - VTL (единый формат точки потерь) -->
-<section class="slide" data-title="7 из 10 клиентов ушли с простой линзой вместо сложной" data-notes="Точка 4 (кабинет + зал). 3 непересекающихся возраста (n=9 819 заказов «Наши новые»), чисто по линзам с поправкой x2 и точной закупкой 02. После независимого аудита: Soltes Wide (530 зак.) + Viewfit в 40+, разгрузка+фриформ В1 в 18-39, без MyopSee в детях. Дети 0-17: 14,5% (299) гиперметропы (0% ВТЛ по показаниям); среди миопов Sph<0 доля 38,1% → Галактика 50,4% (4,9 млн), кейс врача Лихачевой в Сп5 71,3% (91% детских заказов салона). В 40+ часть результата Галактики связана с премиальным чеком (27 970 ₽), но Спектр 3 рядом: 46,5% на 557 заказах.">
+<section class="slide" data-title="7 из 10 клиентов ушли с простой линзой вместо сложной" data-notes="Точка 4 (кабинет + зал). 3 непересекающихся возраста (n=9 818 заказов «Наши новые» с ДР), чисто по линзам с поправкой x2 и точной закупкой 02. После независимого аудита и очистки от 65 обычных бифокалов FT28/BF (ср. чек линз 6 083 ₽): Soltes Wide (530 зак.) + Viewfit в 40+, разгрузка+фриформ В1 в 18-39, без MyopSee в детях. Дети 0-17: 14,5% (299) гиперметропы (0% ВТЛ по показаниям); среди миопов Sph<0 доля 38,1% → Галактика 50,4% (4,9 млн), весь Сп5 среди миопов 71,3% (67/94), кейс врача Лихачевой: 74,4% по миопам (64/86) и 62,1% по всем детям (64/103, 91% детских заказов Сп5). В 40+ часть результата Галактики связана с премиальным чеком (27 970 ₽), но Спектр 3 рядом: 46,1% на 557 заказах.">
   <header class="header">
     <span class="lp-kicker">Потеря 4 из 4 · Сложные линзы (ВТЛ)</span>
     <h1 class="title">7 из 10 клиентов ушли с простой линзой вместо сложной</h1>
@@ -1312,7 +1374,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
         <div class="lp-tbl">
           <table>
             <thead>
-              <tr><th>Сегмент (9 819 зак.)</th><th class="num">Сейчас</th><th>Ориентир сети</th><th class="num">Потери/год</th></tr>
+              <tr><th>Сегмент (9 818 зак.)</th><th class="num">Сейчас</th><th>Ориентир сети</th><th class="num">Потери/год</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -1329,14 +1391,14 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
               </tr>
               <tr>
                 <td><strong>40+</strong> · прогрессивы + офисы</td>
-                <td class="num">27,7%</td>
-                <td>Галактика <strong>50,6%</strong><br><span class="small">Спектр 3: 46,5%</span></td>
-                <td class="num"><span class="loss-txt">-31,4 млн</span><br><span class="small">Сп3: -26,1</span></td>
+                <td class="num">26,6%</td>
+                <td>Галактика <strong>50,1%</strong><br><span class="small">Спектр 3: 46,1%</span></td>
+                <td class="num"><span class="loss-txt">-33,5 млн</span><br><span class="small">Сп3: -28,2</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="lp-note"><strong>Чистый эффект линз (без оправы):</strong> Δ чека линз 13,1-17,7 тыс. ₽ (Δ ВП 8,8-12,1 тыс. ₽) по «Нашим новым» (69% заказов).</p>
+        <p class="lp-note"><strong>Чистый эффект линз (без оправы и бифокалов):</strong> Δ чека линз 13,1-18,4 тыс. ₽ (Δ ВП 8,8-12,6 тыс. ₽) по 9 818 заказам.</p>
       </div>
 
       <div class="lp-money">
@@ -1345,15 +1407,15 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
           <span class="lp-mrel">точная закупка 1С</span>
         </div>
         <div>
-          <strong class="lp-mval">-39,9 млн ₽ <small>/ год</small></strong>
-          <span class="lp-mburn">-3,3 млн ₽ уходит каждый месяц</span>
-          <p class="lp-msub">защищенная база по лидерам сети; максимальный потенциал с детьми: до -49,5 млн ₽/год.</p>
+          <strong class="lp-mval">-42,1 млн ₽ <small>/ год</small></strong>
+          <span class="lp-mburn">-3,5 млн ₽ уходит каждый месяц</span>
+          <p class="lp-msub">защищенная база по лидерам сети; максимальный потенциал с детьми: до -51,6 млн ₽/год.</p>
         </div>
         <div class="lp-gp">
           <span>Валовая прибыль / год</span>
-          <strong>-26,8 … -31,7 млн</strong>
+          <strong>-28,2 … -33,1 млн</strong>
         </div>
-        <p class="lp-calc"><strong>Откуда потери:</strong> 40+ дает -31,4 млн дохода (ВП -21,6 млн) · дети -4,4 млн (ВП -2,3) · 18-39: -4,2 млн (ВП -2,9).</p>
+        <p class="lp-calc"><strong>Откуда потери:</strong> 40+ дает -33,5 млн дохода (ВП -23,0 млн) · дети -4,4 млн (ВП -2,3) · 18-39: -4,2 млн (ВП -2,9).</p>
       </div>
     </div>
   </div>
@@ -1362,24 +1424,24 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 12: IN-BRANCH COMPARISON -->
-<section class="slide" data-title="Даже в одном салоне доля сложных линз различается" data-notes="Пять примеров, не рейтинг сети. Имена сотрудников в заказах взяты из 1С, должности не подтверждены. Источник: вторая таблица tables/s8_sellers_vtl.md, только заказы внутри указанного салона. Доля сложных линз: ядро (прогрессивные, офисные, контроль миопии). Состав клиентов и рекомендации не наблюдались в этом сравнении.">
+<section class="slide" data-title="Даже в одном салоне доля сложных линз различается" data-notes="Пять примеров внутри одного салона по единой пост-аудитной методике ВТЛ (9 818 заказов «Наших новых» с ДР, без обычных бифокалов FT28/BF; сотрудники с ролью Мастер исключены). Имена взяты из поля «Продавец» в 1С, должности уточняем на старте. Разрыв сохраняется и при строгом контроле врача и возраста (leave-one-seller-out в ячейке салон x врач x возраст): Ленина 118 Велиева +10,0 vs Сысоева -12,7 п.п. (22,7 п.п.); Спектр 2 Тибекина +6,2 vs Полякова -9,2 п.п. (15,4 п.п.); Спектр 4 Мазурова +14,6 vs Антипова -15,0 п.п. (29,6 п.п.); Спектр 5 Головизнина +0,2 vs Койвина -13,4 п.п. (13,6 п.п.); Спектр 9 Гуломова +11,2 vs Тарасовская -7,5 п.п. (18,7 п.п.).">
   <header class="header">
     <h1 class="title">Даже в одном салоне доля сложных линз различается</h1>
-    <p class="subtitle">В четырех салонах разница около двух раз, на Ленина 118 - в три раза.</p>
+    <p class="subtitle">В трех салонах разница более чем в два раза, еще в двух - в 1,5-1,7 раза (даже на одних врачах).</p>
   </header>
   <div class="content">
     <div class="table-card revision-table spread-table">
       <table aria-label="Доля заказов со сложными линзами у двух сотрудников одного салона">
         <thead><tr><th>Салон</th><th>Доля сложных линз выше</th><th>Доля сложных линз ниже</th><th class="num">Во сколько раз</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Ленина 118</th><td><span class="spread-name">Велиева Н. Ю.</span><strong>31,0%</strong> <small>из 200 заказов</small></td><td><span class="spread-name">Сысоева Н. И.</span>10,3% <small>из 146 заказов</small></td><td class="num"><b>в 3,0 раза</b></td></tr>
-          <tr><th scope="row">Спектр 9</th><td><span class="spread-name">Гуломова Н. И.</span><strong>30,2%</strong> <small>из 149 заказов</small></td><td><span class="spread-name">Тарасовская П. А.</span>15,4% <small>из 156 заказов</small></td><td class="num"><b>в 2,0 раза</b></td></tr>
-          <tr><th scope="row">Спектр 4</th><td><span class="spread-name">Мазурова А. О.</span><strong>31,8%</strong> <small>из 88 заказов</small></td><td><span class="spread-name">Антипова А. В.</span>14,8% <small>из 81 заказа</small></td><td class="num"><b>в 2,1 раза</b></td></tr>
-          <tr><th scope="row">Спектр 2</th><td><span class="spread-name">Тибекина В. М.</span><strong>19,8%</strong> <small>из 247 заказов</small></td><td><span class="spread-name">Полякова К. Д.</span>9,4% <small>из 117 заказов</small></td><td class="num"><b>в 2,1 раза</b></td></tr>
-          <tr><th scope="row">Спектр 5</th><td><span class="spread-name">Головизнина Р. Е.</span><strong>36,5%</strong> <small>из 159 заказов</small></td><td><span class="spread-name">Койвина К. А.</span>20,7% <small>из 87 заказов</small></td><td class="num"><b>в 1,8 раза</b></td></tr>
+          <tr><th scope="row">Ленина 118</th><td><span class="spread-name">Велиева Н. Ю.</span><strong>38,5%</strong> <small>из 200 заказов</small></td><td><span class="spread-name">Сысоева Н. И.</span>15,8% <small>из 146 заказов</small></td><td class="num"><b>в 2,4 раза</b></td></tr>
+          <tr><th scope="row">Спектр 2</th><td><span class="spread-name">Тибекина В. М.</span><strong>22,8%</strong> <small>из 246 заказов</small></td><td><span class="spread-name">Полякова К. Д.</span>10,3% <small>из 116 заказов</small></td><td class="num"><b>в 2,2 раза</b></td></tr>
+          <tr><th scope="row">Спектр 4</th><td><span class="spread-name">Мазурова А. О.</span><strong>36,8%</strong> <small>из 87 заказов</small></td><td><span class="spread-name">Антипова А. В.</span>17,3% <small>из 81 заказа</small></td><td class="num"><b>в 2,1 раза</b></td></tr>
+          <tr><th scope="row">Спектр 5</th><td><span class="spread-name">Головизнина Р. Е.</span><strong>38,4%</strong> <small>из 159 заказов</small></td><td><span class="spread-name">Койвина К. А.</span>23,3% <small>из 86 заказов</small></td><td class="num"><b>в 1,7 раза</b></td></tr>
+          <tr><th scope="row">Спектр 9</th><td><span class="spread-name">Гуломова Н. И.</span><strong>27,5%</strong> <small>из 149 заказов</small></td><td><span class="spread-name">Тарасовская П. А.</span>17,9% <small>из 156 заказов</small></td><td class="num"><b>в 1,5 раза</b></td></tr>
         </tbody>
       </table>
-      <p class="revision-note">Сотрудники указаны по записям в 1С. Доли посчитаны только по их заказам в указанном салоне.</p>
+      <p class="revision-note">Поле «Продавец» в 1С (роли уточним на старте), единая методика ВТЛ без бифокалов. На одних врачах и возрастах разрыв +14…+30 п.п.</p>
     </div>
   </div>
   <p class="takeaway">Ищем резерв внутри филиала: выясняем, что делают иначе коллеги с более высокой долей.</p>
@@ -1387,10 +1449,10 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- SLIDE 14: INTERACTIVE FINMODEL -->
-<section class="slide model" data-title="Четыре улучшения дают больший эффект вместе" data-notes="При неизменных допущениях итог совместного сценария больше суммы тех же четырех шагов, рассчитанных отдельно: растущая конверсия применяется и к клиентам, переведенным с готовых очков на проверку. Строка «Взаимное усиление» показывает только эту прибавку. Это не сравнение с независимыми верхними оценками потерь на предыдущих слайдах. 70% - расчетная валовая маржа прироста. Годовой темп не равен результату первого года.">
+<section class="slide model" data-title="Четыре улучшения дают больший эффект вместе" data-notes="При неизменных допущениях итог совместного сценария больше суммы тех же четырех шагов, рассчитанных отдельно: растущая конверсия применяется и к клиентам, переведенным с готовых очков на проверку. Строка «Взаимное усиление» показывает только эту прибавку. Все цифры прироста - за один месяц при достижении выбранных показателей; годовой темп (×12) не равен сумме первого года на слайде 14, где показатели растут постепенно с января по декабрь. Фактические параметры 1С (01-03): свой чек 16 655 ₽ (конверсия считается консервативно: 1 заказ на рецепт без учета 1,034 зак./рец.), Δ ВТЛ по линзам 17 092 ₽ (23 658 - 6 567 ₽ без бифокалов), взвешенная валовая маржа прироста 68,2% (71,7% по заказам и 65,0% по приросту ВТЛ-линз), до ФОТ и аренды.">
   <header class="header">
     <h1 class="title">Четыре улучшения дают больший эффект вместе</h1>
-    <p class="subtitle">Когда больше клиентов заходят в кабинет и чаще оформляют заказ, один шаг усиливает другой.</p>
+    <p class="subtitle">Расчет прироста за один месяц при выбранных показателях - шаги усиливают друг друга.</p>
   </header>
   <div class="content">
     <div class="model-grid-4">
@@ -1418,12 +1480,12 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
         </div>
         <div class="model-totals">
           <div>
-            <span class="label">Прирост выручки</span>
+            <span class="label">Прирост выручки в месяц</span>
             <strong class="blue" id="modelMoney">0 ₽</strong>
             <small id="modelMoneyYear">0 ₽ в год</small>
           </div>
           <div>
-            <span class="label">Валовая прибыль</span>
+            <span class="label">Валовая прибыль в месяц</span>
             <strong class="green" id="modelProfit">0 ₽</strong>
             <small id="modelProfitYear">0 ₽ в год</small>
           </div>
@@ -1437,13 +1499,13 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- PLAN: MONTHLY FINANCIAL MODEL -->
-<section class="slide monthly-slide" data-title="План по росту" data-notes="Помесячный сценарий, а не утвержденный план. Сохраняем прежние контрольные точки на четных месяцах (12%, 28%, 48%, 68%, 86%, 100% пути к выбранным настройкам); промежуточные месяцы - середины соседних точек, от 0% до 12%. AuditFinance.timeline пересчитывает каждый месяц по четырем показателям и учитывает совместный эффект. Готовые и мимо кабинета - доли соответствующих баз, переведенные на свой подбор; сложные линзы - дополнительная доля замен в исходной группе подходящих заказов. Годовой рост = сумма прироста выручки за месяцы / (средняя выручка от очков за янв.-сен. 2026 × 12). Без отдельной сезонности. Валовая маржа на прирост 70% - расчетное допущение, до ФОТ, аренды и налогов. Пилот оценивается пропорционально среднему салону.">
+<section class="slide monthly-slide" data-title="План по росту" data-notes="Помесячный сценарий, согласованный с планом внедрения на Слайдах 17 и 21-22. В Месяце 1 (Январь) Недели 1-2 уходят на интеграцию 1С, в Неделях 3-4 стартуют ВТЛ и возврат ушедших (4% пути к цели), а перевод готовых очков и заказов мимо кабинета запускается с Месяца 2 (0% в Январе, далее линейный выход до 100% в Декабре). Сезонность взята по фактической выручке индивидуальных очков 11 стационарных салонов (среднее 2025 и LTM окт 2025 - сен 2026: 0,89..1,03, сумма = 12,00), без примеси ремонтов и аксессуаров. Взвешенная валовая маржа прироста 68,2% (71,7% по заказам, 65,0% по приросту ВТЛ-линз), до ФОТ, аренды и налогов.">
   <header class="header">
     <div class="plan-heading">
       <h1 class="title">План по росту</h1>
       <span class="plan-growth"><strong id="planYearPct"></strong> к выручке от очков за год</span>
     </div>
-    <p class="subtitle">Текущий поток клиентов (в среднем 2 118 в месяц) с сезонностью подборов.</p>
+    <p class="subtitle">Фактическая сезонность выручки по очкам и график запуска процессов (М1 - ВТЛ и возврат, М2 - перевод в кабинет).</p>
   </header>
   <div class="content">
     <div class="table-card revision-table monthly-table">
@@ -1451,7 +1513,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
         <colgroup><col class="plan-label-col"><col span="12"></colgroup>
         <thead><tr><th scope="col">Показатель</th><th scope="col">Январь</th><th scope="col">Февраль</th><th scope="col">Март</th><th scope="col">Апрель</th><th scope="col">Май</th><th scope="col">Июнь</th><th scope="col">Июль</th><th scope="col">Август</th><th scope="col">Сентябрь</th><th scope="col">Октябрь</th><th scope="col">Ноябрь</th><th scope="col">Декабрь</th></tr></thead>
         <tbody id="planFlowBody">
-          <tr class="plan-group-row"><th class="plan-group" scope="rowgroup" colspan="13">Поток клиентов: сезонность подборов</th></tr>
+          <tr class="plan-group-row"><th class="plan-group" scope="rowgroup" colspan="13">База и сезонность выручки (индивидуальные очки, 2025-2026)</th></tr>
         </tbody>
         <tbody id="planTableBody">
           <tr class="plan-group-row"><th class="plan-group" scope="rowgroup" colspan="13">Воронка: от входа в кабинет до выбора линз</th></tr>
@@ -1467,289 +1529,320 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 15: WHY THE GROWTH PLAN IS ACHIEVABLE -->
-<section class="slide growth-proof" data-title="Почему план роста выполним с Оптимайзером" data-notes="Пример по конверсии рецепт → заказ: 9 309 из 12 961 рецепта в 11 стационарных салонах (71,8%); в Спектре 7 - 1 641 из 2 011 (81,6%). 78,9% - декабрьская цель базового сценария, не обещание и не доказательство, что практику одного салона можно перенести без проверки. Технические вопросы к запуску: сверить выгрузку 1С, рекомендации врача, ID покупателей готовых очков и причины отказов; уточнить состав ВТЛ, донайденные заказы Спектра 4 и А. Петрова и особенности учета Спектра 7. Индивидуальную конверсию консультантов без полного списка переданных им клиентов не считаем.">
+<!-- SLIDE 15: HOW TEAM USES OPTIMIZER CAPABILITIES TO REACH TARGET -->
+<section class="slide" data-title="Фундамент уже есть: как команда дойдет до цели в Оптимайзере" data-notes="Связка между планом +30% на слайде 14 и рабочим ритмом на слайде 16. Снимает возражение собственника: «У нас уже есть 1С, Битрикс24, два управляющих и замдиректора по обучению - за счет чего Оптимайзер позволит дойти до цели?». Показываем просто и прямо, что именно команда делает в Оптимайзере каждый день: видит чистый факт по 4 рычагам и сотрудникам, сразу ловит отклонения по ходу недели, ставит прицельные задачи и индивидуальный план развития под конкретного человека и проверяет сдвиг в цифрах через 7 дней. Цифры справа синхронизированы со слайдами 13-14.">
   <header class="header">
-    <h1 class="title">Почему план роста выполним с Оптимайзером</h1>
-    <p class="subtitle">Ориентир уже есть внутри сети. Оптимайзер помогает увидеть, где план отстает и что менять.</p>
+    <h1 class="title">Фундамент уже есть: как команда дойдет до цели в Оптимайзере</h1>
+    <p class="subtitle">Поток, управляющие и обучение уже есть - Оптимайзер дает команде инструменты, чтобы дотянуть план.</p>
   </header>
   <div class="content">
-    <div class="compact-card growth-anchor">
-      <h3>Пример: какая доля рецептов переходит в заказ</h3>
-      <div class="growth-proof-grid">
-        <div><strong class="kpi-md">71,8%</strong><p>Факт по 11 салонам</p></div>
-        <div><strong class="kpi-md blue">78,2%</strong><p>План на июнь · базовый сценарий</p></div>
-        <div><strong class="kpi-md green">81,6%</strong><p>Факт в салоне «Спектр 7»</p></div>
+    <div class="bridge-grid">
+      <!-- LEFT: CURRENT BASE -->
+      <div class="brg-col brg-a">
+        <span class="brg-tag">Сейчас · У вас уже есть</span>
+        <div class="brg-a-kpi">
+          <strong>11 301 ₽</strong>
+          <span>доход на клиента · 2 118 чел./мес.</span>
+        </div>
+        <ul class="brg-ul">
+          <li><strong>11 салонов и поток</strong>Маржа 71,7%, есть сильные лидеры внутри сети.</li>
+          <li><strong>Своя команда</strong>2 управляющих и замдиректора по обучению.</li>
+          <li><strong>Учет и база</strong>1С, Битрикс24 и стандарты работы в зале.</li>
+        </ul>
+      </div>
+
+      <!-- ARROW 1 -->
+      <div class="brg-arrow" aria-hidden="true">
+        <svg viewBox="0 0 22 44" fill="none">
+          <path d="M5 10 L16 22 L5 34" stroke="#1849C6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <!-- CENTER: OPTIMIZER IN TEAM HANDS -->
+      <div class="brg-col brg-mid">
+        <div class="brg-mid-head">
+          <h3>Что команда делает в Оптимайзере</h3>
+          <span class="brg-tag">Возможности системы</span>
+        </div>
+        <div class="brg-steps">
+          <div class="brg-step">
+            <span class="brg-num">01</span>
+            <div>
+              <h4>Видит чистые цифры каждый день</h4>
+              <p>Факт из 1С по всем 4 рычагам, салонам, врачам и продавцам без ручных сводок.</p>
+            </div>
+          </div>
+          <div class="brg-step">
+            <span class="brg-num">02</span>
+            <div>
+              <h4>Сразу ловит отклонения</h4>
+              <p>Система сама показывает, кто и на каком шаге теряет план по ходу недели.</p>
+            </div>
+          </div>
+          <div class="brg-step">
+            <span class="brg-num">03</span>
+            <div>
+              <h4>Ставит задачи и индивидуальный план развития</h4>
+              <p>Разборы управляющих и обучение бьют в конкретное слабое место сотрудника.</p>
+            </div>
+          </div>
+          <div class="brg-step">
+            <span class="brg-num">04</span>
+            <div>
+              <h4>Проверяет сдвиг в цифрах</h4>
+              <p>Через 7 дней видно, вырос ли показатель. Собственник видит итог без текучки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW 2 -->
+      <div class="brg-arrow" aria-hidden="true">
+        <svg viewBox="0 0 22 44" fill="none">
+          <path d="M5 10 L16 22 L5 34" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <!-- RIGHT: TARGET -->
+      <div class="brg-col brg-b">
+        <span class="brg-tag">Цель · План года</span>
+        <div class="brg-b-hero">
+          <strong id="b15Growth">+30%</strong>
+          <span class="brg-b-sub">к выручке от очков за год</span>
+          <div class="brg-money" id="b15Money">+86,1 млн выр. · +58,7 млн ВП</div>
+        </div>
+        <div class="brg-b-mid">
+          <span class="brg-b-lbl">Доход на целевого клиента</span>
+          <div class="brg-b-val">11 301 → <span id="b15PerClient">17 572 ₽</span></div>
+        </div>
+        <div class="brg-b-list">
+          <div class="brg-b-row"><span>Готовые → в кабинет</span><b id="b15Ready">до 75%</b></div>
+          <div class="brg-b-row"><span>Мимо каб. → в кабинет</span><b id="b15Ext">до 75%</b></div>
+          <div class="brg-b-row"><span>Рецепт → заказ</span><b id="b15Conv">71,8% → 85%</b></div>
+          <div class="brg-b-row"><span>Сложные (ВТЛ)</span><b id="b15Vtl">27% → 64%</b></div>
+        </div>
       </div>
     </div>
-    <div class="growth-proof-grid growth-steps">
-      <div class="compact-card"><h3>Видим, где отстаем</h3><p>Сверяем показатели воронки по салонам: видно, где теряются заказы, не дожидаясь итогов месяца.</p></div>
-      <div class="compact-card"><h3>Даем руководителю задачу</h3><p>Если отстает конверсия, руководитель разбирает выборку рецептов без заказа и проверяет, как с ними работают.</p></div>
-      <div class="compact-card"><h3>Проверяем, что изменилось</h3><p>Смотрим, сдвинулся ли показатель после работы, а не только закрыта ли задача.</p></div>
-    </div>
   </div>
-  <p class="takeaway">Сначала проверяем действия на пилотных сменах, затем переносим то, что сработало.</p>
+  <p class="takeaway">С возможностями Оптимайзера в руках команды план роста становится управляемым.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 17: WEEKLY MANAGEMENT CYCLE & ROLE SPLIT (из модели Семейной оптики) -->
-<section class="slide" data-title="Принцип работы с Оптимайзером" data-notes="Реальный рабочий цикл Оптимайзера (по модели «Семейной оптики»): ежедневная выгрузка 1С и сигналы в блоке «Требует внимания»; каждый понедельник - разбор прошлой недели, закрытие задач по факту и постановка 1-2 задач развития на неделю в календаре Оптимайзера; вторник-пятница - отработка в салонах 1-на-1 и фиксация результата; конец месяца - сверка с планом и обновление целей. Отдельный срез для собственника - без погружения в операционку управляющих.">
+<!-- SLIDE 16: WEEKLY MANAGEMENT CYCLE & ROLE SPLIT (формат ОДВ / Семейной оптики) -->
+<section class="slide" data-title="Принцип работы с Оптимайзером" data-notes="Рабочий цикл по формату ОДВ и Семейной оптики: 4 простых шага каждую неделю (сигнал -> задача -> работа в зале -> проверка сдвига через 7 дней) и четкое разделение ролей между командой «Спектра» и Оптимайзером. Система снимает рутину диагностики и контроля, управляющие и замдиректора меняют работу людей в зале, а команда Оптимайзера отвечает за 1С, запуск цикла и срез для собственника. Наше участие постепенно сокращается по мере самостоятельности управляющих.">
   <header class="header">
     <h1 class="title">Принцип работы с Оптимайзером</h1>
-    <p class="subtitle">Ежедневные данные 1С, планерка по понедельникам, работа в салонах и отдельный срез для собственника.</p>
+    <p class="subtitle">Каждый сигнал доводим до задачи и проверки - роли разделены четко с первого дня.</p>
   </header>
   <div class="content">
-    <div class="diag-grid">
-      <div class="diag-card">
-        <div class="diag-head">
-          <h3>Рабочий ритм в Оптимайзере</h3>
-          <span class="diag-tag" style="color:var(--blue)">День · Неделя · Месяц</span>
+    <div class="cyc-wrap">
+      <div class="cyc-steps">
+        <div class="cyc-step">
+          <b>1 · Сигнал</b>
+          <span>Оптимайзер ежедневно выделяет салон, сотрудника и потерю</span>
         </div>
-        <div class="diag-list">
-          <div class="diag-item">
-            <span class="diag-num" style="background:rgba(24,73,198,0.1);color:var(--blue)">1</span>
-            <p><strong>Ежедневно (выгрузка 1С раз в день):</strong> проверка прогноза плана и сигналов по «просевшим» сменам в блоке «Требует внимания» (ПК и телефон).</p>
-          </div>
-          <div class="diag-item">
-            <span class="diag-num" style="background:rgba(24,73,198,0.1);color:var(--blue)">2</span>
-            <p><strong>Понедельник (планерка и цикл):</strong> разбор прошлой недели по салонам и сотрудникам, закрытие задач по факту и планирование задач на неделю в календаре.</p>
-          </div>
-          <div class="diag-item">
-            <span class="diag-num" style="background:rgba(24,73,198,0.1);color:var(--blue)">3</span>
-            <p><strong>Вторник - пятница (работа в салонах):</strong> наблюдение, разбор 1-на-1, отработка стандарта с сотрудником и фиксация итога в системе («провел беседу» не засчитывается).</p>
-          </div>
-          <div class="diag-item">
-            <span class="diag-num" style="background:rgba(24,73,198,0.1);color:var(--blue)">4</span>
-            <p><strong>Конец месяца:</strong> сверка факта с исходным планом, оценка сдвига дохода на клиента и обновление целей на следующий месяц с сохранением истории.</p>
-          </div>
+        <div class="cyc-arr" aria-hidden="true">→</div>
+        <div class="cyc-step">
+          <b>2 · Задача</b>
+          <span>В понедельник фиксируем действие, ответственного и срок</span>
+        </div>
+        <div class="cyc-arr" aria-hidden="true">→</div>
+        <div class="cyc-step">
+          <b>3 · Работа в зале</b>
+          <span>Вт - пт: разбор 1-на-1, отработка стандарта и обучение</span>
+        </div>
+        <div class="cyc-arr" aria-hidden="true">→</div>
+        <div class="cyc-step">
+          <b>4 · Проверка</b>
+          <span>Через 7 дней смотрим сдвиг показателя, а не галочку</span>
         </div>
       </div>
 
-      <div class="diag-card build">
-        <div class="diag-head">
-          <h3>Кто за что отвечает в проекте</h3>
-          <span class="diag-tag">Команда и поддержка</span>
+      <div class="diag-grid">
+        <div class="diag-card">
+          <div class="diag-head">
+            <h3>Что делает команда «Спектра»</h3>
+            <span class="diag-tag">Управление и зал</span>
+          </div>
+          <div class="diag-list">
+            <div class="diag-item">
+              <span class="diag-num">1</span>
+              <p><strong>Управляющие</strong>Ведут цикл по понедельникам, разборы 1-на-1 и контроль в салонах.</p>
+            </div>
+            <div class="diag-item">
+              <span class="diag-num">2</span>
+              <p><strong>Замдиректора по обучению</strong>Закрывает пробелы в продукте и стандартах прямо на сменах.</p>
+            </div>
+            <div class="diag-item">
+              <span class="diag-num">3</span>
+              <p><strong>Собственник</strong>Получает короткий срез по росту и задачам без погружения в текучку.</p>
+            </div>
+          </div>
         </div>
-        <div class="diag-list">
-          <div class="diag-item">
-            <span class="diag-num">1</span>
-            <p><strong>Управляющие «Спектра»:</strong> ведут еженедельный цикл в понедельник, разбирают отклонения 1-на-1 с врачами и продавцами и фиксируют итог в Оптимайзере.</p>
+
+        <div class="diag-card build">
+          <div class="diag-head">
+            <h3>Что берет на себя Оптимайзер</h3>
+            <span class="diag-tag">Система и поддержка</span>
           </div>
-          <div class="diag-item">
-            <span class="diag-num">2</span>
-            <p><strong>Замдиректора по обучению:</strong> закрывает выявленные пробелы в продукте и алгоритмах, чтобы обучение сразу переходило в работу на сменах.</p>
-          </div>
-          <div class="diag-item">
-            <span class="diag-num">3</span>
-            <p><strong>Тех. специалист и аналитик Оптимайзера:</strong> настраивают 1С, витрину данных, таблицы и сводку в Оптимайзере, контролируют чистоту выгрузок.</p>
-          </div>
-          <div class="diag-item">
-            <span class="diag-num">4</span>
-            <p><strong>Координатор и руководитель проекта:</strong> помогают поставить цикл, ведут разборы с управляющими и готовят отдельный срез для собственника.</p>
+          <div class="diag-list">
+            <div class="diag-item">
+              <span class="diag-num">1</span>
+              <p><strong>Система Оптимайзер</strong>Собирает факт из 1С, формирует сигналы и проверяет сдвиг метрик.</p>
+            </div>
+            <div class="diag-item">
+              <span class="diag-num">2</span>
+              <p><strong>Аналитик и техспециалист</strong>Настраивают 1С, витрину данных и ежедневную сводку без ручных таблиц.</p>
+            </div>
+            <div class="diag-item">
+              <span class="diag-num">3</span>
+              <p><strong>Координатор и руководитель проекта</strong>Помогают поставить цикл управляющим и держат качество разборов.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <p class="takeaway">Цикл простой и проверяемый: каждый понедельник видим факт, ставим задачи и через 7 дней проверяем сдвиг.</p>
+  <p class="takeaway">Система дает факты и контроль, ваша команда меняет работу в зале, мы помогаем поставить цикл.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 18: DETAILED 90-DAY PLAN · MONTH 1 -->
-<section class="slide" data-title="План · Месяц 1: порядок в 1С и цикл по понедельникам" data-notes="Детализированный план по стандарту Vidi Оптики (код задачи -> принятый результат -> ответственные -> жесткий способ подтверждения). В Месяце 1 выстраиваем чистую витрину 1С, запускаем еженедельный цикл по понедельникам в Оптимайзере и проверяем первые стандарты на пилотных сменах (Спектр 2 + Спектр 6/8). Мотивацию в М1 не ломаем - только считаем калькуляторы.">
+<!-- SLIDE 17: SHORT 90-DAY IMPLEMENTATION PLAN BY BUSINESS PROCESSES -> INDEPENDENT MANAGEMENT -->
+<section class="slide" id="plan-90" data-title="План внедрения: бизнес-процессы и самостоятельное управление" data-notes="План первых 90 дней выстроен от главных бизнес-процессов к переходу команды на самостоятельное управление: в Месяце 1 проходим технастройку и интеграцию 1С, запускаем цикл в Оптимайзере и сразу внедряем бизнес-процессы рекомендации и продажи ВТЛ и возврата ушедших (с передачей клиента от врача продавцу); в Месяце 2 подключаем перевод с чужим рецептом и с готовых очков на проверку зрения и развиваем отстающих сотрудников; в Месяце 3 закрепляем все 4 процесса на 11 салонах, при необходимости корректируем мотивацию и переводим команду на самостоятельное управление. Подробные таблицы открываются по ссылкам в Приложениях 2-4.">
   <header class="header">
-    <h1 class="title">План · Месяц 1: порядок в 1С и цикл по понедельникам</h1>
-    <p class="subtitle">Недели 1-2: чистая витрина 1С и фиксация базы · Недели 3-4: первые стандарты и запуск цикла в пилотных салонах.</p>
+    <h1 class="title">План внедрения: бизнес-процессы и самостоятельное управление</h1>
+    <p class="subtitle">Начинаем с ВТЛ и возврата ушедших, затем внедряем перевод в кабинет и передаем цикл команде.</p>
   </header>
   <div class="content">
-    <div class="table-card plan-tbl" style="padding:14px 16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Код</th>
-            <th>Принятый результат к концу Месяца 1</th>
-            <th>Ответственные</th>
-            <th>Как подтверждаем результат</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pcode">M1-01</span></td>
-            <td>Настроена стабильная выгрузка 1С (автоконтроль сходимости, поле рекомендации врача, ID в готовых, сверка Сп4 и А.Петрова) и зафиксирована стартовая база</td>
-            <td>ИТ/1С «Спектр», Аналитик</td>
-            <td>Реестр правок 1С и сверенный отчет исходных показателей по салонам</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M1-02</span></td>
-            <td>Запущена еженедельная сводка Оптимайзера по ключевой метрике (доход на клиента) и 4 точкам потерь для руководителя и управляющих</td>
-            <td>Руководитель, ИТ/1С, Аналитик</td>
-            <td>Живая еженедельная сводка по пилоту и сети за 5 минут в неделю</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M1-03</span></td>
-            <td>Утверждены 6 линеек ВТЛ и проверены на пилотных сменах (Спектр 2 + Сп6/8) стандарты входа в кабинет, передачи «на троих» и перезвона на 2/7 день</td>
-            <td>Замдиректора, управляющие, Бизнес-технолог</td>
-            <td>Согласованные чек-листы, журнал перезвонов и отчет пилотных смен</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M1-04</span></td>
-            <td>Запущен еженедельный цикл по понедельникам в Оптимайзере: разбор прошлой недели -> задачи сотрудникам -> проверка через 7 дней</td>
-            <td>Управляющие, Бизнес-технолог</td>
-            <td>Задачи в Оптимайзере, протоколы планерок и сдвиг показателя за 7 дней</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M1-05</span></td>
-            <td>Разобрана текущая система оплаты врачей и продавцов (подготовлены калькуляторы) и выделен первый сегмент базы на возврат</td>
-            <td>Руководитель, ИТ/1С, Бизнес-технолог</td>
-            <td>Расчет действующей модели оплаты и план пилотного приглашения базы</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="plan90-grid">
+      <div class="plan90-card accent">
+        <div>
+          <div class="plan90-head">
+            <h3>Месяц 1</h3>
+            <span class="plan90-wk">Недели 1-4</span>
+          </div>
+          <p class="plan90-sub" style="margin-top:9px">Интеграция 1С, ВТЛ и возврат ушедших</p>
+        </div>
+        <ul class="plan90-ul">
+          <li><strong>Интеграция 1С и цикл:</strong> технастройка обмена данными и запуск еженедельных разборов в Оптимайзере.</li>
+          <li><strong>Рекомендация и продажа ВТЛ:</strong> возрастной протокол сложных линз (40+, дети-миопы, 18-39) по опыту Галактики и Сп3.</li>
+          <li><strong>Возврат ушедших:</strong> обязательный перезвон на 2-й и 7-й день и передача клиента от врача продавцу.</li>
+        </ul>
+        <button type="button" class="jump-link" data-goto-id="app-m1">Детальный план · Месяц 1 →</button>
+      </div>
+
+      <div class="plan90-card">
+        <div>
+          <div class="plan90-head">
+            <h3>Месяц 2</h3>
+            <span class="plan90-wk">Недели 5-8</span>
+          </div>
+          <p class="plan90-sub" style="margin-top:9px">Перевод в кабинет и развитие команды</p>
+        </div>
+        <ul class="plan90-ul">
+          <li><strong>Перевод с чужим рецептом на проверку:</strong> приглашение в кабинет клиентов с чужим рецептом, «со слов» и по старым очкам.</li>
+          <li><strong>Перевод с готовых очков на проверку:</strong> стартовая линейка индивидуальных и приглашение покупателей готовых в кабинет.</li>
+          <li><strong>Развитие сотрудников:</strong> индивидуальные планы развития по отстающим сменам, закрепление ВТЛ и возврат неактивной базы 12+ мес.</li>
+        </ul>
+        <button type="button" class="jump-link" data-goto-id="app-m2">Детальный план · Месяц 2 →</button>
+      </div>
+
+      <div class="plan90-card">
+        <div>
+          <div class="plan90-head">
+            <h3>Месяц 3</h3>
+            <span class="plan90-wk">Недели 9-12</span>
+          </div>
+          <p class="plan90-sub" style="margin-top:9px">Переход на самостоятельное управление</p>
+        </div>
+        <ul class="plan90-ul">
+          <li><strong>Все 4 процесса в сети:</strong> стандарты ВТЛ, возврата, перевода с чужих рецептов и готовых закреплены во всех 11 салонах.</li>
+          <li><strong>Мотивация (при необходимости):</strong> точечная донастройка оплаты врачей и продавцов под управляемые показатели.</li>
+          <li><strong>Самостоятельный цикл:</strong> оценка управляющих, передача ведения цикла вашей команде и сверка роста к 11&nbsp;301&nbsp;₽.</li>
+        </ul>
+        <button type="button" class="jump-link" data-goto-id="app-m3">Детальный план · Месяц 3 →</button>
+      </div>
     </div>
   </div>
-  <p class="takeaway">Итог Месяца 1: чистая стартовая база в 1С, рабочий цикл по понедельникам и первые стандарты в деле.</p>
+  <p class="takeaway">За 90 дней внедряем 4 бизнес-процесса, а команда переходит на самостоятельное управление.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 19: DETAILED 90-DAY PLAN · MONTH 2 -->
-<section class="slide" data-title="План · Месяц 2: сложные линзы, вход и возврат базы" data-notes="В Месяце 2 масштабируем проверенные стандарты на все смены пилота и запускаем работу с ушедшими рецептами и 2-летней базой (9 569+ клиентов без заказа 12+ мес.). Управляющие переходят к самостоятельному ведению цикла. Готовим проект обновленной мотивации на чистых данных.">
+<!-- SLIDE 18: NETWORK-WIDE COMMERCIAL STEPS -->
+<section class="slide" data-title="В качестве пилотного проекта предлагаем работу за KPI" data-notes="Главный заход в коммерческую часть: в качестве пилотного проекта для сети «Спектр» мы предлагаем работу за KPI по всем 11 стационарным салонам - сначала растет ваша прибыль, потом наша ставка. Все суммы за месяц по 11 салонам. Прирост валовой = прирост выручки × 68,2% (взвешенная маржа 1С: 71,7% по заказам и 65,0% по приросту ВТЛ-линз; не чистая прибыль, до ФОТ и аренды). Ставки 15 / 20 / 25 / 30 / 35 / 40 тыс. ₽ на салон показаны общим бюджетом сети. Аналитик, бизнес-технолог и координатор входят в ставку.">
   <header class="header">
-    <h1 class="title">План · Месяц 2: сложные линзы, вход и возврат базы</h1>
-    <p class="subtitle">Закрепляем стандарты в работе, запускаем прозвон ушедших и готовим обновление мотивации на чистых данных.</p>
-  </header>
-  <div class="content">
-    <div class="table-card plan-tbl" style="padding:14px 16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Код</th>
-            <th>Принятый результат к концу Месяца 2</th>
-            <th>Ответственные</th>
-            <th>Как подтверждаем результат</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pcode">M2-01</span></td>
-            <td>Стандарты подбора сложных линз (40+ прогрессивы/офисы, контроль миопии у детей, 18-39) и передача «на троих» внедрены на всех сменах пилота</td>
-            <td>Замдиректора, врачи-лидеры, Бизнес-технолог</td>
-            <td>Еженедельный отчет по доле ВТЛ и рекомендациям по каждому врачу и салону</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M2-02</span></td>
-            <td>Закреплен перевод заказов «со слов / по старым» (1 435 за 9 мес.) и чужих рецептов в кабинет; отработан перевод с готовых на проверку и заказ</td>
-            <td>Управляющие, продавцы, Бизнес-технолог</td>
-            <td>Снижение доли «мимо кабинета» и готовых очков в еженедельной сводке 1С</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M2-03</span></td>
-            <td>Управляющие самостоятельно ведут цикл по сигналам Оптимайзера: индивидуальный план развития на сотрудника и контроль через 7 дней</td>
-            <td>Освобожденные управляющие, Бизнес-технолог</td>
-            <td>Личные планы развития, протоколы разборов 1-на-1 и закрытие задач в Оптимайзере</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M2-04</span></td>
-            <td>Запущен регулярный перезвон ушедших рецептов (окно 2-й и 7-й день) и обзвон неактивной 2-летней базы (9 569+ клиентов без заказа 12+ мес.)</td>
-            <td>Контакт-центр / админы, Аналитик</td>
-            <td>Отчет воронки обзвона: звонки, записи, визиты, заказы и доп. доход</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M2-05</span></td>
-            <td>Подготовлен проект обновленной мотивации (под ключевую метрику и ВТЛ) и проверено соблюдение стандартов на всех сменах пилота</td>
-            <td>Руководитель, замдиректора, Бизнес-технолог</td>
-            <td>Согласованный проект мотивации и контрольный отчет соблюдения стандартов</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  <p class="takeaway">Итог Месяца 2: устойчивый цикл в команде, первый рост дохода на клиента и проект мотивации.</p>
-  <footer class="foot"></footer><span class="page"></span>
-</section>
-
-<!-- SLIDE 20: DETAILED 90-DAY PLAN · MONTH 3 (OPTIONAL AUDIOBADGE MENTION) -->
-<section class="slide" data-title="План · Месяц 3: закрепление цикла, мотивация и сверка" data-notes="В Месяце 3 оцениваем самостоятельность управляющих по 4 критериям, запускаем новую мотивацию на чистых данных и сверяем фактический эффект к базе 11 301 ₽. Отдельной опцией (M3-03) аккуратно оставляем возможность подключить аудиобейджи, только если команда сама захочет усилить разбор живых диалогов поверх работающего цикла.">
-  <header class="header">
-    <h1 class="title">План · Месяц 3: закрепление цикла, мотивация и сверка</h1>
-    <p class="subtitle">Оцениваем самостоятельность управляющих, запускаем новую мотивацию на чистых данных и сверяем рост к базе.</p>
-  </header>
-  <div class="content">
-    <div class="table-card plan-tbl" style="padding:16px 16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Код</th>
-            <th>Принятый результат к концу Месяца 3</th>
-            <th>Ответственные</th>
-            <th>Как подтверждаем результат</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pcode">M3-01</span></td>
-            <td>Проведена честная оценка самостоятельности управляющих по итогам 6-8 недель еженедельного цикла разборов</td>
-            <td>Руководитель, Бизнес-технолог</td>
-            <td>Листы оценки по 4 критериям (цифры, задача, разбор, повторная проверка)</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M3-02</span></td>
-            <td>Согласована и запущена обновленная система мотивации на чистых данных 1С (привязка к управляемым показателям)</td>
-            <td>Руководитель, управляющие, Бизнес-технолог</td>
-            <td>Утвержденные правила, ознакомление команды и тестовый расчет начислений</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M3-03</span></td>
-            <td>Опционально: по готовности команды можем подключить аудиобейджи на 1-2 сменах для точечного разбора диалогов в зале</td>
-            <td>Управляющие, замдиректора, Аналитик</td>
-            <td>Согласованный чек-лист диалогов и первые точечные разборы (по запросу сети)</td>
-          </tr>
-          <tr>
-            <td><span class="pcode">M3-04</span></td>
-            <td>Сверен фактический финансовый эффект к стартовой базе 11 301 ₽, проверены пороги KPI (12/13 тыс. ₽) и утвержден план на квартал</td>
-            <td>Руководитель, ИТ/1С, Аналитик</td>
-            <td>Итоговый отчет до/после (доход/кл, валовая прибыль) и план масштабирования</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  <p class="takeaway">Итог 90 дней: система работает руками вашей команды, а ставка растет только по факту 1С.</p>
-  <footer class="foot"></footer><span class="page"></span>
-</section>
-
-<!-- SLIDE 20: NETWORK-WIDE COMMERCIAL STEPS -->
-<section class="slide" data-title="Сначала растет ваша прибыль, потом наша ставка" data-notes="Все суммы за месяц по 11 стационарным салонам. Выручка на ступени = порог × расчетный месячный поток. Прирост выручки = выручка ступени минус фактическая средняя выручка за январь-сентябрь 2026. Прирост валовой = прирост выручки × 70% (допущение; не чистая прибыль). Ставки 15 / 20 / 25 / 30 / 35 / 40 тыс. ₽ на салон сохранены и показаны общим бюджетом сети. Аналитик и бизнес-технолог входят в ставку. Условия пилота 1-3 салона обсуждаются отдельно.">
-  <header class="header">
-    <h1 class="title">Сначала растет ваша прибыль, потом наша ставка</h1>
-    <p class="subtitle">Вся сеть: 11 салонов. Выручка от очков, прирост валовой прибыли и ставка за месяц.</p>
+    <h1 class="title">В качестве пилотного проекта предлагаем работу за KPI</h1>
+    <p class="subtitle">Сначала растет ваша прибыль, потом наша ставка: прирост валовой прибыли и ставка на 11 салонов за месяц.</p>
   </header>
   <div class="content" style="gap:16px">
-    <div class="table-card rate-chart-card">
-      <div class="rate-now">
-        <div class="rn-box"><span>Ставка сейчас</span><b>15 тыс. ₽</b><small id="rnNow">на салон · 165 тыс. ₽ в месяц на сеть</small></div>
-        <div class="rn-arrow">→</div>
-        <div class="rn-box"><span>На ступени 5</span><b>40 тыс. ₽</b><small id="rnTop">на салон · 440 тыс. ₽ в месяц на сеть</small></div>
-        <p class="rn-note" id="rnNote"></p>
-      </div>
-      <div class="rate-legend">
+    <div class="table-card rate-chart-card" style="padding:18px 22px 14px">
+      <div class="rate-legend" style="margin-bottom:6px">
         <div class="rate-series">
           <span><b class="rate-gp-key"></b>Прирост валовой прибыли сети</span>
-          <span><b class="rate-fee-key"></b>Наша ставка на всю сеть</span>
+          <span><b class="rate-fee-key"></b>Наша ставка на 11 салонов</span>
         </div>
-        <span>Пороги ступеней: выручка на целевого клиента</span>
+        <span>Порог ступени: доход на целевого клиента</span>
       </div>
-      <svg class="rate-chart" id="networkRateChart" viewBox="0 0 1140 315" role="img" aria-labelledby="networkRateTitle networkRateDesc"></svg>
-      <p class="rate-caption">За год доход на клиента растет с 11,3 до 17,3 тыс. ₽, ступени проходим одну за другой. Расчет при 2 118 целевых обращениях в месяц и марже прироста 70%.</p>
+      <svg class="rate-chart" id="networkRateChart" viewBox="0 0 1140 346" role="img" aria-labelledby="networkRateTitle networkRateDesc"></svg>
+      <p class="rate-caption" style="margin-top:6px">Вся сеть (11 салонов) · 2 118 целевых клиентов в месяц · взвешенная маржа прироста 68,2% по 1С.</p>
     </div>
   </div>
-  <p class="takeaway">Ставка меняется только после фактического достижения следующего порога.</p>
+  <p class="takeaway" id="rateTakeaway">Ставка растет только после достижения порога - на ступени 5 это 5% от прироста валовой прибыли.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 16: APPENDIX - 11 SALONS PASSPORT -->
-<section class="slide" data-title="Приложение: паспорт 11 салонов и СпектрВыезд" data-notes="Справочный слайд для вопросов по конкретным филиалам (янв-сен 2026). Спектр 4 и А.Петрова: проверить 113 и 75 своих заказов вне 02 (с ними 75,5% и 77,0%). СпектрВыезд: 667 рецептов, 18,0%, 155 заказов (1,35 млн ₽).">
+<!-- SLIDE 19: COMMERCIAL PROPOSAL - CONDITIONS & RULES -->
+<section class="slide" data-title="Коммерческое предложение: условия и правила работы" data-notes="Ключевой коммерческий слайд: состав базовой ставки 165 тыс. ₽/мес. (15 тыс. ₽/салон за все 11 салонов), честное условие по технастройке и интеграции 1С и 3 простых правила пересчета ставки. Технастройка и интеграция 1С - отдельный этап: на старте сразу оцениваем готовность выгрузки; если интеграция проходит быстро и не требует больших доработок - без отдельного счета; если доработки нужны - заранее согласуем объем и выставляем отдельный счет.">
   <header class="header">
-    <h1 class="title">Приложение: паспорт 11 салонов и СпектрВыезд</h1>
+    <h1 class="title">Коммерческое предложение: условия и правила работы</h1>
+    <p class="subtitle">Стартуем сразу на всех 11 салонах - технастройка и интеграция 1С оцениваются на старте отдельным этапом.</p>
+  </header>
+  <div class="content" style="gap:15px">
+    <div class="kp-bar">
+      <div class="kp-bar-box">
+        <div>
+          <span>Базовый старт · 11 салонов</span>
+          <strong>165 000 ₽ / мес.</strong>
+        </div>
+        <small>15 000 ₽ за салон · доступ к Оптимайзеру, аналитик, бизнес-технолог и координатор в ставке.</small>
+      </div>
+      <div class="kp-bar-box light">
+        <div>
+          <span>Переход на новую ступень</span>
+          <strong>Только после роста</strong>
+        </div>
+        <small>На 1-й ступени (12&nbsp;600&nbsp;₽) прирост валовой прибыли +1,9&nbsp;млн&nbsp;₽/мес. при ставке 220&nbsp;тыс.&nbsp;₽.</small>
+      </div>
+    </div>
+
+    <div class="kp-cols">
+      <div class="kp-box">
+        <h3>Условия и интеграция 1С</h3>
+        <ul>
+          <li><strong>Все 11 салонов сразу (15-40 тыс. ₽ / салон):</strong> ежедневная сводка Оптимайзера, единые стандарты и сопровождение нашей команды.</li>
+          <li><strong>Технастройка и интеграция 1С - отдельный этап:</strong> на старте оцениваем готовность выгрузки; если настройка быстрая - без отдельного счета, при сложных доработках выставляем счет отдельно.</li>
+          <li><strong>Отдельный срез собственнику:</strong> короткая регулярная сводка по доходу на клиента, задачам и ступеням без погружения в текучку.</li>
+        </ul>
+      </div>
+
+      <div class="kp-box safe">
+        <h3>Правила пересчета ставки</h3>
+        <ul>
+          <li><strong>Повышение только постфактум:</strong> переходим на следующую ступень со следующего месяца после закрытия факта и совместной сверки.</li>
+          <li><strong>Откат при спаде 2 месяца подряд:</strong> если доход на клиента два месяца подряд ниже оплачиваемой ступени, ставка снижается обратно.</li>
+          <li><strong>Пауза при сбое данных:</strong> если выгрузка 1С работает некорректно, пересмотр ставки ставится на паузу до полной сверки.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway">Нет роста дохода на клиента - платите базовые 165 тыс. ₽ за все 11 салонов.</p>
+  <footer class="foot"></footer><span class="page"></span>
+</section>
+
+<!-- SLIDE 20: APPENDIX 1 - 11 SALONS PASSPORT -->
+<section class="slide" id="app-passport" data-title="Приложение 1: паспорт 11 салонов и СпектрВыезд" data-notes="Справочный слайд для вопросов по конкретным филиалам (янв-сен 2026). Спектр 4 и А.Петрова: проверить 113 и 75 своих заказов вне 02 (с ними 75,5% и 77,0%). СпектрВыезд: 667 рецептов, 18,0%, 155 заказов (1,35 млн ₽).">
+  <header class="header">
+    <h1 class="title">Приложение 1: паспорт 11 салонов и СпектрВыезд</h1>
     <p class="subtitle">Справочная таблица за январь - сентябрь 2026, сортировка по доходу на целевого клиента.</p>
   </header>
   <div class="content">
@@ -1759,23 +1852,200 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
           <tr><th>Салон (янв - сен 2026)</th><th class="num">Клиентов</th><th class="num">Доход/кл</th><th class="num">Свой чек</th><th class="num">Мимо каб.</th><th class="num">Готовые</th><th class="num">Конв. рец.</th><th class="num">40+ ВТЛ</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Спектр Галактика (11)</strong></td><td class="num">1 436</td><td class="num"><strong class="green">19 894 ₽</strong></td><td class="num">27 970 ₽</td><td class="num">19,5%</td><td class="num">3,0%</td><td class="num">71,0%</td><td class="num"><strong>50,6%</strong></td></tr>
-          <tr><td><strong>Спектр 3 (Ленина 42)</strong></td><td class="num">1 491</td><td class="num"><strong class="green">17 316 ₽</strong></td><td class="num">25 168 ₽</td><td class="num">28,6%</td><td class="num">4,5%</td><td class="num">73,6%</td><td class="num"><strong>46,5%</strong></td></tr>
-          <tr><td>Спектр 5 (Молодежная 56)</td><td class="num">1 210</td><td class="num">11 907 ₽</td><td class="num">18 666 ₽</td><td class="num">29,4%</td><td class="num">8,6%</td><td class="num">68,9%</td><td class="num">31,5%</td></tr>
-          <tr><td>Спектр 9 (Семенова)</td><td class="num">1 034</td><td class="num">11 575 ₽</td><td class="num">16 677 ₽</td><td class="num">30,6%</td><td class="num">6,2%</td><td class="num">72,4%</td><td class="num">26,7%</td></tr>
-          <tr><td>Спектр (Ленина 118)</td><td class="num">2 359</td><td class="num">11 177 ₽</td><td class="num">16 527 ₽</td><td class="num">32,7%</td><td class="num">8,3%</td><td class="num">74,3%</td><td class="num">27,2%</td></tr>
-          <tr><td>Спектр 2 (Балтийская 38)</td><td class="num">2 677</td><td class="num">10 211 ₽</td><td class="num">14 779 ₽</td><td class="num"><strong>39,4%</strong></td><td class="num">5,3%</td><td class="num">71,4%</td><td class="num">19,3%</td></tr>
-          <tr><td>Спектр 4 (Попова 51)*</td><td class="num">2 038</td><td class="num">9 924 ₽</td><td class="num">15 122 ₽</td><td class="num">27,0%</td><td class="num">7,6%</td><td class="num">67,4%*</td><td class="num">31,0%</td></tr>
+          <tr><td><strong>Спектр Галактика (11)</strong></td><td class="num">1 436</td><td class="num"><strong class="green">19 894 ₽</strong></td><td class="num">27 970 ₽</td><td class="num">19,5%</td><td class="num">3,0%</td><td class="num">71,0%</td><td class="num"><strong>50,1%</strong></td></tr>
+          <tr><td><strong>Спектр 3 (Ленина 42)</strong></td><td class="num">1 491</td><td class="num"><strong class="green">17 316 ₽</strong></td><td class="num">25 168 ₽</td><td class="num">28,6%</td><td class="num">4,5%</td><td class="num">73,6%</td><td class="num"><strong>46,1%</strong></td></tr>
+          <tr><td>Спектр 5 (Молодежная 56)</td><td class="num">1 210</td><td class="num">11 907 ₽</td><td class="num">18 666 ₽</td><td class="num">29,4%</td><td class="num">8,6%</td><td class="num">68,9%</td><td class="num">28,9%</td></tr>
+          <tr><td>Спектр 9 (Семенова)</td><td class="num">1 034</td><td class="num">11 575 ₽</td><td class="num">16 677 ₽</td><td class="num">30,6%</td><td class="num">6,2%</td><td class="num">72,4%</td><td class="num">24,7%</td></tr>
+          <tr><td>Спектр (Ленина 118)</td><td class="num">2 359</td><td class="num">11 177 ₽</td><td class="num">16 527 ₽</td><td class="num">32,7%</td><td class="num">8,3%</td><td class="num">74,3%</td><td class="num">26,5%</td></tr>
+          <tr><td>Спектр 2 (Балтийская 38)</td><td class="num">2 677</td><td class="num">10 211 ₽</td><td class="num">14 779 ₽</td><td class="num"><strong>39,4%</strong></td><td class="num">5,3%</td><td class="num">71,4%</td><td class="num">18,3%</td></tr>
+          <tr><td>Спектр 4 (Попова 51)*</td><td class="num">2 038</td><td class="num">9 924 ₽</td><td class="num">15 122 ₽</td><td class="num">27,0%</td><td class="num">7,6%</td><td class="num">67,4%*</td><td class="num">29,8%</td></tr>
           <tr><td>Спектр 8 (Сиреневая)</td><td class="num">1 457</td><td class="num">9 703 ₽</td><td class="num">15 073 ₽</td><td class="num">28,7%</td><td class="num">6,3%</td><td class="num">65,0%</td><td class="num"><strong>15,3%</strong></td></tr>
-          <tr><td>Спектр 6 (Георгиева 44)</td><td class="num">1 402</td><td class="num">8 937 ₽</td><td class="num">14 040 ₽</td><td class="num">29,1%</td><td class="num"><strong>11,5%</strong></td><td class="num">66,8%</td><td class="num">24,4%</td></tr>
-          <tr><td>Спектр 7 (Красногвардейская, 14)</td><td class="num">2 698</td><td class="num">8 836 ₽</td><td class="num">11 659 ₽</td><td class="num">21,5%</td><td class="num">5,4%</td><td class="num"><strong>81,6%</strong></td><td class="num">19,3%</td></tr>
-          <tr><td>Спектр А.Петрова (10)*</td><td class="num">1 262</td><td class="num">8 116 ₽</td><td class="num">12 808 ₽</td><td class="num">26,1%</td><td class="num"><strong>13,1%</strong></td><td class="num">67,3%*</td><td class="num">21,8%</td></tr>
-          <tr style="background:rgba(24,73,198,0.08)"><td><strong>Итого 11 стационарных</strong></td><td class="num"><strong>19 064</strong></td><td class="num"><strong class="blue">11 301 ₽</strong></td><td class="num"><strong>16 655 ₽</strong></td><td class="num"><strong>28,8%</strong></td><td class="num"><strong>7,0%</strong></td><td class="num"><strong>71,8%</strong></td><td class="num"><strong>27,7%</strong></td></tr>
+          <tr><td>Спектр 6 (Георгиева 44)</td><td class="num">1 402</td><td class="num">8 937 ₽</td><td class="num">14 040 ₽</td><td class="num">29,1%</td><td class="num"><strong>11,5%</strong></td><td class="num">66,8%</td><td class="num">22,8%</td></tr>
+          <tr><td>Спектр 7 (Красногвардейская, 14)</td><td class="num">2 698</td><td class="num">8 836 ₽</td><td class="num">11 659 ₽</td><td class="num">21,5%</td><td class="num">5,4%</td><td class="num"><strong>81,6%</strong></td><td class="num">18,2%</td></tr>
+          <tr><td>Спектр А.Петрова (10)*</td><td class="num">1 262</td><td class="num">8 116 ₽</td><td class="num">12 808 ₽</td><td class="num">26,1%</td><td class="num"><strong>13,1%</strong></td><td class="num">67,3%*</td><td class="num">19,4%</td></tr>
+          <tr style="background:rgba(24,73,198,0.08)"><td><strong>Итого 11 стационарных</strong></td><td class="num"><strong>19 064</strong></td><td class="num"><strong class="blue">11 301 ₽</strong></td><td class="num"><strong>16 655 ₽</strong></td><td class="num"><strong>28,8%</strong></td><td class="num"><strong>7,0%</strong></td><td class="num"><strong>71,8%</strong></td><td class="num"><strong>26,6%</strong></td></tr>
         </tbody>
       </table>
     </div>
   </div>
   <p class="takeaway subtle">*Спектр 4 и А.Петрова: проверить 113 и 75 заказов вне 02 (с ними 75,5% и 77,0%). СпектрВыезд отдельно: 667 рец., 18,0%, 1,35 млн ₽.</p>
+  <footer class="foot"></footer><span class="page"></span>
+</section>
+
+<!-- SLIDE 21: APPENDIX 2 - DETAILED 90-DAY PLAN · MONTH 1 -->
+<section class="slide" id="app-m1" data-title="Приложение 2: детальный план · Месяц 1" data-notes="Детализированный план Месяца 1: технастройка и интеграция 1С, запуск бизнес-процессов рекомендации и продажи ВТЛ, возврата ушедших на 2-й и 7-й день и передачи клиента от врача продавцу, плюс цикл по понедельникам в Оптимайзере. Мотивацию в М1 не меняем.">
+  <header class="header">
+    <div class="apx-head-row">
+      <div>
+        <h1 class="title">Приложение 2: Месяц 1 · интеграция, ВТЛ и возврат</h1>
+        <p class="subtitle">Недели 1-2: технастройка 1С и сводка · Недели 3-4: старт ВТЛ, возврата ушедших и цикла.</p>
+      </div>
+      <button type="button" class="jump-back" data-goto-id="plan-90">← К плану 90 дней</button>
+    </div>
+  </header>
+  <div class="content">
+    <div class="table-card plan-tbl" style="padding:14px 16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Код</th>
+            <th>Бизнес-процесс и принятый результат к концу Месяца 1</th>
+            <th>Ответственные</th>
+            <th>Как подтверждаем результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pcode">M1-01</span></td>
+            <td><strong>Технастройка и интеграция 1С:</strong> настроен ежедневный обмен (ID в готовых, поле рекомендации, сверка Сп4 и А.Петрова) и сводка по ключевым метрикам</td>
+            <td>ИТ/1С «Спектр», Аналитик</td>
+            <td>Согласованная схема обмена и живая сводка по 11 салонам</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M1-02</span></td>
+            <td><strong>Рекомендация и продажа ВТЛ:</strong> утверждены 6 линеек и запущен возрастной протокол (40+, дети-миопы, 18-39) во всех 11 салонах по опыту Галактики и Сп3</td>
+            <td>Замдиректора, врачи-лидеры, Бизнес-технолог</td>
+            <td>Утвержденный протокол и еженедельный срез доли ВТЛ по врачам</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M1-03</span></td>
+            <td><strong>Возврат ушедших:</strong> запущен обязательный контакт по рецептам без заказа на 2-й и 7-й день (Битрикс24 / телефония)</td>
+            <td>Админы / КЦ, управляющие, Аналитик</td>
+            <td>Журнал перезвонов и отчет воронки: звонки -> записи -> заказы</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M1-04</span></td>
+            <td><strong>Передача клиента от врача продавцу:</strong> стандартизирована передача с рекомендацией в зал во всех 11 салонах</td>
+            <td>Управляющие, врачи, продавцы, Бизнес-технолог</td>
+            <td>Согласованный стандарт, дата оформления заказа в 1С и рост конверсии рецепт -> заказ</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M1-05</span></td>
+            <td><strong>Еженедельный цикл:</strong> запущены планерки по понедельникам в Оптимайзере и разобрана текущая система оплаты (без изменений в М1)</td>
+            <td>Руководитель, управляющие, Бизнес-технолог</td>
+            <td>Задачи в Оптимайзере с проверкой через 7 дней и калькулятор оплаты</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="takeaway">Итог Месяца 1: интеграция 1С, рабочий цикл по понедельникам и старт ВТЛ и возврата ушедших.</p>
+  <footer class="foot"></footer><span class="page"></span>
+</section>
+
+<!-- SLIDE 22: APPENDIX 3 - DETAILED 90-DAY PLAN · MONTH 2 -->
+<section class="slide" id="app-m2" data-title="Приложение 3: детальный план · Месяц 2" data-notes="Детализированный план Месяца 2: запускаем бизнес-процессы перевода с чужим рецептом и с готовых очков на проверку зрения, закрепляем ВТЛ и передачу клиента во всех 11 салонах, развиваем отстающих сотрудников через индивидуальные планы развития, запускаем обзвон 2-летней базы и при необходимости оцениваем корректировки мотивации.">
+  <header class="header">
+    <div class="apx-head-row">
+      <div>
+        <h1 class="title">Приложение 3: Месяц 2 · перевод в кабинет и развитие</h1>
+        <p class="subtitle">Внедряем перевод с чужим рецептом и готовых очков на проверку зрения, закрепляем ВТЛ и развиваем команду.</p>
+      </div>
+      <button type="button" class="jump-back" data-goto-id="plan-90">← К плану 90 дней</button>
+    </div>
+  </header>
+  <div class="content">
+    <div class="table-card plan-tbl" style="padding:14px 16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Код</th>
+            <th>Бизнес-процесс и принятый результат к концу Месяца 2</th>
+            <th>Ответственные</th>
+            <th>Как подтверждаем результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pcode">M2-01</span></td>
+            <td><strong>Перевод с чужим рецептом на проверку зрения:</strong> правило бесплатной проверки для заказов «со слов / по старым» (1 435 зак.) и перепроверки чужих рецептов</td>
+            <td>Управляющие, продавцы, Бизнес-технолог</td>
+            <td>Стандарт приглашения в кабинет и снижение доли заказов мимо кабинета</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M2-02</span></td>
+            <td><strong>Перевод с готовых очков на проверку зрения:</strong> введена стартовая линейка индивидуальных и приглашение покупателей готовых в кабинет (А.Петрова, Сп6)</td>
+            <td>Замдиректора, управляющие, Бизнес-технолог</td>
+            <td>Утвержденная линейка, чек-лист и снижение доли готовых очков в 1С</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M2-03</span></td>
+            <td><strong>Закрепление ВТЛ и передачи продавцу:</strong> разбор отклонений по всем 11 салонам и донастройка протокола сложных линз и передачи в зал</td>
+            <td>Замдиректора, управляющие, Бизнес-технолог</td>
+            <td>Еженедельный рост доли ВТЛ и конверсии «рецепт -> заказ» по сети</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M2-04</span></td>
+            <td><strong>Развитие сотрудников и база:</strong> индивидуальные планы развития в Оптимайзере по отстающим сменам + старт обзвона неактивной базы 12+ мес. (9 569+ клиентов)</td>
+            <td>Управляющие, КЦ, Аналитик</td>
+            <td>Закрытые планы развития со сдвигом за 7 дней и отчет возврата базы</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M2-05</span></td>
+            <td><strong>Аудит мотивации (при необходимости):</strong> проверяем, не мешает ли текущая оплата росту ВТЛ, и при запросе готовим проект корректировок</td>
+            <td>Руководитель, замдиректора, Бизнес-технолог</td>
+            <td>Вывод по текущей оплате и (при необходимости) проект правок</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="takeaway">Итог Месяца 2: все 4 бизнес-процесса работают в зале, сокращается разброс между сотрудниками.</p>
+  <footer class="foot"></footer><span class="page"></span>
+</section>
+
+<!-- SLIDE 24: APPENDIX 4 - DETAILED 90-DAY PLAN · MONTH 3 -->
+<section class="slide" id="app-m3" data-title="Приложение 4: детальный план · Месяц 3" data-notes="Детализированный план Месяца 3: закрепляем все 4 бизнес-процесса по сети, при необходимости запускаем скорректированную мотивацию и официально переводим команду «Спектра» на самостоятельное управление циклом в Оптимайзере (наше операционное участие сокращается до поддерживающего контура). Сверяем фактический эффект к стартовой базе 11 301 ₽ и пороги KPI 12 600 / 13 800 ₽.">
+  <header class="header">
+    <div class="apx-head-row">
+      <div>
+        <h1 class="title">Приложение 4: Месяц 3 · самостоятельное управление</h1>
+        <p class="subtitle">Закрепляем все 4 процесса, переводим команду на самостоятельное ведение цикла и сверяем рост.</p>
+      </div>
+      <button type="button" class="jump-back" data-goto-id="plan-90">← К плану 90 дней</button>
+    </div>
+  </header>
+  <div class="content">
+    <div class="table-card plan-tbl" style="padding:16px 16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Код</th>
+            <th>Бизнес-процесс и принятый результат к концу Месяца 3</th>
+            <th>Ответственные</th>
+            <th>Как подтверждаем результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pcode">M3-01</span></td>
+            <td><strong>Аудит всех 4 бизнес-процессов:</strong> проверено стабильное соблюдение стандартов входа, возврата, передачи продавцу и ВТЛ во всех 11 салонах</td>
+            <td>Замдиректора, управляющие, Бизнес-технолог</td>
+            <td>Контрольный срез по 11 салонам и карта соблюдения стандартов</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M3-02</span></td>
+            <td><strong>Мотивация (при необходимости):</strong> если принято решение об обновлении - запускаем скорректированные правила оплаты на чистых данных 1С</td>
+            <td>Руководитель, управляющие, Бизнес-технолог</td>
+            <td>Решение по оплате и (при запуске) расчет начислений</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M3-03</span></td>
+            <td><strong>Переход на самостоятельное управление:</strong> оценка управляющих по 4 критериям за 6-8 недель; команда ведет цикл сама (опция: аудиобейджи по запросу)</td>
+            <td>Руководитель, управляющие, Бизнес-технолог</td>
+            <td>Листы оценки самостоятельности (цифры, задача, разбор, проверка)</td>
+          </tr>
+          <tr>
+            <td><span class="pcode">M3-04</span></td>
+            <td><strong>Сверка эффекта 90 дней:</strong> замерен рост дохода на клиента к базе 11&nbsp;301&nbsp;₽, проверены пороги KPI (12&nbsp;600 / 13&nbsp;800&nbsp;₽) и утвержден план квартала</td>
+            <td>Руководитель, ИТ/1С, Аналитик</td>
+            <td>Итоговый отчет до/после (доход/кл, валовая прибыль) и план на квартал</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="takeaway">Итог 90 дней: команда перешла на самостоятельное управление, а ставка растет только вместе с доходом.</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
@@ -1800,31 +2070,31 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
     "externalRxOrders": 458.7778,
     "externalRxCheck": 10757.25,
     "mklBuyers": 0,
-    "eligibleVtlOrders": 1091.0,
-    "ordinaryCheck": 6500.0,
-    "vtlCheck": 23500.0,
+    "eligibleVtlOrders": 1090.8889,
+    "ordinaryCheck": 6566.63,
+    "vtlCheck": 23658.41,
     "missedCalls": 0,
     "acceptedCalls": 0,
     "clientBaseAnnual": 0,
     "attendance": 0.8
   },
   "targets": {
-    "conversion": 84.5,
+    "conversion": 85,
     "ready": 75,
     "externalRx": 75,
     "mkl": 0,
-    "vtl": 34.89,
+    "vtl": 37,
     "missed": 0,
     "accepted": 0,
     "base": 0,
     "relatives": 0
   },
-  "grossMargin": 0.7,
+  "grossMargin": 0.682,
   "monthlyCosts": 165000,
   "months": 12,
   "baseFlowMonthly": 2118.2222,
   "baseRevenueMonthly": 23937323.74,
-  "notes": "Единый периметр: 11 стационарных салонов (без СпектрВыезд и Южный), янв-сен 2026, год = x12/9 (по 2025 г. факт 1,355 - коэффициент слегка консервативен). Валовая маржа своих заказов 71,74% (товарная без услуг 70,49%), до ФОТ, налогов, брака и аренды. ВП по готовым и чужим - оценка по 71,74%. Поток 19 064 (19 802 по всей сети) - расчетный, не уникальные физлица."
+  "notes": "Единый периметр: 11 стационарных салонов (без СпектрВыезд и Южный), янв-сен 2026, год = x12/9 (по 2025 г. факт 1,355 - коэффициент слегка консервативен). Валовая маржа своих заказов 71,74% (товарная без услуг 70,49%), приростная маржа ВТЛ-линз 64,98%; взвешенная маржа прироста в модели 68,2% (до ФОТ, налогов, брака и аренды). ВТЛ посчитаны по единой методике (9 818 заказов «Наших новых» с ДР, без бифокалов FT28). Поток 19 064 (19 802 по всей сети) - расчетный, не уникальные физлица."
 }
 </script>
 <!-- FINANCE_ENGINE_START -->
@@ -1950,16 +2220,18 @@ const names = {
   vtl: 'Сложные линзы (ВТЛ)',
   interaction: 'Взаимное усиление'
 };
-// Linear growth: +1/12 of the way to the year-end target every month, no plateau.
-// Seasonality of order flow: mean of calendar-2025 and last-12-months (Oct 2025 - Sep 2026) indices, Jan..Dec, mean = 1.
-const SEASON = [0.91, 0.95, 0.96, 0.90, 0.85, 0.80, 1.06, 1.12, 1.07, 1.12, 1.11, 1.15];
-const PLAN_WEIGHTS = Array.from({length: 12}, (_, i) => (i + 1) / 12);
+// True revenue seasonality of individual glasses (11 stationary salons, mean of 2025 & LTM Oct 2025 - Sep 2026), sum = 12.00.
+const SEASON = [0.89, 0.99, 0.98, 0.93, 0.93, 0.85, 1.07, 1.22, 1.12, 1.01, 0.98, 1.03];
+// Ramp aligned with 90-day implementation plan (Slides 17, 21-22):
+// M1: W1-2 = 1C integration, W3-4 = start of VTL & conversion (4% of target); ready & externalRx start in M2 (0% in M1).
+const RAMP_M1 = [0.04, 2/12, 3/12, 4/12, 5/12, 6/12, 7/12, 8/12, 9/12, 10/12, 11/12, 1.0];
+const RAMP_M2 = [0.0, 1/11, 2/11, 3/11, 4/11, 5/11, 6/11, 7/11, 8/11, 9/11, 10/11, 1.0];
 
 const baseFlow = config.baseFlowMonthly;
 const baseRev = config.baseRevenueMonthly;
 const basePerClient = baseRev / baseFlow;
-// Фактическая доля сложных линз в «Наших новых» с датой рождения: 2 714 из 9 819 заказов (янв-сен 2026).
-const VTL_BASE_SHARE = 2714 / 9819;
+// Фактическая доля сложных линз в «Наших новых» с датой рождения (без бифокалов FT28): 2 649 из 9 818 заказов (янв-сен 2026).
+const VTL_BASE_SHARE = 2649 / 9818;
 const scaleBranches = config.branches;
 let values = F.preset(config, 1, 'all');
 let returnFocus = null;
@@ -1982,6 +2254,7 @@ function stepForClientAvg(avg) {
 }
 
 renderNetworkRates();
+renderPlan();
 const sliders = document.getElementById('sliders');
 const activeIds = ['conversion', 'externalRx', 'ready', 'vtl'];
 activeIds.forEach(id => {
@@ -2043,9 +2316,15 @@ function signedMln(x, d = 2) {
 function renderPlan() {
   const k = scaleBranches / config.branches;
   const baseValues = F.preset(config, 0, 'all');
-  const timeline = PLAN_WEIGHTS.map(w => ({ values: Object.fromEntries(
-    Object.entries(baseValues).map(([id, start]) => [id, w === 1 ? values[id] : start + (values[id] - start) * w])
-  ) }));
+  const planTarget = targetValues;
+  const timeline = Array.from({length: 12}, (_, i) => ({
+    values: Object.fromEntries(
+      Object.entries(baseValues).map(([id, start]) => {
+        const w = (id === 'ready' || id === 'externalRx') ? RAMP_M2[i] : RAMP_M1[i];
+        return [id, w === 1 ? planTarget[id] : start + (planTarget[id] - start) * w];
+      })
+    )
+  }));
   const year = F.timeline({ ...config, timeline });
   const funnelBody = document.getElementById('planTableBody');
   const financialBody = document.getElementById('planFinancialBody');
@@ -2053,11 +2332,11 @@ function renderPlan() {
   for (const body of [flowBody, funnelBody, financialBody]) {
     body.querySelectorAll('tr:not(.plan-group-row)').forEach(tr => tr.remove());
   }
-  const rNow = F.calculate(config, values);
+  const rNow = F.calculate(config, planTarget);
   const stepNow = stepForClientAvg(basePerClient + rNow.revenue / baseFlow);
   document.getElementById('planScaleLabel').textContent =
-    'Вся сеть, 11 салонов · ' + (stepNow.threshold === 0 ? 'Старт' : stepNow.name + ' · ' + money(stepNow.threshold) + ' на клиента') +
-    ' · база: средняя выручка за месяц по данным янв.-сен. 2026 × 12, сезонность потока по заказам 2025-2026.';
+    '11 салонов · ' + (stepNow.threshold === 0 ? 'Старт' : stepNow.name + ' (' + money(stepNow.threshold) + '/кл)') +
+    ' · база янв.-сен. 2026 × 12, сезонность выручки 2025-2026; М2 - перевод в кабинет.';
 
   function row(body, label, entries, className = '') {
     const tr = document.createElement('tr');
@@ -2079,11 +2358,11 @@ function renderPlan() {
     ['conversion', 'Рецепт → заказ'],
     ['vtl', 'Доля сложных линз (ВТЛ)']
   ];
-  row(flowBody, 'Сезонный индекс потока', SEASON.map(x => num(x, 2)));
+  row(flowBody, 'Сезонный индекс выручки', SEASON.map(x => num(x, 2)));
   [...flowBody.rows[flowBody.rows.length - 1].cells].slice(1).forEach((td, i) => {
     td.className = SEASON[i] >= 1.05 ? 'season-hi' : SEASON[i] <= 0.9 ? 'season-lo' : '';
   });
-  row(flowBody, 'Целевых клиентов, чел.', SEASON.map(x => num(baseFlow * x * k, 0)));
+  row(flowBody, 'Базовая выручка, млн ₽', SEASON.map(x => num(baseRev * x * k / 1e6, 2)));
   for (const [id, label] of indicators) {
     row(funnelBody, label, timeline.map(m => pct(id === 'vtl' ? VTL_BASE_SHARE * 100 + m.values[id] : m.values[id])));
   }
@@ -2104,6 +2383,20 @@ function renderPlan() {
     yearRev === 0 ? 'Если показатели не меняются, прироста выручки и валовой прибыли нет.' :
     'За год: ' + num((annualBase + yearRev) * k / 1e6, 1) + ' млн ₽ выручки (' +
     signedMln(yearRev * k, 1) + ' млн ₽ к базе) и ' + signedMln(yearGp * k, 1) + ' млн ₽ валовой прибыли.';
+
+  const lastRow = year.rows[year.rows.length - 1];
+  const lastVals = timeline[timeline.length - 1].values;
+  const b15Growth = document.getElementById('b15Growth');
+  if (b15Growth) {
+    b15Growth.textContent = (growth > 0 ? '+' : '') + pct(growth);
+    document.getElementById('b15Money').textContent =
+      signedMln(yearRev * k, 1) + ' млн выр. · ' + signedMln(yearGp * k, 1) + ' млн ВП';
+    document.getElementById('b15PerClient').textContent = money((baseRev + lastRow.revenue) / baseFlow);
+    document.getElementById('b15Ready').textContent = 'до ' + pct(lastVals.ready);
+    document.getElementById('b15Ext').textContent = 'до ' + pct(lastVals.externalRx);
+    document.getElementById('b15Conv').textContent = pct(config.baseline.conversion * 100) + ' → ' + pct(lastVals.conversion);
+    document.getElementById('b15Vtl').textContent = pct(VTL_BASE_SHARE * 100) + ' → ' + pct(VTL_BASE_SHARE * 100 + lastVals.vtl);
+  }
 }
 
 function renderNetworkRates() {
@@ -2113,13 +2406,13 @@ function renderNetworkRates() {
     const growth = revenue - baseRev;
     return { ...st, revenue, growth, gp: growth * config.grossMargin, fee: st.rate * config.branches };
   });
-  const left = 60, right = 1128, top = 27, bottom = 236, barW = 40;
+  const left = 60, right = 1128, top = 34, bottom = 282, barW = 44;
   const step = 2e6;
   const max = step * Math.max(1, Math.ceil(Math.max(...points.map(p => Math.max(p.gp, p.fee))) / step));
   const y = value => bottom - value / max * (bottom - top);
   const tags = [
     '<title id="networkRateTitle">Прирост валовой прибыли и ставка по ступеням</title>',
-    '<desc id="networkRateDesc">Зеленые столбцы показывают прирост валовой прибыли, синие - ставку на 11 салонов в месяц. Все столбцы на одной шкале. Под каждой парой показана выручка от очков на этой ступени.</desc>'
+    '<desc id="networkRateDesc">Зеленые столбцы показывают прирост валовой прибыли, синие - ставку на 11 салонов в месяц. Все столбцы на одной шкале.</desc>'
   ];
   for (let v = 0; v <= max; v += step) {
     tags.push(`<line x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#DFE7F1' : '#9EACC4'}"/>`);
@@ -2127,21 +2420,21 @@ function renderNetworkRates() {
   }
   points.forEach((p, i) => {
     const center = left + (i + 0.5) * (right - left) / points.length;
-    const profitX = center - 41, feeX = center + 41;
-    const bar = (kind, x, value, color, label) => `<rect data-kind="${kind}" data-value="${value}" x="${x - barW / 2}" y="${y(value)}" width="${barW}" height="${bottom - y(value)}" rx="3" fill="${color}"/><text x="${x}" y="${y(value) - 7}" text-anchor="middle" class="rate-label" fill="${kind === 'gp' ? '#0F766E' : '#1849C6'}">${label}</text>`;
-    tags.push(`<g data-rate-index="${i}"><title>${p.name}: выручка ${money(p.revenue)}, прирост валовой прибыли ${money(p.gp)}, ставка ${money(p.fee)}</title>`);
+    const profitX = center - 42, feeX = center + 42;
+    const bar = (kind, x, value, color, label) => `<rect data-kind="${kind}" data-value="${value}" x="${x - barW / 2}" y="${y(value)}" width="${barW}" height="${bottom - y(value)}" rx="4" fill="${color}"/><text x="${x}" y="${y(value) - 8}" text-anchor="middle" class="rate-label" fill="${kind === 'gp' ? '#0F766E' : '#1849C6'}">${label}</text>`;
+    tags.push(`<g data-rate-index="${i}"><title>${p.name}: прирост валовой прибыли ${money(p.gp)}, ставка ${money(p.fee)}</title>`);
     if (p.gp > 0) tags.push(bar('gp', profitX, p.gp, '#0D9488', signedMln(p.gp, 1) + ' млн'));
-    else tags.push(`<text x="${profitX}" y="${bottom - 7}" text-anchor="middle" class="rate-axis">0 ₽</text>`);
+    else tags.push(`<text x="${profitX}" y="${bottom - 8}" text-anchor="middle" class="rate-axis">0 ₽</text>`);
     tags.push(bar('fee', feeX, p.fee, '#2563EB', num(p.fee / 1000, 0) + ' тыс.'));
-    tags.push(`<text x="${center}" y="260" text-anchor="middle" class="rate-step">${p.name} · ${money(p.threshold || basePerClient)}</text>`);
-    tags.push(`<text x="${center}" y="282" text-anchor="middle" class="rate-revenue">Выручка ${num(p.revenue / 1e6)} млн ₽</text>`);
-    tags.push(`<text x="${center}" y="303" text-anchor="middle" class="rate-fee-line">${num(p.rate / 1000, 0)} тыс. ₽ на салон</text></g>`);
+    tags.push(`<text x="${center}" y="310" text-anchor="middle" class="rate-step">${p.name} · ${money(p.threshold || basePerClient)}</text>`);
+    tags.push(`<text x="${center}" y="333" text-anchor="middle" class="rate-fee-line">${num(p.rate / 1000, 0)} тыс. ₽ / салон</text></g>`);
   });
   svg.innerHTML = tags.join('');
   const last = points[points.length - 1];
-  document.getElementById('rnNow').textContent = 'на салон · ' + num(points[0].fee / 1000, 0) + ' тыс. ₽ в месяц на сеть';
-  document.getElementById('rnTop').textContent = 'на салон · ' + num(last.fee / 1000, 0) + ' тыс. ₽ в месяц на сеть';
-  document.getElementById('rnNote').textContent = 'Ставка растет ступенями вместе с вашей прибылью: на последней ступени она составляет ' + num(last.fee / last.gp * 100, 0) + '% от прироста валовой прибыли.';
+  const tk = document.getElementById('rateTakeaway');
+  if (tk) {
+    tk.textContent = 'Ставка растет только после достижения порога - на ступени 5 это ' + num(last.fee / last.gp * 100, 0) + '% от прироста валовой прибыли.';
+  }
 }
 
 function update() {
@@ -2162,10 +2455,10 @@ function update() {
 
   const scaledRev = r.revenue * k;
   const scaledGp = r.grossProfit * k;
-  document.getElementById('modelMoney').textContent = '+' + num(scaledRev / 1e6, 2) + ' млн';
-  document.getElementById('modelMoneyYear').textContent = '+' + num((scaledRev * 12) / 1e6, 1) + ' млн в год';
-  document.getElementById('modelProfit').textContent = '+' + num(scaledGp / 1e6, 2) + ' млн';
-  document.getElementById('modelProfitYear').textContent = '+' + num((scaledGp * 12) / 1e6, 1) + ' млн в год';
+  document.getElementById('modelMoney').textContent = '+' + num(scaledRev / 1e6, 2) + ' млн ₽/мес.';
+  document.getElementById('modelMoneyYear').textContent = '+' + num((scaledRev * 12) / 1e6, 1) + ' млн ₽/год (темп цели)';
+  document.getElementById('modelProfit').textContent = '+' + num(scaledGp / 1e6, 2) + ' млн ₽/мес.';
+  document.getElementById('modelProfitYear').textContent = '+' + num((scaledGp * 12) / 1e6, 1) + ' млн ₽/год (темп цели)';
 
   document.getElementById('scaleNote').textContent =
     '11 салонов · ' + num(baseFlow, 0) + ' клиентов/мес.';
@@ -2191,7 +2484,7 @@ function update() {
     const label = document.createElement('span');
     const value = document.createElement('b');
     label.textContent = names[key];
-    value.textContent = '+' + num(val / 1e6, 2) + ' млн/м';
+    value.textContent = '+' + num(val / 1e6, 2) + ' млн ₽/мес.';
     row.append(label, value);
     breakdown.append(row);
   });
@@ -2199,11 +2492,10 @@ function update() {
   document.getElementById('modelTogether').textContent = r.interaction > 0
     ? 'Совместный эффект: еще ' + money(r.interaction * k) + ' выручки в месяц сверх отдельных шагов.'
     : 'Взаимное усиление появляется, когда растут и вход из готовых очков, и конверсия в заказ.';
-  renderPlan();
 }
 
 document.getElementById('assumptions').textContent =
-  'База: 11 салонов, 2 118 клиентов/мес. Чек: свой 16 655 ₽, мимо 10 757 ₽, готовые 953 ₽, Δ ВТЛ 17 000 ₽. Валовая прибыль: 70% прироста до ФОТ/аренды.';
+  'База: 11 салонов, 2 118 клиентов/мес. Чек: свой 16 655 ₽ (конв. 1 зак./рец.), мимо 10 757 ₽, готовые 953 ₽, Δ ВТЛ 17 092 ₽. Маржа прироста 68,2% (71,7% заказы, 65,0% ВТЛ) до ФОТ/аренды.';
 
 document.querySelectorAll('.slide').forEach(s => {
   const fSrc = s.dataset.source !== undefined ? s.dataset.source : config.source;
@@ -2270,6 +2562,12 @@ function closeNotes() {
 
 document.querySelector('.prev').onclick = () => show(current - 1);
 document.querySelector('.next').onclick = () => show(current + 1);
+document.querySelectorAll('[data-goto-id]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = slides.findIndex(s => s.id === btn.dataset.gotoId);
+    if (idx >= 0) show(idx);
+  });
+});
 document.getElementById('notesBtn').onclick = () => {
   returnFocus = document.activeElement;
   renderNotes();
