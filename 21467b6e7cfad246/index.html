@@ -113,6 +113,547 @@ p{font-size:16px;line-height:1.45;margin:0 0 12px}p:last-child{margin-bottom:0}h
 @media(max-width:700px){.toolbar{top:6px;right:6px}.toolbar button{font-size:11px;padding:6px}.arrows button{width:26px}.prev{left:4px}.next{right:4px}.dots{gap:5px;bottom:8px}.dots button{width:6px;height:6px}.demo{top:auto;bottom:23px;left:8px;font-size:11px}.modal{padding:10px}.panel{padding:18px}}
 @page{size:338.6667mm 190.5mm;margin:0}@media print{html,body{height:auto;overflow:visible;background:white}.viewport{position:static;display:block}.stage{transform:none!important;height:auto}.slide{display:grid!important;position:relative;box-shadow:none;break-after:page;border-radius:0}.slide.cover{display:block!important}.slide:last-child{break-after:auto}.toolbar,.arrows,.dots,.modal,.demo{display:none!important}}
 
+/* OPTICAL_GLASS_START — Дизайн-код «Оптическое стекло» (формат 2.0, Оптимайзер) */
+:root{
+  --bg:#F3F7FC;
+  --fg:#0B162C;
+  --muted:#52637C;
+  --blue:#1849C6;
+  --green:#0D9488;
+  --amber:#C26D1F;
+  --border:rgba(15,43,91,0.09);
+  --glass:rgba(255,255,255,0.88);
+  --glass-shadow:0 12px 28px -12px rgba(15,43,91,0.11),0 2px 6px rgba(15,43,91,0.04),inset 0 1px 0 rgba(255,255,255,0.96);
+  --glass-accent:linear-gradient(160deg,rgba(232,240,252,0.94) 0%,rgba(246,249,255,0.95) 56%,rgba(235,247,246,0.92) 100%);
+  --glass-accent-border:rgba(24,73,198,0.22);
+  --glass-accent-shadow:0 14px 30px -14px rgba(15,43,91,0.16),0 2px 8px rgba(15,43,91,0.05),inset 0 1px 0 rgba(255,255,255,0.96);
+  --sapphire:linear-gradient(135deg,#0D2654 0%,#1B4DC2 100%);
+  --sapphire-shadow:0 16px 34px -10px rgba(18,56,150,0.36),inset 0 1px 0 rgba(255,255,255,0.2);
+  --opt-mark:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANkAAADZCAYAAACtvpV2AAAEGklEQVR42u3dW24cMQxFQe1/0+0FGDD8opqXrAPw302p7EkynpzneY4xpm4swRjIjIHMGAOZMZAZA5kxBjJjIDMGMmMMZC+PPudeQAYOjJABBR9kUAk6yMACDjKwtBUbXIINMriUjQ0wwQYZXMrGBpdAW45MiscGmEBbikwaAw0ugbYImTQSGmCCbQEyaTQ0uATaUGTSGmiACTTIpGxogAm0QcikldAAk4qhASYVQ4NMCkcmrYcGmFQMDTIpFJkEGmRSLjIJtEJkEmiQSbnIJNAKkUmQQSa9Aw0wCTJpNzIJNMgkyKTR0ACTIJMgk0ArQCZBBpkEmQQZZNI7yCRBJkEmQQaZBJkEmQQZZFI5NMA+L03/d/kgg+zLpcn+ILu0ONkbZC5Mu4vmz2SQ/Xp5siPILi0QMHv5NjTI/vZdyoWCDLIbLwfsYfVPd8guQju+ybgfkNUjm7An7wKCLOLSJe7Lb8lDFgvtDH4uyCBrdRk77dD/SwfZeGhv7DT5a4fMQltf1gMYZJD9/54TvkbILPZVZN1HkIEGGWSgAQaZBUPmDkAGGmCQQQaZe/AzZAJNkEEGGGSgQQaZJUPm7CGDDDLILBoyZw8ZZJBBBhlgkGkLNEEGGWSQWTZkkFk2ZM4cMsggg0wjoQkyyCCDzMIhg8zCIXPmkEEGGWQaiUyQQQYZZBYOmTOHDDJnDhlkkEGmscCcOWSQQQaZZUPm3CEDzJlDBhlkkMmH6Dh/yCADDTLAIIPMsiETZIBBBhlgoEFm0ZA5e8gAgwwyCwXNnYAMMsggAwyyvciORYImyCCDDDLAQIPMggFzByCDDDTIAIPMPYEMMNAgg+y3O4cMMsBe2DVokAF2cceQQbYWWOozQwZZe2Tpzw4ZZG2BTdoDZJC1AjZxL5BB1gLZ9P1ABhlgxbuCDLJXgG27VJBBBtiFHQIGWTkyl8zzr0bmp9edvUIGGWAX9gvZQmRwgRaB7AAGmCADTK3u1fTLBZggC0QmQVYETIIMMEGWB0x6BdlZgkyCDDAl3DO/Og+XIANMO5GdYcgkyABT6n3zeYFSY2QHMEE2Fxlgirl32z6/XYpDdoKQSZAVPaT06iuopLchASbIvDwUYHXIDmCCrB7ZafJwUhtg3ZHBJcgKLztgGgGsKzLABFnxxQdMY4B1RAaYICtEAJfGAatGdgDTdmBdkAEmyAqhAabRwG4h8xkcWgssAZkUDaw7MikeWGdk0ghgXZFJY4B1RCaNAgaZAINMygYGmQCDTMoG5m8XBRhkUi6uxz9GC7LdyGBTPK7Hu/AFGGSgKRpXGjLYFAksERlsisGVjgw2uCCDTZthTUQGHFyQAadNsDYhAw4syMCDCTIjiCAzBjJjIDPGQGYMZMYYyIyBzBjIjDGQGQOZMavmA5goB7Q0T6sXAAAAAElFTkSuQmCC");
+}
+body{background:#182030}
+.slide{
+  background:
+    radial-gradient(620px 420px at 96% 4%,rgba(198,219,252,0.52) 0%,rgba(198,219,252,0) 70%),
+    radial-gradient(500px 360px at 6% 96%,rgba(204,238,236,0.38) 0%,rgba(204,238,236,0) 68%),
+    #F3F7FC;
+  border-radius:10px;
+  box-shadow:0 24px 64px rgba(5,12,28,0.45);
+  overflow:hidden;
+  isolation:isolate;
+}
+.slide.cover{display:none}
+.slide.cover.active{display:block}
+.slide::before{
+  content:"";position:absolute;right:-95px;top:-110px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle at 32% 68%,rgba(255,255,255,0.72) 0%,rgba(212,229,252,0.24) 55%,rgba(255,255,255,0) 72%);
+  border:1.5px solid rgba(255,255,255,0.88);
+  box-shadow:0 10px 34px rgba(24,73,198,0.07),inset 0 -10px 24px rgba(148,184,238,0.16);
+  pointer-events:none;z-index:0;
+}
+.slide::after{
+  content:"";position:absolute;right:-10px;top:-10px;width:168px;height:168px;
+  transform:rotate(-8deg);
+  background:linear-gradient(132deg,rgba(255,255,255,0.45) 0%,rgba(24,73,198,0.045) 34%,rgba(255,255,255,0.52) 50%,rgba(24,73,198,0.055) 66%,rgba(13,148,136,0.04) 100%);
+  -webkit-mask:var(--opt-mark) center/contain no-repeat;
+  mask:var(--opt-mark) center/contain no-repeat;
+  filter:blur(0.4px);
+  pointer-events:none;z-index:0;
+}
+.slide.cover::before,.slide.cover::after{display:none}
+.header,.content,.takeaway{position:relative;z-index:1}
+.foot,.page,.cover-band,.cover-brand-logo,.cover-text{z-index:1}
+.header{border-bottom:1px solid rgba(15,43,91,0.09);padding-bottom:14px}
+.title{color:var(--fg);letter-spacing:-.028em}
+.subtitle{color:var(--muted)}
+.takeaway{
+  background:linear-gradient(135deg,#0D2654 0%,#1A49BF 100%);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:14px;
+  padding:14px 22px;
+  text-align:center;
+  font-size:18.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.25;
+  color:#FFFFFF;
+  box-shadow:0 12px 26px -12px rgba(13,38,84,0.44),inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.takeaway.subtle{
+  background:rgba(232,241,254,0.72);
+  border:1px solid rgba(24,73,198,0.14);
+  border-radius:11px;
+  padding:9px 16px;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:0;
+  color:var(--muted);
+  box-shadow:none;
+}
+.foot,.page{color:#64758F}
+.slide:not(.cover) .foot{right:235px}
+.page{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.page-brand{height:13px;width:auto;opacity:0.24;filter:grayscale(45%);display:block;pointer-events:none}
+.page-sep{width:1px;height:11px;background:rgba(15,43,91,0.13);display:inline-block}
+.toolbar button{background:rgba(255,255,255,0.12);color:#F3F7FC;border:1px solid rgba(255,255,255,0.22);border-radius:10px;backdrop-filter:blur(8px)}
+.toolbar button:hover{background:rgba(255,255,255,0.2)}
+.lane{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:16px;padding:14px 20px;box-shadow:var(--glass-shadow)}
+.phase{border-top:2px solid rgba(24,73,198,0.2)}
+.axis{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.cover-band{background:linear-gradient(165deg,#0B2046 0%,#1849C6 100%);box-shadow:8px 0 32px rgba(13,38,84,0.18);overflow:hidden}
+.cover-band::after{
+  content:"";position:absolute;left:-36px;bottom:-36px;width:220px;height:220px;
+  transform:rotate(8deg);
+  background:linear-gradient(135deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 45%,rgba(255,255,255,0.07) 56%,rgba(255,255,255,0.025) 100%);
+  -webkit-mask:var(--opt-mark) center/contain no-repeat;
+  mask:var(--opt-mark) center/contain no-repeat;
+  pointer-events:none;z-index:0;
+}
+.cover-band strong{position:relative;z-index:1;color:rgba(255,255,255,0.92);letter-spacing:.12em}
+.cover h1{color:#0B162C;font-size:34px;line-height:1.2}
+.cover .card{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:18px;box-shadow:var(--glass-shadow);padding:20px 24px}
+.card,.table-card,.compact-card{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:18px;box-shadow:var(--glass-shadow)}
+.compact-card{padding:18px 20px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.compact-card h3{font-size:16px;margin:0 0 8px;color:var(--fg)}
+.compact-card p{font-size:14.5px;line-height:1.4;margin:0 0 8px;color:var(--muted)}
+.compact-card p strong{color:var(--fg)}
+.compact-card p:last-child{margin-bottom:0}
+.strip{background:rgba(235,243,255,0.72);border:1px solid rgba(24,73,198,0.16);border-radius:14px;padding:15px 20px;font-size:15.5px;line-height:1.42;color:var(--fg);box-shadow:inset 0 1px 0 rgba(255,255,255,0.85)}
+.step{border-top:2px solid rgba(24,73,198,0.22);padding-top:14px}
+.step strong{color:var(--blue)}
+th{color:#52637C;border-bottom:1px solid rgba(15,43,91,0.14)}
+td{border-bottom:1px solid rgba(15,43,91,0.07)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(24,73,198,0.09);color:var(--blue);white-space:nowrap;border:1px solid rgba(24,73,198,0.12)}
+.cover-brand-logo{position:absolute;left:350px;top:48px;height:40px;width:auto;display:block;object-fit:contain}
+.pill.green-bg{background:rgba(13,148,136,0.1);color:var(--green);border-color:rgba(13,148,136,0.16)}
+.pill.warn-bg{background:rgba(194,109,31,0.11);color:var(--amber);border-color:rgba(194,109,31,0.2)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.grid-2-1{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:stretch}
+.kpi-sm{font-size:32px;line-height:1.1;font-weight:700;display:block;margin:0 0 6px;white-space:nowrap}
+.kpi-md{font-size:38px;line-height:1.1;font-weight:700;display:block;margin:0 0 6px;white-space:nowrap}
+.list{margin:0;padding:0 0 0 18px;font-size:15.5px;line-height:1.45}
+.list li{margin-bottom:9px}
+.list li:last-child{margin-bottom:0}
+.list-sm{margin:0;padding:0 0 0 16px;font-size:14.5px;line-height:1.42}
+.list-sm li{margin-bottom:7px}
+.list-sm li:last-child{margin-bottom:0}
+.bar-row{display:grid;grid-template-columns:175px 1fr 115px;gap:12px;align-items:center;font-size:14.5px;padding:8px 0;border-bottom:1px solid rgba(15,43,91,0.07)}
+.bar-row:last-child{border-bottom:0}
+.bar-track{height:10px;background:#E2EBF6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#1849C6,#3B82F6);border-radius:999px}
+.bar-fill.green-fill{background:linear-gradient(90deg,#0D9488,#14B8A6)}
+.bar-fill.warn-fill{background:linear-gradient(90deg,#C26D1F,#E09138)}
+.tbl-compact table{font-size:14.5px;line-height:1.35;table-layout:auto}
+.tbl-compact th{font-size:13px;padding:0 10px 10px}
+.tbl-compact td{padding:11px 10px}
+.tbl-compact th:first-child{width:auto}
+.tbl-xs table{font-size:12.5px;line-height:1.24;table-layout:auto}
+.tbl-xs th{font-size:12px;padding:0 6px 6px}
+.tbl-xs td{padding:5.5px 6px}
+.tbl-xs th:first-child{width:auto}
+.tbl-br table{font-size:13.4px;line-height:1.22;table-layout:fixed;width:100%}
+.tbl-br th{font-size:11.8px;padding:0 6px 8px;white-space:nowrap}
+.tbl-br td{padding:6.2px 6px;vertical-align:middle;white-space:nowrap}
+.tbl-br th:first-child{width:20.5%}
+.tbl-br th:nth-child(2){width:7.3%}
+.tbl-br th:nth-child(3){width:9.2%}
+.tbl-br th:nth-child(4){width:8.6%}
+.tbl-br th:nth-child(5){width:8.6%}
+.tbl-br th:nth-child(6){width:8.1%}
+.tbl-br th:nth-child(7){width:8.2%}
+.tbl-br th:nth-child(8){width:29.5%;text-align:left;padding-left:14px;border-left:1.5px solid rgba(24,73,198,0.22);color:var(--blue);font-weight:700}
+.tbl-br td:nth-child(8){padding-left:14px;border-left:1.5px solid rgba(24,73,198,0.16);background:rgba(24,73,198,0.032)}
+.tbl-br tr.br-avg-row td{background:rgba(24,73,198,0.08);border-top:1.5px solid rgba(24,73,198,0.22);border-bottom:0}
+.tbl-br tr.br-avg-row td:nth-child(8){background:rgba(24,73,198,0.13)}
+.br-km-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(24,73,198,0.11);color:var(--blue);font-size:11.4px;font-weight:700;letter-spacing:.01em}
+.hm{display:inline-block;min-width:52px;text-align:center;padding:2px 6px;border-radius:7px;font-weight:600;font-size:12.6px;line-height:1.25}
+.hm.g{background:rgba(13,148,136,0.13);color:#0F766E;font-weight:700}
+.hm.y{background:rgba(194,109,31,0.14);color:#B45309;font-weight:700}
+.hm.n{color:var(--fg);font-weight:500}
+.br-cell{display:grid;grid-template-columns:1fr 78px;gap:9px;align-items:center}
+.br-track{position:relative;height:9px;background:#E2EBF6;border-radius:999px}
+.br-fill{height:100%;border-radius:999px}
+.br-fill.g{background:linear-gradient(90deg,#0D9488,#14B8A6)}
+.br-fill.b{background:linear-gradient(90deg,#1849C6,#3B82F6)}
+.br-fill.y{background:linear-gradient(90deg,#C26D1F,#E59843)}
+.br-ref{position:absolute;left:56.8%;top:-3px;bottom:-3px;width:1.5px;background:rgba(13,38,84,0.38);pointer-events:none}
+.br-val{text-align:right;font-weight:700;font-size:13.8px;color:var(--fg)}
+.br-val.g{color:var(--green)}
+.br-val.b{color:var(--blue)}
+.br-val.y{color:var(--amber)}
+.br-legend{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:0 4px 6px}
+.br-leg-items{display:flex;gap:14px;align-items:center}
+.br-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.br-dot.g{background:#0D9488}
+.br-dot.y{background:#C26D1F}
+.br-dot.r{width:2px;height:11px;border-radius:1px;background:rgba(13,38,84,0.5);vertical-align:-2px}
+.lp-kicker{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#B91C1C;margin:0 0 4px}
+.lp-grid{display:grid;grid-template-columns:1.36fr 1fr;gap:20px;align-items:stretch}
+.lp-left{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:22px 24px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.lp-left h3{font-size:15px;font-weight:700;margin:0 0 8px;color:var(--fg)}
+.lp-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(15,43,91,0.09);padding-bottom:16px}
+.lp-kpi{padding:0 14px;border-right:1px solid rgba(15,43,91,0.09)}
+.lp-kpi:first-child{padding-left:0}
+.lp-kpi:last-child{padding-right:0;border-right:0}
+.lp-kpi strong{display:block;font-size:28px;line-height:1.08;color:var(--fg);margin-bottom:4px;white-space:nowrap}
+.lp-kpi strong.loss{color:#B91C1C}
+.lp-kpi span{display:block;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.lp-bar-row{display:grid;grid-template-columns:155px 1fr 56px;gap:14px;align-items:center;font-size:14.2px;padding:8px 0;border-bottom:1px solid rgba(15,43,91,0.07)}
+.lp-bar-row:last-child{border-bottom:0}
+.lp-bar-row4{display:grid;grid-template-columns:182px 1fr 74px 54px;gap:12px;align-items:center;font-size:14px;padding:7.5px 0;border-bottom:1px solid rgba(15,43,91,0.07)}
+.lp-bar-row4:last-child{border-bottom:0}
+.lp-bar-sub{font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.lp-bar-track{height:9px;background:#E6EDF6;border-radius:999px;overflow:hidden}
+.lp-bar-fill{height:100%;background:#64748B;border-radius:999px}
+.lp-bar-fill.loss{background:linear-gradient(90deg,#B91C1C,#DC2626)}
+.lp-bar-fill.dark{background:#1E293B}
+.lp-bar-fill.soft{background:#94A3B8}
+.lp-tbl table{font-size:13.8px;line-height:1.3;table-layout:auto;width:100%}
+.lp-tbl th{font-size:12px;padding:0 8px 8px;white-space:nowrap}
+.lp-tbl td{padding:9px 8px;vertical-align:middle}
+.lp-tbl th:first-child{width:auto}
+.lp-note{font-size:13px;line-height:1.4;color:var(--muted);border-top:1px solid rgba(15,43,91,0.09);padding-top:11px;margin:0}
+.lp-note strong{color:var(--fg)}
+.lp-money{position:relative;background:linear-gradient(160deg,rgba(255,253,253,0.97) 0%,rgba(254,242,242,0.92) 100%);border:1.5px solid rgba(185,28,28,0.28);border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 16px 34px -16px rgba(185,28,28,0.22),0 2px 8px rgba(15,43,91,0.04),inset 0 1px 0 rgba(255,255,255,0.98);overflow:hidden}
+.lp-money>*{position:relative;z-index:1}
+.lp-money::after{
+  content:"";position:absolute;right:-26px;bottom:-26px;width:144px;height:144px;
+  transform:rotate(-8deg);
+  background:linear-gradient(135deg,rgba(185,28,28,0.065) 0%,rgba(185,28,28,0.01) 50%,rgba(185,28,28,0.04) 100%);
+  -webkit-mask:var(--opt-mark) center/contain no-repeat;
+  mask:var(--opt-mark) center/contain no-repeat;
+  pointer-events:none;z-index:0;
+}
+.lp-mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lp-mtag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#B91C1C;white-space:nowrap}
+.lp-mrel{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lp-mval{display:block;font-size:48px;font-weight:700;line-height:1.02;color:#B91C1C;white-space:nowrap;letter-spacing:-.025em}
+.lp-mval small{font-size:20px;font-weight:700;color:#991B1B;letter-spacing:0}
+.lp-mburn{display:block;margin-top:8px;font-size:16px;font-weight:700;color:#7F1D1D;line-height:1.25}
+.lp-msub{font-size:13.2px;line-height:1.38;color:var(--muted);margin:6px 0 0}
+.lp-gp{border-top:1px solid rgba(185,28,28,0.16);padding-top:13px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lp-gp span{font-size:13.5px;font-weight:600;color:var(--fg);white-space:nowrap}
+.lp-gp strong{font-size:22px;font-weight:700;color:#991B1B;white-space:nowrap}
+.lp-calc{border-top:1px solid rgba(185,28,28,0.14);padding-top:11px;font-size:12.8px;line-height:1.4;color:var(--muted);margin:0}
+.lp-calc strong{color:var(--fg)}
+.loss-txt{color:#B91C1C;font-weight:700}
+.plan-tbl table{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.34;table-layout:fixed}
+.plan-tbl th{font-size:12px;padding:0 10px 9px;white-space:nowrap}
+.plan-tbl td{padding:9.5px 10px;vertical-align:top;color:var(--fg)}
+.plan-tbl th:first-child{width:7.5%}
+.plan-tbl th:nth-child(2){width:44.5%}
+.plan-tbl th:nth-child(3){width:19%}
+.plan-tbl th:nth-child(4){width:29%}
+.plan-tbl td:nth-child(3){font-size:12.5px;color:#334155;font-weight:500}
+.plan-tbl td:nth-child(4){color:var(--muted)}
+.pcode{display:inline-block;font-size:11.8px;font-weight:700;color:var(--blue);background:rgba(24,73,198,0.09);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.pcode.g{color:var(--green);background:rgba(13,148,136,0.13)}
+.plan-tbl tr.hl-row td{background:rgba(13,148,136,0.055)}
+.cyc-wrap{display:flex;flex-direction:column;gap:16px}
+.cyc-steps{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;align-items:stretch}
+.cyc-arr{display:flex;align-items:center;justify-content:center;color:var(--blue);opacity:0.45;font-size:18px;font-weight:700}
+.cyc-step{background:var(--glass-accent);border:1px solid var(--glass-accent-border);border-radius:15px;padding:13px 15px;box-shadow:0 8px 20px -14px rgba(15,43,91,0.16);display:flex;flex-direction:column;gap:5px}
+.cyc-step b{font-size:14.5px;color:var(--blue);line-height:1.22}
+.cyc-step span{font-size:13.3px;line-height:1.36;color:var(--fg)}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.diag-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:18px 22px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.diag-card.build{background:var(--glass-accent);border:1px solid var(--glass-accent-border);box-shadow:var(--glass-accent-shadow)}
+.diag-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.diag-head h3{font-size:16.5px;margin:0;color:var(--fg)}
+.diag-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.diag-card.build .diag-tag{color:var(--blue)}
+.diag-list{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.diag-item{display:grid;grid-template-columns:28px 1fr;gap:11px;align-items:start}
+.diag-num{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(13,148,136,0.12);color:var(--green);margin-top:2px}
+.diag-card.build .diag-num{background:rgba(24,73,198,0.12);color:var(--blue)}
+.diag-item p{margin:0;font-size:14px;line-height:1.38;color:var(--muted)}
+.diag-item p strong{display:block;font-size:14.8px;color:var(--fg);margin-bottom:2px}
+.plan90-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan90-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:18px 20px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.plan90-card.accent{background:var(--glass-accent);border-color:var(--glass-accent-border);box-shadow:var(--glass-accent-shadow)}
+.plan90-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.plan90-head h3{margin:0;font-size:17px;color:var(--fg)}
+.plan90-wk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);background:rgba(24,73,198,0.09);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.plan90-sub{margin:0;font-size:13.8px;font-weight:700;color:var(--blue)}
+.plan90-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan90-ul li{position:relative;padding-left:14px;font-size:13.6px;line-height:1.38;color:var(--muted)}
+.plan90-ul li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.plan90-ul li strong{color:var(--fg)}
+.jump-link{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:7px 12px;border-radius:10px;border:1px solid rgba(24,73,198,0.22);background:rgba(24,73,198,0.07);color:var(--blue);font:inherit;font-size:12.8px;font-weight:700;cursor:pointer;transition:.15s}
+.jump-link:hover{background:var(--sapphire);color:#fff;border-color:transparent}
+.apx-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.jump-back{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid rgba(24,73,198,0.22);background:rgba(235,243,255,0.85);color:var(--blue);font:inherit;font-size:12.8px;font-weight:700;cursor:pointer;transition:.15s;margin-top:4px}
+.jump-back:hover{background:var(--sapphire);color:#fff;border-color:transparent}
+.kp-bar{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.kp-bar-box{background:var(--sapphire);border-radius:15px;padding:13px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--sapphire-shadow)}
+.kp-bar-box.light{background:var(--glass-accent);border:1px solid var(--glass-accent-border);color:var(--fg);box-shadow:var(--glass-accent-shadow)}
+.kp-bar-box span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:0.86;margin-bottom:2px}
+.kp-bar-box.light span{color:var(--blue);opacity:1}
+.kp-bar-box strong{display:block;font-size:26px;line-height:1.08;white-space:nowrap}
+.kp-bar-box.light strong{color:var(--green)}
+.kp-bar-box small{font-size:12.8px;line-height:1.32;opacity:0.9;max-width:290px}
+.kp-bar-box.light small{color:var(--muted);opacity:1;max-width:230px}
+.kp-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;flex:1}
+.kp-box{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:18px;padding:17px 21px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;gap:10px}
+.kp-box.safe{background:linear-gradient(165deg,rgba(240,253,250,0.92),rgba(255,255,255,0.92));border-color:rgba(13,148,136,0.22)}
+.kp-box h3{margin:0;font-size:16.5px;color:var(--fg);padding-bottom:8px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.kp-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.kp-box li{position:relative;padding-left:15px;font-size:14.2px;line-height:1.42;color:var(--muted)}
+.kp-box li::before{content:"";position:absolute;left:0;top:6px;width:6.5px;height:6.5px;border-radius:50%;background:var(--blue)}
+.kp-box.safe li::before{background:var(--green)}
+.kp-box li strong{color:var(--fg)}
+.tag-est{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(194,109,31,0.12);color:var(--amber);white-space:nowrap}
+.tag-fact{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(13,148,136,0.12);color:var(--green);white-space:nowrap}
+.note-box{background:rgba(235,243,254,0.62);border:1px solid rgba(15,43,91,0.08);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.4;color:var(--muted)}
+.note-box strong{color:var(--fg)}
+.strip-amber{background:rgba(255,248,238,0.85);border:1px solid rgba(194,109,31,0.22);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.42;color:var(--fg);box-shadow:0 8px 20px -12px rgba(194,109,31,0.18),inset 0 1px 0 rgba(255,255,255,0.8)}
+.row-lead td{background:rgba(24,73,198,0.06)}
+.tbl-mkt table{font-size:14px;line-height:1.28;table-layout:auto}
+.tbl-mkt th{font-size:12.5px;padding:0 8px 8px;white-space:nowrap}
+.tbl-mkt td{padding:9px 8px;vertical-align:middle}
+.tbl-mkt th:first-child{width:auto}
+.tbl-mkt td:nth-child(2){white-space:nowrap}
+.tbl-mkt .star-col{white-space:nowrap;font-weight:700;color:var(--green)}
+.mkt-grid{display:grid;grid-template-columns:1.52fr 1fr;gap:18px;align-items:stretch}
+.mkt-left{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.mkt-share{position:relative;background:var(--glass-accent);border:1px solid var(--glass-accent-border);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;color:var(--fg);box-shadow:var(--glass-accent-shadow);overflow:hidden}
+.mkt-share>*{position:relative;z-index:1}
+.mkt-share::after{
+  content:"";position:absolute;right:-26px;bottom:-26px;width:146px;height:146px;
+  transform:rotate(-8deg);
+  background:linear-gradient(135deg,rgba(24,73,198,0.06) 0%,rgba(24,73,198,0.015) 48%,rgba(13,148,136,0.05) 100%);
+  -webkit-mask:var(--opt-mark) center/contain no-repeat;
+  mask:var(--opt-mark) center/contain no-repeat;
+  pointer-events:none;z-index:0;
+}
+.mkt-tag{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:rgba(24,73,198,0.09);border:1px solid rgba(24,73,198,0.18);color:var(--blue)}
+.mkt-big{font-size:50px;font-weight:700;line-height:1.02;color:var(--blue);white-space:nowrap;margin:2px 0 0}
+.mkt-lead{font-size:14.5px;line-height:1.36;color:var(--fg);margin:0}
+.mkt-lead strong{color:var(--green)}
+.mkt-rows{display:flex;flex-direction:column;gap:7px;background:rgba(255,255,255,0.74);border:1px solid rgba(15,43,91,0.09);border-radius:13px;padding:11px 13px}
+.mkt-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;line-height:1.3;color:var(--muted)}
+.mkt-r b{color:var(--fg);font-weight:700;white-space:nowrap}
+.mkt-foot{font-size:11.8px;line-height:1.35;color:var(--muted);margin:0}
+.fn-wrap{display:flex;flex-direction:column;gap:14px}
+.fn-svg{display:block;width:1184px;height:84px}
+.fn-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.fn-card{background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:var(--glass-shadow);text-align:center}
+.fn-card.goal{background:linear-gradient(180deg,rgba(240,253,250,0.95),rgba(255,255,255,0.92));border-color:rgba(13,148,136,0.3)}
+.fn-step{font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.fn-card.goal .fn-step{color:var(--green)}
+.fn-val{font-size:40px;font-weight:700;line-height:1.05;color:var(--fg);white-space:nowrap}
+.fn-val.blue{color:var(--blue)}
+.fn-val.green{color:var(--green)}
+.fn-sub{font-size:15.5px;line-height:1.3;color:var(--muted);margin:0;white-space:nowrap}
+.fn-sub strong{color:var(--fg)}
+.fn-drop-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 128px;margin-top:14px;align-items:stretch}
+.fn-drop{position:relative;background:linear-gradient(180deg,rgba(255,248,238,0.94),rgba(255,255,255,0.9));border:1px solid rgba(194,109,31,0.24);border-radius:15px;padding:13px 16px;text-align:left;box-shadow:0 8px 18px -12px rgba(194,109,31,0.2),inset 0 1px 0 rgba(255,255,255,0.85)}
+.fn-drop::before{content:"↓";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:16px;font-weight:700;color:var(--amber);line-height:1}
+.fn-drop-hdr{display:block;font-size:18.5px;font-weight:700;color:var(--amber);margin-bottom:7px;white-space:nowrap}
+.fn-drop-ul{margin:0;padding:0 0 0 16px;font-size:14.2px;line-height:1.42;color:var(--muted)}
+.fn-drop-ul li{margin-bottom:3px;white-space:nowrap}
+.fn-drop-ul li:last-child{margin-bottom:0}
+.fn-drop-ul li::marker{color:var(--amber)}
+.fn-drop-ul strong{color:var(--fg)}
+.s3-kpi{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:18px;padding:17px 20px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.s3-kpi.g{background:var(--glass)}
+.s3-kpi.hero{background:var(--glass-accent);border:1px solid var(--glass-accent-border);box-shadow:var(--glass-accent-shadow);color:var(--fg)}
+.s3-kpi .s3-lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.s3-kpi.hero .s3-lbl{color:var(--blue)}
+.s3-kpi strong{font-size:35px;line-height:1.08;font-weight:700;white-space:nowrap;color:var(--fg)}
+.s3-kpi.hero strong{color:var(--blue)}
+.s3-kpi .s3-stars{color:var(--green);font-size:21px;letter-spacing:2px;margin-left:6px;vertical-align:2px}
+.s3-bar{height:6px;width:100%;background:#E2EBF6;border-radius:999px;overflow:hidden;margin:2px 0}
+.s3-bar i{display:block;height:100%;width:71.7%;background:linear-gradient(90deg,#0D9488,#14B8A6);border-radius:999px}
+.s3-kpi p{font-size:13px;line-height:1.35;color:var(--muted);margin:0}
+.s3-kpi.hero p{color:var(--muted)}
+.s3-card{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:18px;padding:18px 22px;box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:flex-start;gap:10px}
+.s3-card.g{background:var(--glass)}
+.s3-card h3{font-size:16.5px;margin:0;color:var(--fg)}
+.s3-ul{margin:0;padding:0 0 0 17px;font-size:13.8px;line-height:1.4;color:var(--fg)}
+.s3-ul li{margin-bottom:7px}
+.s3-ul li::marker{color:var(--green)}
+.s3-ul li:last-child{margin-bottom:0}
+.iter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.iter-card{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:var(--glass-shadow)}
+.iter-card.done{background:linear-gradient(180deg,rgba(240,253,250,0.92),rgba(255,255,255,0.9));border-color:rgba(13,148,136,0.28);box-shadow:var(--glass-shadow)}
+.iter-num{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.iter-card.done .iter-num{color:var(--green)}
+.iter-card h3{font-size:17px;margin:0;color:var(--fg)}
+.iter-card p{font-size:14px;line-height:1.4;color:var(--muted);margin:0}
+.iter-res{font-size:13.5px;font-weight:600;color:var(--fg);padding-top:10px;border-top:1px solid rgba(15,43,91,0.08)}
+.iter-card.done .iter-res{color:var(--green);border-top-color:rgba(13,148,136,0.16)}
+.excl-wrap{background:rgba(232,240,252,0.58);border:1px solid rgba(15,43,91,0.08);border-radius:16px;padding:14px 18px}
+.excl-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+.excl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.excl-item{background:var(--glass);border:1px solid rgba(15,43,91,0.07);border-radius:13px;padding:11px 14px;box-shadow:0 4px 12px -8px rgba(15,43,91,0.1)}
+.excl-item strong{display:block;font-size:14px;color:var(--fg);margin-bottom:4px}
+.excl-item p{font-size:13px;line-height:1.35;color:var(--muted);margin:0}
+.presets button,.scope button{background:var(--glass);border:1px solid rgba(15,43,91,0.12);border-radius:10px;color:var(--fg);box-shadow:0 2px 6px -3px rgba(15,43,91,0.08)}
+.presets button[aria-pressed="true"],.scope button[aria-pressed="true"]{background:var(--sapphire);border-color:transparent;color:white;box-shadow:0 6px 14px -4px rgba(24,73,198,0.4)}
+.sliders-4 .control{background:var(--glass);border:1px solid rgba(15,43,91,0.08);border-radius:14px;box-shadow:0 6px 16px -10px rgba(15,43,91,0.1)}
+.step-chips{display:flex;gap:6px;flex-wrap:nowrap;margin-top:8px}
+.step-chip{flex:1;text-align:center;border:1px solid rgba(15,43,91,0.09);border-radius:11px;padding:6px 4px;background:rgba(243,247,252,0.8);font:inherit;font-size:12px;line-height:1.25;color:inherit;cursor:pointer;transition:.15s}
+.step-chip:hover{border-color:rgba(24,73,198,0.45);background:rgba(24,73,198,0.09)}
+.step-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.step-chip b{display:block;font-size:13.5px;color:var(--fg)}
+.step-chip.reached{background:rgba(24,73,198,0.08);border-color:rgba(24,73,198,0.28)}
+.step-chip.reached b{color:var(--blue)}
+.step-chip.active-step{background:var(--sapphire);border-color:transparent;color:white;box-shadow:0 6px 14px -4px rgba(24,73,198,0.35)}
+.step-chip.active-step b{color:white}
+.rate-chart-card{padding:14px 18px 12px}
+.rate-legend{display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:14px;line-height:1.3}
+.rate-series{display:flex;align-items:center;gap:20px;white-space:nowrap}
+.rate-series b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.rate-series .rate-gp-key{background:#0D9488}.rate-series .rate-fee-key{background:#2563EB}
+.rate-chart{display:block;width:100%;height:auto;overflow:visible}
+.rate-chart text{font-family:inherit;font-variant-numeric:tabular-nums}
+.rate-chart .rate-axis{fill:var(--muted);font-size:12.5px}
+.rate-chart .rate-label{font-size:14px;font-weight:700}
+.rate-chart .rate-step{fill:var(--fg);font-size:13.8px;font-weight:700}
+.rate-chart .rate-revenue{fill:var(--muted);font-size:13px}
+.rate-chart .rate-change{fill:var(--muted);font-size:12px}
+.rate-now{display:flex;align-items:center;gap:18px;margin:2px 4px 8px;padding:10px 16px;border-radius:12px;background:rgba(235,243,255,0.7);border:1px solid rgba(24,73,198,0.14)}
+.rate-now .rn-box{display:flex;flex-direction:column;gap:1px}
+.rate-now .rn-box span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rate-now .rn-box b{font-size:24px;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
+.rate-now .rn-box small{font-size:12.5px;color:var(--muted)}
+.rate-now .rn-arrow{font-size:26px;color:rgba(24,73,198,0.45)}
+.rate-now .rn-note{margin:0 0 0 auto;max-width:330px;font-size:13.5px;line-height:1.35;color:var(--fg)}
+.rate-chart .rate-fee-line{fill:#1849C6;font-size:12.5px;font-weight:600}
+.monthly-table td.season-hi{color:#0D9488;font-weight:700}
+.monthly-table td.season-lo{color:var(--amber);font-weight:700}
+.rate-caption{margin:0 12px;color:var(--muted);font-size:12.5px;line-height:1.35}
+.model-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap}
+.model-grid-4{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;min-height:285px}
+.sliders-4{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.sliders-4 .control{padding:10px 12px}
+.sliders-4 .control label{font-size:13.5px}
+.result-spektr{padding:16px 20px;justify-content:space-between;background:linear-gradient(180deg,rgba(240,246,255,0.94),rgba(255,255,255,0.92));border-color:rgba(24,73,198,0.18)}
+.model-totals{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--border);padding-top:8px}
+.model-totals .label{font-size:12.5px;line-height:1.25;display:block}
+.model-totals strong{display:block;font-size:21.5px;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.model-totals small{font-size:12px;color:var(--muted);display:block}
+.revision-table table{font-size:16px;line-height:1.22}
+.revision-table thead th{padding:10px 12px;font-size:14px}
+.revision-table tbody th{color:var(--fg);border-bottom:1px solid var(--border)}
+.revision-table tbody th,.revision-table tbody td{padding:12px;text-align:left}
+.revision-table tbody td.num{text-align:right}
+.revision-note{font-size:13px;line-height:1.3;color:var(--muted);margin:12px 12px 0}
+.revision-table tbody tr:last-child th{border-bottom:0}
+.spread-table thead th:first-child{width:19%}
+.spread-table thead th:last-child{width:17%}
+.spread-table tbody th,.spread-table tbody td{padding-top:10px;padding-bottom:10px}
+.spread-name{display:block;font-weight:600;margin-bottom:3px}
+.spread-table tbody strong{color:var(--blue)}
+.spread-table tbody small{color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
+.plan-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.plan-growth{display:flex;align-items:baseline;gap:10px;white-space:nowrap;color:var(--muted);font-size:15px}
+.plan-growth strong{color:var(--blue);font-size:32px;line-height:1}
+.monthly-table{padding:12px 12px 14px}
+.monthly-table col.plan-label-col{width:218px}
+.monthly-table thead th:first-child{width:auto;text-align:left;padding-left:9px}
+.monthly-table thead th{padding:8px 3px;text-align:center;white-space:nowrap;font-size:12.5px;color:var(--fg)}
+.monthly-table tbody th,.monthly-table tbody td{padding:6px 4px;font-size:14px;white-space:nowrap}
+.monthly-table tbody th{padding-left:9px;font-weight:600}
+.monthly-table tbody td{text-align:center}
+.monthly-table tbody.plan-financial{background:rgba(13,148,136,.045)}
+.monthly-table tbody tr.plan-gp td{color:#0F766E;font-weight:700}
+.monthly-table tbody th.plan-group{padding:7px 9px;background:rgba(24,73,198,.08);color:var(--blue);font-size:12.5px}
+.monthly-table tr:not(.plan-group-row)>:is(th,td):nth-child(3n+2){border-left:1px solid rgba(24,73,198,.12)}
+.monthly-table .revision-note{margin:12px 9px 0}
+.bridge-grid{display:grid;grid-template-columns:268px 26px 1fr 26px 268px;align-items:stretch;min-height:396px}
+.brg-arrow{display:flex;align-items:center;justify-content:center}
+.brg-arrow svg{width:22px;height:44px;display:block}
+.brg-col{border-radius:18px;padding:15px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;position:relative;overflow:hidden}
+.brg-a{background:var(--glass);border:1px solid rgba(15,43,91,0.1);box-shadow:var(--glass-shadow)}
+.brg-mid{background:var(--glass-accent);border:1.5px solid var(--glass-accent-border);box-shadow:var(--glass-accent-shadow);padding:15px 18px}
+.brg-b{background:var(--sapphire);border:1px solid rgba(255,255,255,0.2);box-shadow:var(--sapphire-shadow);color:#fff}
+.brg-b>*{position:relative;z-index:1}
+.brg-b::after{content:"";position:absolute;right:-26px;bottom:-26px;width:140px;height:140px;transform:rotate(-8deg);background:linear-gradient(135deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.015) 50%,rgba(255,255,255,0.06) 100%);-webkit-mask:var(--opt-mark) center/contain no-repeat;mask:var(--opt-mark) center/contain no-repeat;pointer-events:none;z-index:0}
+.brg-tag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:rgba(15,43,91,0.07);color:#475569;white-space:nowrap}
+.brg-mid .brg-tag{background:rgba(24,73,198,0.11);color:var(--blue)}
+.brg-b .brg-tag{background:rgba(255,255,255,0.16);color:rgba(255,255,255,0.95)}
+.brg-a-kpi{padding-bottom:12px;border-bottom:1px solid rgba(15,43,91,0.09)}
+.brg-a-kpi strong{display:block;font-size:34px;line-height:1.05;color:var(--fg);letter-spacing:-.02em;white-space:nowrap}
+.brg-a-kpi span{display:block;font-size:12.6px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.brg-ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.brg-ul li{position:relative;padding-left:16px;font-size:14.2px;line-height:1.42;color:var(--muted)}
+.brg-ul li::before{content:"";position:absolute;left:0;top:6.5px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.brg-ul li strong{color:var(--fg);display:block;margin-bottom:2px}
+.brg-mid-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid rgba(24,73,198,0.14)}
+.brg-mid-head h3{margin:0;font-size:16.5px;color:var(--fg);letter-spacing:-.01em}
+.brg-steps{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:space-between}
+.brg-step{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;background:rgba(255,255,255,0.88);border:1px solid rgba(24,73,198,0.11);border-radius:13px;padding:11px 14px;box-shadow:0 4px 12px -10px rgba(15,43,91,0.14)}
+.brg-num{width:28px;height:28px;border-radius:8px;background:var(--sapphire);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brg-step h4{margin:0 0 2px;font-size:14.8px;line-height:1.25;color:var(--fg)}
+.brg-step p{margin:0;font-size:13.4px;line-height:1.35;color:var(--muted)}
+.brg-b-hero{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:12px 12px;text-align:center}
+.brg-b-hero strong{display:block;font-size:44px;line-height:1.02;color:#fff;letter-spacing:-.025em;white-space:nowrap}
+.brg-b-hero .brg-b-sub{display:block;font-size:12.3px;color:rgba(226,238,255,0.92);margin-top:3px;white-space:nowrap}
+.brg-money{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.18);font-size:12.3px;font-weight:700;color:#99F6E4;white-space:nowrap}
+.brg-b-mid{background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.17);border-radius:12px;padding:9px 10px;text-align:center}
+.brg-b-mid .brg-b-lbl{display:block;font-size:10.8px;text-transform:uppercase;letter-spacing:.05em;color:rgba(219,234,254,0.88);margin-bottom:3px;white-space:nowrap}
+.brg-b-mid .brg-b-val{font-size:18px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em}
+.brg-b-list{display:flex;flex-direction:column;gap:6px;background:rgba(9,24,54,0.22);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:10px 12px}
+.brg-b-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.2px;line-height:1.28;color:rgba(226,238,255,0.9);border-bottom:1px solid rgba(255,255,255,0.09);padding-bottom:5px;white-space:nowrap}
+.brg-b-row:last-child{border-bottom:0;padding-bottom:0}
+.brg-b-row b{color:#fff;font-weight:700;white-space:nowrap}
+.muted-text{color:var(--muted)}
+.fc{position:relative;width:1184px;height:442px;margin:0 auto}
+.fc-svg{position:absolute;inset:0;width:1184px;height:442px;pointer-events:none;z-index:1}
+.fc-step{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:rgba(15,43,91,0.06);color:#475569;margin-bottom:8px}
+.fc-step.blue{background:rgba(255,255,255,0.16);color:rgba(255,255,255,0.95);margin-bottom:0}
+.fc-left{position:absolute;left:0;top:28px;width:158px;height:408px;background:var(--glass);border:1px solid rgba(15,43,91,0.1);border-radius:18px;padding:18px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--glass-shadow);z-index:2}
+.fc-left .fc-lbl{font-size:13px;font-weight:700;color:var(--fg);line-height:1.25}
+.fc-left strong{font-size:36px;line-height:1.06;color:var(--fg);margin:10px 0 8px;display:block;white-space:nowrap}
+.fc-left small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.fc-hdr{position:absolute;left:268px;top:0;width:580px;display:grid;grid-template-columns:1.76fr 0.62fr 16px 0.80fr 16px 0.92fr;gap:4px;padding:2px 16px 0;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);align-items:center;z-index:2}
+.fc-hdr span{white-space:nowrap}
+.fc-hdr span.num{text-align:center}
+.fc-hdr span.op{text-align:center;color:#94A3B8;font-size:13px}
+.fc-loss-box{position:absolute;left:256px;top:122px;width:604px;height:314px;background:rgba(255,248,238,0.68);border:1.5px dashed rgba(194,109,31,0.42);border-radius:18px;z-index:0}
+.fc-loss-hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 0;font-size:12.5px;line-height:1.2}
+.fc-loss-tag{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);white-space:nowrap}
+.fc-loss-sum{font-weight:700;color:#9A3412;background:rgba(255,237,213,0.9);padding:3px 10px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+.fc-mid{position:absolute;left:268px;width:580px;height:78px;background:var(--glass);border:1px solid rgba(15,43,91,0.09);border-radius:15px;padding:8px 16px;display:grid;grid-template-columns:1.76fr 0.62fr 16px 0.80fr 16px 0.92fr;gap:4px;align-items:center;box-shadow:0 8px 20px -10px rgba(15,43,91,0.11),inset 0 1px 0 rgba(255,255,255,0.96);z-index:2}
+.fc-mid.g{background:linear-gradient(90deg,rgba(236,253,249,0.92),rgba(255,255,255,0.92));border-color:rgba(13,148,136,0.28)}
+.fc-mid.b{border-color:rgba(24,73,198,0.18)}
+.fc-mid.y{border-color:rgba(194,109,31,0.22)}
+.fc-mid.z{background:rgba(246,249,253,0.88);border-style:dashed;border-color:rgba(100,116,139,0.34)}
+.fc-mid h3{font-size:15px;font-weight:700;margin:0;color:var(--fg);line-height:1.25;white-space:nowrap}
+.fc-num{text-align:center;font-size:20px;font-weight:700;line-height:1.1;white-space:nowrap;color:var(--fg)}
+.fc-num.g{color:var(--green)}
+.fc-num.b{color:var(--blue)}
+.fc-num.y{color:var(--amber)}
+.fc-num.z{color:#64748B}
+.fc-num.zm{color:#94A3B8}
+.fc-op{text-align:center;font-size:15px;font-weight:700;color:#94A3B8;user-select:none}
+.fc-pill{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,0.95);border:1px solid rgba(15,43,91,0.12);border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--fg);white-space:nowrap;z-index:3;box-shadow:0 4px 10px -4px rgba(15,43,91,0.14)}
+.fc-pill.g{border-color:rgba(13,148,136,0.38);color:var(--green);background:#F0FDFA}
+.fc-pill.b{border-color:rgba(24,73,198,0.32);color:var(--blue);background:#EFF6FF}
+.fc-pill.y{border-color:rgba(194,109,31,0.36);color:var(--amber);background:#FFFBEB}
+.fc-pill.z{border-color:rgba(100,116,139,0.3);color:#475569;background:#F8FAFC}
+.fc-right{position:absolute;left:930px;top:28px;width:254px;height:408px;background:var(--sapphire);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;box-shadow:var(--sapphire-shadow);color:white;z-index:2;overflow:hidden}
+.fc-right>*{position:relative;z-index:1}
+.fc-right::after{
+  content:"";position:absolute;right:-26px;bottom:-26px;width:138px;height:138px;
+  transform:rotate(-8deg);
+  background:linear-gradient(135deg,rgba(255,255,255,0.08) 0%,rgba(255,255,255,0.015) 48%,rgba(255,255,255,0.06) 60%,rgba(255,255,255,0.02) 100%);
+  -webkit-mask:var(--opt-mark) center/contain no-repeat;
+  mask:var(--opt-mark) center/contain no-repeat;
+  pointer-events:none;z-index:0;
+}
+.fc-rtotal{width:100%;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.16);color:white;border-radius:13px;padding:14px 10px}
+.fc-rtotal span{display:block;font-size:12px;color:rgba(219,234,254,0.9);margin-bottom:4px}
+.fc-rtotal strong{display:block;font-size:31px;line-height:1.08;white-space:nowrap;color:white}
+.fc-rdiv{font-size:13.5px;font-weight:700;color:rgba(226,238,255,0.95);background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.fc-rhero{width:100%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.24);border-radius:13px;padding:16px 10px;display:flex;flex-direction:column;align-items:center}
+.fc-rhero span{font-size:11px;font-weight:700;color:rgba(219,234,254,0.9);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.fc-rhero strong{font-size:42px;line-height:1.05;color:white;white-space:nowrap}
+.fc-rhero small{font-size:12.5px;color:rgba(226,238,255,0.92);margin-top:6px;line-height:1.35}
+/* OPTICAL_GLASS_END */
+
 
 :root{
   --bg:#F3F7FC;
@@ -867,96 +1408,69 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 5: SALES FUNNEL (ВОРОНКА ОТ ВХОДА ДО ОПТИМАЛЬНОГО РЕШЕНИЯ) -->
-<section class="slide" data-title="Воронка: до лучшего решения доходит 1 из 7" data-notes="Воронка пути клиента в 11 стационарных салонах за 01.01 - 30.09.2026: (1) Вход 19 064 целевых клиента на очки (100%); минус 4 728 без инд. заказа (3 652 ушли после проверки при конверсии кабинета 71,8%: 9 309 из 12 961; плюс 1 076 купили готовые по 953 ₽); (2) 14 336 индивидуальных заказов на 214,4 млн ₽ (75,2%); минус 4 129 заказов мимо кабинета (28,8%, чек 10 757 ₽, минус 35%); (3) 10 207 заказов по своему рецепту со средним чеком 16 655 ₽ (53,5%, 170,0 млн ₽); из них по 9 818 заказам есть полная разбивка линз и даты рождения в файле 02 (еще 389 без разбивки: 317 вне выгрузки 02, 56 призм и 16 без даты рождения); (4) 7 169 заказов (73,0% из 9 818) остались на базовой линзе и 2 649 заказов (27,0% от 9 818 / 13,9% ≈ 14% от входа) получили сложную линзу ВТЛ без обычных бифокалов FT28 (дети 29,7%, 18-39 25,3%, 40+ 26,6%; лидеры сети в 40+ - Галактика 50,1%, Спектр 3 46,1%). Мостик к слайду 6: средний чек не всегда отражает фактическую эффективность воронки, поэтому предлагаем оценивать ее по метрике - средний доход на одного целевого клиента.">
-  <header class="header">
-    <h1 class="title">Воронка: до лучшего решения доходит 1 из 7</h1>
-    <p class="subtitle">11 салонов за 9 мес. 2026: из 19 064 целевых клиентов сложную линзу получают только 2 649.</p>
-  </header>
-  <div class="content">
-    <div class="fn-wrap">
-      <svg class="fn-svg" viewBox="0 0 1184 84" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="fg1" x1="0" y1="0" x2="278" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1E355E"/><stop offset="100%" stop-color="#2D4F8A"/></linearGradient>
-          <linearGradient id="fg2" x1="302" y1="0" x2="580" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#153E9E"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
-          <linearGradient id="fg3" x1="604" y1="0" x2="882" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#145DA0"/><stop offset="100%" stop-color="#0E8A98"/></linearGradient>
-          <linearGradient id="fg4" x1="906" y1="0" x2="1184" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient>
-          <linearGradient id="fbridge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1849C6" stop-opacity="0.22"/><stop offset="100%" stop-color="#0D9488" stop-opacity="0.14"/></linearGradient>
-        </defs>
-        <polygon points="274,6 306,13 306,71 274,78" fill="url(#fbridge)"/>
-        <polygon points="576,13 608,20 608,64 576,71" fill="url(#fbridge)"/>
-        <polygon points="878,20 910,25 910,59 878,64" fill="url(#fbridge)"/>
-        <rect x="0" y="3" width="278" height="78" rx="14" fill="url(#fg1)"/>
-        <rect x="302" y="11" width="278" height="62" rx="14" fill="url(#fg2)"/>
-        <rect x="604" y="18" width="278" height="48" rx="13" fill="url(#fg3)"/>
-        <rect x="906" y="24" width="278" height="36" rx="12" fill="url(#fg4)"/>
-        <rect x="1" y="4" width="276" height="18" rx="11" fill="white" fill-opacity="0.09"/>
-        <rect x="303" y="12" width="276" height="15" rx="11" fill="white" fill-opacity="0.09"/>
-        <rect x="605" y="19" width="276" height="13" rx="10" fill="white" fill-opacity="0.09"/>
-        <rect x="907" y="25" width="276" height="11" rx="9" fill="white" fill-opacity="0.11"/>
-        <text x="139" y="51" text-anchor="middle" fill="white" font-size="25" font-weight="700" font-family="Montserrat,Arial,sans-serif">100%</text>
-        <text x="441" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="700" font-family="Montserrat,Arial,sans-serif">75%</text>
-        <text x="743" y="49" text-anchor="middle" fill="white" font-size="22" font-weight="700" font-family="Montserrat,Arial,sans-serif">54%</text>
-        <text x="1045" y="49" text-anchor="middle" fill="white" font-size="20" font-weight="700" font-family="Montserrat,Arial,sans-serif">14%</text>
-      </svg>
-
-      <div class="fn-row">
-        <div class="fn-card">
-          <span class="fn-step">1 · Вход</span>
-          <strong class="fn-val">19 064</strong>
-          <p class="fn-sub">целевых клиентов</p>
-        </div>
-        <div class="fn-card">
-          <span class="fn-step">2 · Заказ очков</span>
-          <strong class="fn-val blue">14 336</strong>
-          <p class="fn-sub">на <strong>214,4 млн ₽</strong></p>
-        </div>
-        <div class="fn-card">
-          <span class="fn-step">3 · Свой рецепт</span>
-          <strong class="fn-val blue">10 207</strong>
-          <p class="fn-sub">чек <strong>16 655 ₽</strong></p>
-        </div>
-        <div class="fn-card goal">
-          <span class="fn-step">4 · Сложная линза</span>
-          <strong class="fn-val green">2 649</strong>
-          <p class="fn-sub">оптимальное решение</p>
-        </div>
-      </div>
-
-      <div class="fn-drop-row">
-        <div class="fn-drop">
-          <span class="fn-drop-hdr">-4 728 без заказа</span>
-          <ul class="fn-drop-ul">
-            <li><strong>3 652</strong> ушли после проверки</li>
-            <li><strong>1 076</strong> купили готовые (953 ₽)</li>
-          </ul>
-        </div>
-        <div class="fn-drop">
-          <span class="fn-drop-hdr">-4 129 мимо кабинета</span>
-          <ul class="fn-drop-ul">
-            <li><strong>28,8%</strong> всех заказов очков</li>
-            <li>чек <strong>10 757 ₽</strong> (минус 35%)</li>
-          </ul>
-        </div>
-        <div class="fn-drop">
-          <span class="fn-drop-hdr">73% базовая линза</span>
-          <ul class="fn-drop-ul">
-            <li>сложных лишь <strong>27,0%</strong> (из 9 818 с ДР)</li>
-            <li>389 без разбивки (вне 02, призмы, ДР)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="takeaway">Средний чек не учитывает конверсию - мы предлагаем ориентироваться на новую ключевую метрику.</p>
+<!-- SLIDE 5: YEAR OVER YEAR -->
+<section class="slide" data-period="" data-source="1С «Спектра» · Реестр заказов, файл 01 · Без готовых очков и выездов" data-title="Сеть растет, но в действующих салонах нет устойчивого роста" data-notes="Сравнение января-сентября 2026 и 2025. Выручка по заказам на изготовление очков: 193 283 168,48 и 214 410 139,64 ₽ соответственно за 2025 и 2026 годы. Заказы: 13 400 и 14 336. При чеке 2025 года дополнительные 936 заказов дали бы 13,50 млн ₽ (64% прироста), изменение чека дает еще 7,63 млн ₽. В III квартале основной вклад дал чек. Первые заказы на А. Петрова в июле 2025, в Галактике в ноябре 2025. В девяти сопоставимых салонах 12 967 и 12 371 заказ, выручка 188,34 и 175,76 млн ₽. Заказы не равны уникальным покупателям. А. Петрова и Галактика: +33,7 млн ₽, остальные девять: −12,6 млн ₽. Ни один из девяти не вырос во всех трех кварталах год к году. Причины изменения потока и вклад команды отдельно не измерены.">
+  <header class="header"><h1 class="title">Сеть растет, но в действующих салонах нет устойчивого роста</h1>
+  <p class="subtitle"><strong style="color:var(--fg)">Январь – сентябрь 2026 года к тому же периоду 2025 года</strong> · Очки на заказ</p></header>
+  <div class="content" style="display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:center">
+  <div style="background:var(--glass);box-shadow:var(--glass-shadow);border-radius:18px;padding:20px 24px;height:398px">
+    <b style="font-size:21px">Изменение выручки к тому же кварталу 2025 года</b>
+    <div style="margin:12px 0 2px;font-size:16px;font-weight:600"><span style="color:#1849c6">■</span> Вся сеть　 <span style="color:#0d9488">■</span> 9 сопоставимых салонов　 <span style="color:#c26d1f">■</span> Снижение</div>
+    <svg viewBox="0 0 680 306" width="100%" height="303" style="font-size:18px;font-weight:700;text-anchor:middle" role="img" aria-label="Вся сеть: плюс 5,6%, 17,2% и 10,6%. Девять салонов: минус 18,6%, минус 1,5%, около нуля.">
+<path d="M52 251.0H675" stroke="#dee6f1"/><text x="22" y="256.0" fill="#52637c" font-size="13">-20%</text>
+<path d="M52 194.0H675" stroke="#dee6f1"/><text x="22" y="199.0" fill="#52637c" font-size="13">-10%</text>
+<path d="M52 137.0H675" stroke="#8396b1"/><text x="22" y="142.0" fill="#52637c" font-size="13">0%</text>
+<path d="M52 80.0H675" stroke="#dee6f1"/><text x="22" y="85.0" fill="#52637c" font-size="13">10%</text>
+<path d="M52 23.0H675" stroke="#dee6f1"/><text x="22" y="28.0" fill="#52637c" font-size="13">20%</text>
+<rect x="89" y="105.08" width="58" height="31.919999999999998" rx="3" fill="#1849c6"/><text x="118" y="96.08" fill="#1849c6">+5,6%</text>
+<rect x="167" y="137" width="58" height="106.02000000000001" rx="3" fill="#b55c16"/><text x="196" y="264.02" fill="#b55c16">−18,6%</text>
+<text x="157" y="295" fill="#0b162c">I квартал</text>
+<rect x="297" y="38.96000000000001" width="58" height="98.03999999999999" rx="3" fill="#1849c6"/><text x="326" y="29.960000000000008" fill="#1849c6">+17,2%</text>
+<rect x="375" y="137" width="58" height="8.55" rx="3" fill="#b55c16"/><text x="404" y="166.55" fill="#b55c16">−1,5%</text>
+<text x="365" y="295" fill="#0b162c">II квартал</text>
+<rect x="505" y="76.58" width="58" height="60.42" rx="3" fill="#1849c6"/><text x="534" y="67.58" fill="#1849c6">+10,6%</text>
+<rect x="583" y="137" width="58" height="2" rx="3" fill="#0d9488"/><text x="612" y="128.0" fill="#0d9488">≈ 0%</text>
+<text x="573" y="295" fill="#0b162c">III квартал</text>
+    </svg></div>
+  <div style="height:398px;border-radius:18px;background:var(--glass-accent);padding:21px 24px;box-shadow:var(--glass-shadow);font-size:17px;line-height:1.3">
+    <b style="font-size:21px">Итоги за 9 месяцев</b>
+    <div style="margin-top:13px"><strong style="color:#1849c6;font-size:36px">+10,9%</strong><br>Выручка всей сети</div>
+    <div style="margin:15px 0;padding:13px 0;border-block:1px solid #c8d6eb"><strong style="color:#ad571a;font-size:36px">−6,7%</strong><br>Выручка 9 салонов, работавших с начала 2025 года</div>
+    <strong style="color:#1849c6;font-size:36px">0 из 9</strong><br>салонов увеличили выручку год к году во всех трех кварталах
+  </div></div>
+  <p class="takeaway">Рост сети обеспечило расширение. Как получать больше выручки от каждого визита в салон?</p>
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 6: CLEAN VISUAL BLOCK-DIAGRAM (1 вход -> 4 пути с формулой -> 1 итог 11 301 ₽) -->
-<section class="slide" data-title="Средний доход на целевого клиента: 11 301 ₽" data-period="" data-notes="Объяснение ключевой метрики эффективности отдела продаж (11 стационарных салонов, 01.01 - 30.09.2026): Шаг 1 - 19 064 целевых клиентов на очки (заказы и проверки зрения); Шаг 2 - итоги визитов по 4 сценариям (Клиенты × Ср. чек = Доход): 53,5% (10 207 × 16 655 ₽ = 170,0 млн), и зона потерь дохода 46,5% (8 857 чел., в среднем 5 131 ₽): мимо кабинета 21,7% (4 129 × 10 757 ₽ = 44,4 млн), готовые очки 5,6% (1 076 × 953 ₽ = 1,0 млн), проверка без заказа 19,2% (3 652 × 0 ₽ = 0 ₽); Шаг 3 - общий доход 215,4 млн ₽ ÷ 19 064 чел. = 11 301 ₽ на одного целевого клиента.">
+<!-- SLIDE 6: SALES FUNNEL (ВОРОНКА ОТ ВХОДА ДО ОПТИМАЛЬНОГО РЕШЕНИЯ) -->
+<section class="slide" data-period="" data-title="До покупки оптимального продукта доходит 1 из 7" data-notes="Воронка показывает расчетный поток, а не уникальных людей. 19 064 = 14 336 заказов на изготовление очков + 1 076 готовых пар + 3 652 рецепта без связанного заказа на дату среза. ВТЛ по своему рецепту: 2 649 из 9 818 классифицированных заказов (27%), или 13,9% всего потока. Без разбивки: 317 вне файла 02, 56 призм, 16 без даты рождения. Обычные бифокалы FT28 исключены из ВТЛ. Выбор оптимального решения зависит от зрительных задач клиента.">
+  <header class="header"><h1 class="title">До покупки оптимального продукта доходит 1 из 7</h1>
+  <p class="subtitle"><strong style="color:var(--fg)">Январь - сентябрь 2026 · 11 стационарных салонов</strong> · Воронка показывает, какие очки выбрали клиенты.</p></header>
+  <div class="content"><div style="height:100%;display:grid;grid-template-columns:58% 1fr;gap:26px;align-items:center">
+    <div style="text-align:center;font-size:18px;font-weight:600;line-height:1.4">
+      <div style="background:#e0ebfc;clip-path:polygon(0 0,100% 0,91% 100%,9% 100%);padding:11px"><strong style="font-size:30px">19 064 · 100%</strong><br>Все целевые клиенты</div>
+      <div style="background:#c9dcfa;clip-path:polygon(9% 0,91% 0,82% 100%,18% 100%);padding:11px;margin-top:5px"><strong style="font-size:30px">14 336 · 75%</strong><br>Заказали изготовление очков</div>
+      <div style="background:#adcaf8;clip-path:polygon(18% 0,82% 0,74% 100%,26% 100%);padding:11px;margin-top:5px"><strong style="font-size:30px">10 207 · 54%</strong><br>По рецепту врача «Спектра»</div>
+      <div style="background:#a3e6dc;color:#064e49;clip-path:polygon(26% 0,74% 0,68% 100%,32% 100%);padding:11px;margin-top:5px;width:100%"><strong style="font-size:30px">2 649 · 14%</strong><br>Заказы с ВТЛ</div>
+      <div style="font-size:14px;color:#52637c;margin-top:14px">Доли от общего числа целевых клиентов.</div>
+    </div>
+    <div style="background:#ffffffdf;box-shadow:var(--glass-shadow);border-radius:18px;padding:20px 24px;font-size:16px;line-height:1.35">
+      <b style="font-size:23px">Четыре резерва роста</b>
+      <div style="display:grid;grid-template-columns:98px 1fr;align-items:center;padding:17px 0;font-size:17px;font-weight:600"><b style="color:#1849c6;font-size:26px">3 652</b><span>рецепта без связанного заказа на очки</span></div>
+      <div style="border-top:1px solid #dfe7f3;display:grid;grid-template-columns:98px 1fr;align-items:center;padding:17px 0;font-size:17px;font-weight:600"><b style="color:#1849c6;font-size:26px">1 076</b><span>покупок готовых очков</span></div>
+      <div style="border-top:1px solid #dfe7f3;display:grid;grid-template-columns:98px 1fr;align-items:center;padding:17px 0;font-size:17px;font-weight:600"><b style="color:#1849c6;font-size:26px">4 129</b><span>заказов без рецепта врача «Спектра»</span></div>
+      <div style="border-top:1px solid #dfe7f3;display:grid;grid-template-columns:98px 1fr;align-items:center;padding:17px 0;font-size:17px;font-weight:600"><b style="color:#1849c6;font-size:26px">7 169</b><span>заказов с базовыми линзами по рецепту «Спектра»</span></div>
+      <div style="font-size:14px;color:#52637c">В анализ линз вошли 9 818 из 10 207 заказов по рецепту «Спектра».</div>
+    </div>
+  </div></div>
+  <p class="takeaway">На каждом этапе клиентского пути есть возможность увеличить выручку без привлечения новых клиентов.</p>
+  <footer class="foot"></footer><span class="page"></span>
+</section>
+
+<section class="slide" data-title="Почему среднего чека недостаточно для оценки продаж" data-period="" data-notes="Объяснение ключевой метрики эффективности отдела продаж (11 стационарных салонов, 01.01 - 30.09.2026): Шаг 1 - 19 064 целевых клиентов на очки (заказы и проверки зрения); Шаг 2 - итоги визитов по 4 сценариям (Клиенты × Ср. чек = Доход): 53,5% (10 207 × 16 655 ₽ = 170,0 млн), и зона потерь дохода 46,5% (8 857 чел., в среднем 5 131 ₽): мимо кабинета 21,7% (4 129 × 10 757 ₽ = 44,4 млн), готовые очки 5,6% (1 076 × 953 ₽ = 1,0 млн), проверка без заказа 19,2% (3 652 × 0 ₽ = 0 ₽); Шаг 3 - общий доход 215,4 млн ₽ ÷ 19 064 чел. = 11 301 ₽ на одного целевого клиента.">
   <header class="header">
-    <h1 class="title">Средний доход на целевого клиента: 11 301 ₽</h1>
-    <p class="subtitle"><strong style="color:var(--fg)">Январь - сентябрь 2026 · 11 стационарных салонов</strong> · из чего складывается ключевая метрика эффективности.</p>
+    <h1 class="title">Почему среднего чека недостаточно для оценки продаж</h1>
+    <p class="subtitle"><strong style="color:var(--fg)">Январь - сентябрь 2026 · 11 стационарных салонов</strong> · Средний чек не учитывает тех, кто ушел без заказа.</p>
   </header>
   <div class="content">
     <div class="fc">
@@ -1067,10 +1581,10 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 7: BRANCH COMPARISON (FULL 7-METRIC VISUAL SCORECARD & BAR CHART) -->
-<section class="slide" data-title="Разброс по ключевой метрике: от 8 116 ₽ до 19 894 ₽" data-notes="Полная карта 11 стационарных салонов за январь - сентябрь 2026: индивидуальные заказы (14 336), общий средний чек заказов (14 956 ₽ = свой + мимо кабинета), конверсия рецепт->заказ (71,8%, файл 02), доля заказов мимо кабинета (28,8% от инд. заказов), доля готовых очков (7,0% от всех покупателей очков), доля ВТЛ по единой пост-аудитной методике без бифокалов FT28 (27,0% = 2 649 из 9 818 заказов «Наших новых» с датой рождения) и итоговая ключевая метрика - средний доход на одного целевого клиента (11 301 ₽, вертикальная отсечка на шкале). Цветовая карта сразу показывает точку потерь каждого салона: лидер по ВТЛ - Спектр 3 (42,7%) и Галактика (42,3%); у Спектра 2 (2 101 заказ) - 39,4% мимо кабинета и 18,6% ВТЛ; у Спектра 7 (2 202 заказа) - лучшая конверсия 81,6%, но самый низкий чек 10 774 ₽ и ВТЛ 20,1%; у Спектра 8 - низкая конверсия 65,0%; у Спектра 6 и А.Петрова - высокая доля готовых 11,5% и 13,1%. *Спектр 4 и А.Петрова: с учетом заказов вне файла 02 конверсия до 75,5% и 77,0%.">
+<!-- SLIDE 8: BRANCH COMPARISON (FULL 7-METRIC VISUAL SCORECARD & BAR CHART) -->
+<section class="slide" data-title="Средний доход на целевого клиента отличается в 2,5 раза" data-notes="Полная карта 11 стационарных салонов за январь - сентябрь 2026: индивидуальные заказы (14 336), общий средний чек заказов (14 956 ₽ = свой + мимо кабинета), конверсия рецепт->заказ (71,8%, файл 02), доля заказов мимо кабинета (28,8% от инд. заказов), доля готовых очков (7,0% от всех покупателей очков), доля ВТЛ по единой пост-аудитной методике без бифокалов FT28 (27,0% = 2 649 из 9 818 заказов «Наших новых» с датой рождения) и итоговая ключевая метрика - средний доход на одного целевого клиента (11 301 ₽, вертикальная отсечка на шкале). Цветовая карта сразу показывает точку потерь каждого салона: лидер по ВТЛ - Спектр 3 (42,7%) и Галактика (42,3%); у Спектра 2 (2 101 заказ) - 39,4% мимо кабинета и 18,6% ВТЛ; у Спектра 7 (2 202 заказа) - лучшая конверсия 81,6%, но самый низкий чек 10 774 ₽ и ВТЛ 20,1%; у Спектра 8 - низкая конверсия 65,0%; у Спектра 6 и А.Петрова - высокая доля готовых 11,5% и 13,1%. *Спектр 4 и А.Петрова: с учетом заказов вне файла 02 конверсия до 75,5% и 77,0%.">
   <header class="header">
-    <h1 class="title">Разброс по ключевой метрике: от 8 116 ₽ до 19 894 ₽</h1>
+    <h1 class="title">Средний доход на целевого клиента отличается в 2,5 раза</h1>
     <p class="subtitle">11 филиалов по ключевой метрике (доход на клиента) и 6 драйверам, которые формируют разброс в 2,5 раза.</p>
   </header>
   <div class="content">
@@ -1217,7 +1731,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 8: POINT 1 - READY GLASSES (единый формат точки потерь) -->
+<!-- SLIDE 9: POINT 1 - READY GLASSES (единый формат точки потерь) -->
 <section class="slide" data-title="7% покупателей принесли в 17 раз меньше, чем могли" data-notes="Точка 1 (вход в кабинет). Прямой парсинг файла 03: 1 076 пар на 1 025 774 ₽ по 11 салонам (7,0% всех покупателей очков; 1 пара 980 ₽ в Южном исключена; 3 смешанных заказа в 01 - погрешность 0,28%). Чек 953 ₽ в 17,5 раз ниже своего чека (16 655 ₽) и в 11,3 раза ниже стартового/мимо кабинета (10 757 ₽). Формула: 1 076 * 50% (вход в кабинет) * 71,82% (конверсия 11 стац.) = 386,4 заказа * (16 655 - 953 = 15 701 ₽) * 12/9 = 8,09 млн/год. Осторожный чек (10 757 ₽, Δ 9 804 ₽) = 5,05 млн; без 71,82% = 11,26 млн. ВП ~5,8 млн - ОЦЕНКА по марже 71,74% (закупки нет). 66% пар (714 из 1 076 в стационарных салонах) идут обезличенным розничным отчетом.">
   <header class="header">
     <span class="lp-kicker">Потеря 1 из 4 · Готовые очки</span>
@@ -1264,7 +1778,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 9: POINT 2 - OFF-CABINET ORDERS (единый формат точки потерь) -->
+<!-- SLIDE 10: POINT 2 - OFF-CABINET ORDERS (единый формат точки потерь) -->
 <section class="slide" data-title="Почти треть клиентов прошла мимо врача - чек ниже на 35%" data-notes="Точка 2 (вход в кабинет). 4 129 из 14 336 инд. заказов (28,80%, 11 салонов). Разница чека 5 897 ₽ общая / 5 672 ₽ внутри одного салона. Выше нормы 15% ВСЕ 11 салонов (от Галактики 19,5% до Спектр 2 39,4%). При норме 12,5% (вилка 10-15%): 2 337 заказов сверх нормы → 18,4 млн/год (посалонная Δ: 17,5 млн; вилка 15-10%: 14,8-21,2 млн). ВП ~12,6-13,2 млн - ОЦЕНКА (закупки нет). Часть разницы чека связана с составом клиентов.">
   <header class="header">
     <span class="lp-kicker">Потеря 2 из 4 · Мимо кабинета</span>
@@ -1313,7 +1827,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 10: POINT 3 - CONVERSION RX -> ORDER (единый формат точки потерь) -->
+<!-- SLIDE 11: POINT 3 - CONVERSION RX -> ORDER (единый формат точки потерь) -->
 <section class="slide" data-title="Каждый четвертый после проверки не дошел до покупки очков" data-notes="Точка 3 (зал). 12 961 рецепт -> 9 309 с заказом (71,82%), 3 652 без заказа, 9 624 заказа (1,0338 зак./рец.), 1 рецепт = 17 218 ₽. Вилка: 2-е место Ленина 118 (74,28%) = 10,70 млн/год (ВП 7,68 млн); лидер Спектр 7 (81,60%) = 29,09 млн/год (ВП 20,87 млн). По салонам: Спектр 7 - 81,6% (370 без заказа из 2 011), Ленина 118 - 74,3% (386 из 1 501), Спектр 6 - 66,8% (311 из 936), Спектр 8 - 65,0% (370 из 1 056). Шум (~15-20%): 317 своих заказов вне 02 (113 в Сп4 -> 75,5%, 75 в А.Петрова -> 77,0%) + ~343 недозревших рецепта сентября. Важная техническая оговорка для разговора: поле «Дата создания» в выгрузке 02 у многих заказов отражает дату выдачи/проведения после изготовления (например, у прогрессивов медиана 19 дней и 0% в 1-7 дней), поэтому долю покупок «в день проверки» по текущей выгрузке не заявляем - проверим это на этапе интеграции 1С.">
   <header class="header">
     <span class="lp-kicker">Потеря 3 из 4 · Конверсия в зале</span>
@@ -1361,7 +1875,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 11: POINT 4 - VTL (единый формат точки потерь) -->
+<!-- SLIDE 12: POINT 4 - VTL (единый формат точки потерь) -->
 <section class="slide" data-title="7 из 10 клиентов ушли с простой линзой вместо сложной" data-notes="Точка 4 (кабинет + зал). 3 непересекающихся возраста (n=9 818 заказов «Наши новые» с ДР), чисто по линзам с поправкой x2 и точной закупкой 02. После независимого аудита и очистки от 65 обычных бифокалов FT28/BF (ср. чек линз 6 083 ₽): Soltes Wide (530 зак.) + Viewfit в 40+, разгрузка+фриформ В1 в 18-39, без MyopSee в детях. Дети 0-17: 14,5% (299) гиперметропы (0% ВТЛ по показаниям); среди миопов Sph<0 доля 38,1% → Галактика 50,4% (4,9 млн), весь Сп5 среди миопов 71,3% (67/94), кейс врача Лихачевой: 74,4% по миопам (64/86) и 62,1% по всем детям (64/103, 91% детских заказов Сп5). В 40+ часть результата Галактики связана с премиальным чеком (27 970 ₽), но Спектр 3 рядом: 46,1% на 557 заказах.">
   <header class="header">
     <span class="lp-kicker">Потеря 4 из 4 · Сложные линзы (ВТЛ)</span>
@@ -1423,7 +1937,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 12: IN-BRANCH COMPARISON -->
+<!-- SLIDE 13: IN-BRANCH COMPARISON -->
 <section class="slide" data-title="Даже в одном салоне доля сложных линз различается" data-notes="Пять примеров внутри одного салона по единой пост-аудитной методике ВТЛ (9 818 заказов «Наших новых» с ДР, без обычных бифокалов FT28/BF; сотрудники с ролью Мастер исключены). Имена взяты из поля «Продавец» в 1С, должности уточняем на старте. Разрыв сохраняется и при строгом контроле врача и возраста (leave-one-seller-out в ячейке салон x врач x возраст): Ленина 118 Велиева +10,0 vs Сысоева -12,7 п.п. (22,7 п.п.); Спектр 2 Тибекина +6,2 vs Полякова -9,2 п.п. (15,4 п.п.); Спектр 4 Мазурова +14,6 vs Антипова -15,0 п.п. (29,6 п.п.); Спектр 5 Головизнина +0,2 vs Койвина -13,4 п.п. (13,6 п.п.); Спектр 9 Гуломова +11,2 vs Тарасовская -7,5 п.п. (18,7 п.п.).">
   <header class="header">
     <h1 class="title">Даже в одном салоне доля сложных линз различается</h1>
@@ -1448,8 +1962,8 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 14: INTERACTIVE FINMODEL -->
-<section class="slide model" data-title="Четыре улучшения дают больший эффект вместе" data-notes="При неизменных допущениях итог совместного сценария больше суммы тех же четырех шагов, рассчитанных отдельно: растущая конверсия применяется и к клиентам, переведенным с готовых очков на проверку. Строка «Взаимное усиление» показывает только эту прибавку. Все цифры прироста - за один месяц при достижении выбранных показателей; годовой темп (×12) не равен сумме первого года на слайде 14, где показатели растут постепенно с января по декабрь. Фактические параметры 1С (01-03): свой чек 16 655 ₽ (конверсия считается консервативно: 1 заказ на рецепт без учета 1,034 зак./рец.), Δ ВТЛ по линзам 17 092 ₽ (23 658 - 6 567 ₽ без бифокалов), взвешенная валовая маржа прироста 68,2% (71,7% по заказам и 65,0% по приросту ВТЛ-линз), до ФОТ и аренды.">
+<!-- SLIDE 15: INTERACTIVE FINMODEL -->
+<section class="slide model" data-title="Четыре улучшения дают больший эффект вместе" data-notes="При неизменных допущениях итог совместного сценария больше суммы тех же четырех шагов, рассчитанных отдельно: растущая конверсия применяется и к клиентам, переведенным с готовых очков на проверку. Строка «Взаимное усиление» показывает только эту прибавку. Все цифры прироста - за один месяц при достижении выбранных показателей; годовой темп (×12) не равен сумме первого года на слайде 15, где показатели растут постепенно с января по декабрь. Фактические параметры 1С (01-03): свой чек 16 655 ₽ (конверсия считается консервативно: 1 заказ на рецепт без учета 1,034 зак./рец.), Δ ВТЛ по линзам 17 092 ₽ (23 658 - 6 567 ₽ без бифокалов), взвешенная валовая маржа прироста 68,2% (71,7% по заказам и 65,0% по приросту ВТЛ-линз), до ФОТ и аренды.">
   <header class="header">
     <h1 class="title">Четыре улучшения дают больший эффект вместе</h1>
     <p class="subtitle">Расчет прироста за один месяц при выбранных показателях - шаги усиливают друг друга.</p>
@@ -1499,7 +2013,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
 </section>
 
 <!-- PLAN: MONTHLY FINANCIAL MODEL -->
-<section class="slide monthly-slide" data-title="План по росту" data-notes="Помесячный сценарий, согласованный с планом внедрения на Слайдах 17 и 21-22. В Месяце 1 (Январь) Недели 1-2 уходят на интеграцию 1С, в Неделях 3-4 стартуют ВТЛ и возврат ушедших (4% пути к цели), а перевод готовых очков и заказов мимо кабинета запускается с Месяца 2 (0% в Январе, далее линейный выход до 100% в Декабре). Сезонность взята по фактической выручке индивидуальных очков 11 стационарных салонов (среднее 2025 и LTM окт 2025 - сен 2026: 0,89..1,03, сумма = 12,00), без примеси ремонтов и аксессуаров. Взвешенная валовая маржа прироста 68,2% (71,7% по заказам, 65,0% по приросту ВТЛ-линз), до ФОТ, аренды и налогов.">
+<section class="slide monthly-slide" data-title="План по росту" data-notes="Помесячный сценарий, согласованный с планом внедрения на слайдах 18 и 22-23. В Месяце 1 (Январь) Недели 1-2 уходят на интеграцию 1С, в Неделях 3-4 стартуют ВТЛ и возврат ушедших (4% пути к цели), а перевод готовых очков и заказов мимо кабинета запускается с Месяца 2 (0% в Январе, далее линейный выход до 100% в Декабре). Сезонность взята по фактической выручке индивидуальных очков 11 стационарных салонов (среднее 2025 и LTM окт 2025 - сен 2026: 0,89..1,03, сумма = 12,00), без примеси ремонтов и аксессуаров. Взвешенная валовая маржа прироста 68,2% (71,7% по заказам, 65,0% по приросту ВТЛ-линз), до ФОТ, аренды и налогов.">
   <header class="header">
     <div class="plan-heading">
       <h1 class="title">План по росту</h1>
@@ -1529,8 +2043,8 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 15: HOW TEAM USES OPTIMIZER CAPABILITIES TO REACH TARGET -->
-<section class="slide" data-title="Фундамент уже есть: как команда дойдет до цели в Оптимайзере" data-notes="Связка между планом +30% на слайде 14 и рабочим ритмом на слайде 16. Снимает возражение собственника: «У нас уже есть 1С, Битрикс24, два управляющих и замдиректора по обучению - за счет чего Оптимайзер позволит дойти до цели?». Показываем просто и прямо, что именно команда делает в Оптимайзере каждый день: видит чистый факт по 4 рычагам и сотрудникам, сразу ловит отклонения по ходу недели, ставит прицельные задачи и индивидуальный план развития под конкретного человека и проверяет сдвиг в цифрах через 7 дней. Цифры справа синхронизированы со слайдами 13-14.">
+<!-- SLIDE 16: HOW TEAM USES OPTIMIZER CAPABILITIES TO REACH TARGET -->
+<section class="slide" data-title="Фундамент уже есть: как команда дойдет до цели в Оптимайзере" data-notes="Связка между планом +30% на слайде 15 и рабочим ритмом на слайде 17. Снимает возражение собственника: «У нас уже есть 1С, Битрикс24, два управляющих и замдиректора по обучению - за счет чего Оптимайзер позволит дойти до цели?». Показываем просто и прямо, что именно команда делает в Оптимайзере каждый день: видит чистый факт по 4 рычагам и сотрудникам, сразу ловит отклонения по ходу недели, ставит прицельные задачи и индивидуальный план развития под конкретного человека и проверяет сдвиг в цифрах через 7 дней. Цифры справа синхронизированы со слайдами 14-15.">
   <header class="header">
     <h1 class="title">Фундамент уже есть: как команда дойдет до цели в Оптимайзере</h1>
     <p class="subtitle">Поток, управляющие и обучение уже есть - Оптимайзер дает команде инструменты, чтобы дотянуть план.</p>
@@ -1628,7 +2142,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 16: WEEKLY MANAGEMENT CYCLE & ROLE SPLIT (формат ОДВ / Семейной оптики) -->
+<!-- SLIDE 17: WEEKLY MANAGEMENT CYCLE & ROLE SPLIT (формат ОДВ / Семейной оптики) -->
 <section class="slide" data-title="Принцип работы с Оптимайзером" data-notes="Рабочий цикл по формату ОДВ и Семейной оптики: 4 простых шага каждую неделю (сигнал -> задача -> работа в зале -> проверка сдвига через 7 дней) и четкое разделение ролей между командой «Спектра» и Оптимайзером. Система снимает рутину диагностики и контроля, управляющие и замдиректора меняют работу людей в зале, а команда Оптимайзера отвечает за 1С, запуск цикла и срез для собственника. Наше участие постепенно сокращается по мере самостоятельности управляющих.">
   <header class="header">
     <h1 class="title">Принцип работы с Оптимайзером</h1>
@@ -1707,7 +2221,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 17: SHORT 90-DAY IMPLEMENTATION PLAN BY BUSINESS PROCESSES -> INDEPENDENT MANAGEMENT -->
+<!-- SLIDE 18: SHORT 90-DAY IMPLEMENTATION PLAN BY BUSINESS PROCESSES -> INDEPENDENT MANAGEMENT -->
 <section class="slide" id="plan-90" data-title="План внедрения: бизнес-процессы и самостоятельное управление" data-notes="План первых 90 дней выстроен от главных бизнес-процессов к переходу команды на самостоятельное управление: в Месяце 1 проходим технастройку и интеграцию 1С, запускаем цикл в Оптимайзере и сразу внедряем бизнес-процессы рекомендации и продажи ВТЛ и возврата ушедших (с передачей клиента от врача продавцу); в Месяце 2 подключаем перевод с чужим рецептом и с готовых очков на проверку зрения и развиваем отстающих сотрудников; в Месяце 3 закрепляем все 4 процесса на 11 салонах, при необходимости корректируем мотивацию и переводим команду на самостоятельное управление. Подробные таблицы открываются по ссылкам в Приложениях 2-4.">
   <header class="header">
     <h1 class="title">План внедрения: бизнес-процессы и самостоятельное управление</h1>
@@ -1768,7 +2282,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 18: NETWORK-WIDE COMMERCIAL STEPS -->
+<!-- SLIDE 19: NETWORK-WIDE COMMERCIAL STEPS -->
 <section class="slide" data-title="В качестве пилотного проекта предлагаем работу за KPI" data-notes="Главный заход в коммерческую часть: в качестве пилотного проекта для сети «Спектр» мы предлагаем работу за KPI по всем 11 стационарным салонам - сначала растет ваша прибыль, потом наша ставка. Все суммы за месяц по 11 салонам. Прирост валовой = прирост выручки × 68,2% (взвешенная маржа 1С: 71,7% по заказам и 65,0% по приросту ВТЛ-линз; не чистая прибыль, до ФОТ и аренды). Ставки 15 / 20 / 25 / 30 / 35 / 40 тыс. ₽ на салон показаны общим бюджетом сети. Аналитик, бизнес-технолог и координатор входят в ставку.">
   <header class="header">
     <h1 class="title">В качестве пилотного проекта предлагаем работу за KPI</h1>
@@ -1791,7 +2305,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 19: COMMERCIAL PROPOSAL - CONDITIONS & RULES -->
+<!-- SLIDE 20: COMMERCIAL PROPOSAL - CONDITIONS & RULES -->
 <section class="slide" data-title="Коммерческое предложение: условия и правила работы" data-notes="Ключевой коммерческий слайд: состав базовой ставки 165 тыс. ₽/мес. (15 тыс. ₽/салон за все 11 салонов), честное условие по технастройке и интеграции 1С и 3 простых правила пересчета ставки. Технастройка и интеграция 1С - отдельный этап: на старте сразу оцениваем готовность выгрузки; если интеграция проходит быстро и не требует больших доработок - без отдельного счета; если доработки нужны - заранее согласуем объем и выставляем отдельный счет.">
   <header class="header">
     <h1 class="title">Коммерческое предложение: условия и правила работы</h1>
@@ -1839,7 +2353,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 20: APPENDIX 1 - 11 SALONS PASSPORT -->
+<!-- SLIDE 21: APPENDIX 1 - 11 SALONS PASSPORT -->
 <section class="slide" id="app-passport" data-title="Приложение 1: паспорт 11 салонов и СпектрВыезд" data-notes="Справочный слайд для вопросов по конкретным филиалам (янв-сен 2026). Спектр 4 и А.Петрова: проверить 113 и 75 своих заказов вне 02 (с ними 75,5% и 77,0%). СпектрВыезд: 667 рецептов, 18,0%, 155 заказов (1,35 млн ₽).">
   <header class="header">
     <h1 class="title">Приложение 1: паспорт 11 салонов и СпектрВыезд</h1>
@@ -1872,7 +2386,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 21: APPENDIX 2 - DETAILED 90-DAY PLAN · MONTH 1 -->
+<!-- SLIDE 22: APPENDIX 2 - DETAILED 90-DAY PLAN · MONTH 1 -->
 <section class="slide" id="app-m1" data-title="Приложение 2: детальный план · Месяц 1" data-notes="Детализированный план Месяца 1: технастройка и интеграция 1С, запуск бизнес-процессов рекомендации и продажи ВТЛ, возврата ушедших на 2-й и 7-й день и передачи клиента от врача продавцу, плюс цикл по понедельникам в Оптимайзере. Мотивацию в М1 не меняем.">
   <header class="header">
     <div class="apx-head-row">
@@ -1933,7 +2447,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 22: APPENDIX 3 - DETAILED 90-DAY PLAN · MONTH 2 -->
+<!-- SLIDE 23: APPENDIX 3 - DETAILED 90-DAY PLAN · MONTH 2 -->
 <section class="slide" id="app-m2" data-title="Приложение 3: детальный план · Месяц 2" data-notes="Детализированный план Месяца 2: запускаем бизнес-процессы перевода с чужим рецептом и с готовых очков на проверку зрения, закрепляем ВТЛ и передачу клиента во всех 11 салонах, развиваем отстающих сотрудников через индивидуальные планы развития, запускаем обзвон 2-летней базы и при необходимости оцениваем корректировки мотивации.">
   <header class="header">
     <div class="apx-head-row">
@@ -1994,7 +2508,7 @@ td{border-bottom:1px solid rgba(15,43,91,0.07)}
   <footer class="foot"></footer><span class="page"></span>
 </section>
 
-<!-- SLIDE 24: APPENDIX 4 - DETAILED 90-DAY PLAN · MONTH 3 -->
+<!-- SLIDE 25: APPENDIX 4 - DETAILED 90-DAY PLAN · MONTH 3 -->
 <section class="slide" id="app-m3" data-title="Приложение 4: детальный план · Месяц 3" data-notes="Детализированный план Месяца 3: закрепляем все 4 бизнес-процесса по сети, при необходимости запускаем скорректированную мотивацию и официально переводим команду «Спектра» на самостоятельное управление циклом в Оптимайзере (наше операционное участие сокращается до поддерживающего контура). Сверяем фактический эффект к стартовой базе 11 301 ₽ и пороги KPI 12 600 / 13 800 ₽.">
   <header class="header">
     <div class="apx-head-row">
