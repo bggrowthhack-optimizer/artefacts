@@ -1958,6 +1958,8 @@ const PLAN_WEIGHTS = Array.from({length: 12}, (_, i) => (i + 1) / 12);
 const baseFlow = config.baseFlowMonthly;
 const baseRev = config.baseRevenueMonthly;
 const basePerClient = baseRev / baseFlow;
+// Фактическая доля сложных линз в «Наших новых» с датой рождения: 2 714 из 9 819 заказов (янв-сен 2026).
+const VTL_BASE_SHARE = 2714 / 9819;
 const scaleBranches = config.branches;
 let values = F.preset(config, 1, 'all');
 let returnFocus = null;
@@ -2075,7 +2077,7 @@ function renderPlan() {
     ['ready', 'Готовые очки → в кабинет'],
     ['externalRx', 'Заказы мимо → в кабинет'],
     ['conversion', 'Рецепт → заказ'],
-    ['vtl', 'Доп. доля сложных линз']
+    ['vtl', 'Доля сложных линз (ВТЛ)']
   ];
   row(flowBody, 'Сезонный индекс потока', SEASON.map(x => num(x, 2)));
   [...flowBody.rows[flowBody.rows.length - 1].cells].slice(1).forEach((td, i) => {
@@ -2083,8 +2085,11 @@ function renderPlan() {
   });
   row(flowBody, 'Целевых клиентов, чел.', SEASON.map(x => num(baseFlow * x * k, 0)));
   for (const [id, label] of indicators) {
-    row(funnelBody, label, timeline.map(m => pct(m.values[id])));
+    row(funnelBody, label, timeline.map(m => pct(id === 'vtl' ? VTL_BASE_SHARE * 100 + m.values[id] : m.values[id])));
   }
+  const lastVtl = timeline[timeline.length - 1].values.vtl;
+  funnelBody.querySelector('.plan-group-row th').textContent =
+    'Воронка: от входа в кабинет до выбора линз · доля ВТЛ: с ' + pct(VTL_BASE_SHARE * 100) + ' до ' + pct(VTL_BASE_SHARE * 100 + lastVtl);
   row(financialBody, 'Доход на клиента, ₽', year.rows.map(m => num((baseRev + m.revenue) / baseFlow, 0)), 'plan-gp');
   row(financialBody, 'Выручка от очков', year.rows.map((m, i) => num((baseRev + m.revenue) * SEASON[i] * k / 1e6, 2)));
   row(financialBody, 'Прирост выручки', year.rows.map((m, i) => signedMln(m.revenue * SEASON[i] * k)));
